@@ -2483,7 +2483,7 @@ const t6Short = '<b class="hc">״הדר״</b>: ' + m('600') + ' חולצות (x)
 const t6Story = 'שני משקים מייצרים חולצות (x) וטלפונים (y). <b class="hc">משק ״הדר״</b> יכול לייצר ' + m('600') + ' חולצות או ' + m('300') + ' טלפונים. <b class="zc">משק ״זית״</b> יכול לייצר ' + m('400') + ' חולצות או ' + m('400') + ' טלפונים. העלויות השוליות קבועות, ולכן כל עקומה היא קו ישר.';
 /* one chart per economy, same scale for both so the eye can compare */
 function t6Chart(host, o = {}) {
-  const ch = PPC.chart(host, { w: 600, h: o.h ? 330 : 205, xmax: o.xmax || 680, ymax: o.ymax || 540, xLabel: o.xl || 'חולצות (x)', yLabel: o.yl || 'טלפונים (y)', ticksX: [], ticksY: [], grid: false, showTicks: false });
+  const ch = PPC.chart(host, { w: 600, h: o.h ? Math.max(330, o.h) : 205, xmax: o.xmax || 680, ymax: o.ymax || 540, xLabel: o.xl || 'חולצות (x)', yLabel: o.yl || 'טלפונים (y)', ticksX: [], ticksY: [], grid: false, showTicks: false });
   /* consumption lines and the joint curve explain themselves when pointed at */
   const cv = ch.curve;
   ch.curve = (pts, opt = {}) => {
@@ -3122,7 +3122,7 @@ slide({
       { t: m('0.15') + ' בקבוק', why: 'העלות השולית היא השיפוע של הקטע שבו נמצאים, לא ממוצע של השיפועים.' }]), 7);
     const host = h('div');
     root.appendChild(h('div.t6g', h('div.stack.l2-tight', q, T, exp), h('div.stack.l2-tight', host, t6Key([[PT_C.gold, 'נקודת קצה'], [PT_C.ok5, 'נקודת שבר']]), quiz)));
-    const ch = t6Chart(host, { h: 300, xmax: 7700, ymax: 990, xl: 'פיתות (x)', yl: 'מיץ (y)' });
+    const ch = t6Chart(host, { h: 420, xmax: 8400, ymax: 990, xl: 'פיתות (x)', yl: 'מיץ (y)' });
     const say = ['<b class="t">השאלה</b>עכשיו אין שני משקים, יש משק אחד עם 600 עובדים. נבנה את העקומה שלו כמו שבנינו עקומה מטבלת עובדים.',
       '<b class="t">A: כולם מייצרים מיץ</b>' + m('400 + 500 = 900') + ' בקבוקים, אפס פיתות.',
       '<b class="t">B: כולם מייצרים פיתות</b>' + m('2,000 + 5,000 = 7,000') + ' פיתות, אפס מיץ.',
@@ -3222,9 +3222,14 @@ slide({
   id: 'end6', kick: 'מה הלאה', kc: 'y', title: 'אחרי השיעור', steps: 0,
   build(root, ctx) {
     const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: () => Deck.go(id) }, t);
-    root.appendChild(h('div.t6map',
-      h('div.card.l2-subm', h('h3', '📮 להגשה עד 08.12.2026'), h('div', { html: 'עשר השאלות של שיעור 5, 5.22 עד 5.31. <b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b> הגשה במקום אחר במודל תגיע רק למר שלומי כץ, ולא אליי.' })),
-      h('div.card.ok', h('h3', '✍️ לתרגל את הנושא של היום'), h('div', { html: 'פתרו לבד את הגיליון של ״הדר״ ו״זית״ ואת שמונה שאלות התרגול. בכל שאלה: עלות שולית, יתרון יחסי, מחיר, התמחות, צריכה, טבלת סחר ורווח.' }), h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('t9', 'הגיליון'), go('q6a', 'שאלות 1 עד 4'), go('q6b', 'שאלות 5 עד 8'), h('a.lk6', { href: '../../materials/homework-lesson-6.pdf?v=20261124', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'תרגילי בית 6.1 עד 6.15, עם פתרונות'))),
+    const W = '<b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b> הגשה במקום אחר במודל תגיע רק למר שלומי כץ, ולא אליי.';
+    root.appendChild(h('div.t6map', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
+      h('div.card.l2-subm', h('h3', '📮 להגשה עד 08.12.2026'), h('div', { html: 'עשר השאלות של שיעור 5, 5.22 עד 5.31. ' + W })),
+      h('div.card.l2-subm', h('h3', '📮 להגשה עד 15.12.2026'), h('div', { html: 'מטלה 6: עשר שאלות על סחר בינלאומי, 6.16 עד 6.25. אותו מקום הגשה. הפתרון המלא בקובץ.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('mcq6', 'המטלה'), ctx.static ? null : h('a.lk6', { href: '../../materials/lesson6-mcq.pdf?v=20261129', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'המטלה עם הפתרונות (PDF)'))),
+      h('div.card.ok', h('h3', '✍️ לתרגל את הנושא של היום'), h('div', { html: 'ארבעה גיליונות חיים, מהקל לקשה, ושש עשרה שאלות אמריקאיות. בכל שאלה: עלות שולית, יתרון יחסי, מחיר, התמחות, צריכה, טבלת סחר ורווח.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('xs1', 'גיליון קל'), go('xs2', 'גיליון בינוני'), go('xs3', 'גיליון מבחן'), go('q6a', 'שאלות 1 עד 8'), go('qx6a', 'שאלות ברמת בחינה'), go('f6', 'דף הנוסחאות'),
+          h('a.lk6', { href: '../../materials/homework-lesson-6.pdf?v=20261124', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'תרגילי בית 6.1 עד 6.15, עם פתרונות'))),
       h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div', { html: 'הנושא הבא במחברת: הקצאה יעילה.' }))));
   }
 });
@@ -3232,6 +3237,418 @@ slide({
 /* ---------- lesson 6 keeps only its own slides; earlier lesson files are loaded for their helpers ---------- */
 (function () {
   const KEEP = ['cover', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 'x1', 'x2', 'x3', 'q6a', 'q6b', 'sum6', 'end6'];
+  const S = Deck.slides;
+  for (let i = S.length - 1; i >= 0; i--) if (!KEEP.includes(S[i].id)) S.splice(i, 1);
+  S.sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
+  Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !KEEP.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
+})();
+
+/* ---- lesson 6 multiple-choice set (generated from the booklet source) ---- */
+const SUB6 = {"due": "15.12.2026", "story": "במשק ״עמק״ 40 עובדים. כל עובד מגדל בשנה 10 טון תפוזים (x) או 5 טון אבוקדו (y). משק ״חוף״ יכול לגדל בשנה 300 טון תפוזים או 600 טון אבוקדו. בשני המשקים העלויות השוליות קבועות. בשוק העולמי טון תפוזים עולה <span class=\"m\">1.25</span> טון אבוקדו.", "note": "שאלות 6.16 עד 6.24 עוסקות ב״עמק״ וב״חוף״. בשאלה 6.25 המחיר העולמי משתנה.", "q": [{"id": "6.16", "stem": "מהי העלות השולית של טון תפוזים ב״עמק״, בטונות אבוקדו?", "opts": ["<span class=\"m\">2</span>", "<span class=\"m\">1.25</span>", "<span class=\"m\">0.5</span>", "<span class=\"m\">400</span>", "<span class=\"m\">5</span>"]}, {"id": "6.17", "stem": "איזו טענה נכונה?", "opts": ["ל״חוף״ יתרון יחסי באבוקדו, ול״עמק״ יתרון יחסי בתפוזים", "ל״עמק״ יתרון יחסי בשני המוצרים", "ל״חוף״ יתרון יחסי בשני המוצרים, כי היא מגדלת יותר אבוקדו", "ל״חוף״ יתרון יחסי בתפוזים", "אין יתרון יחסי לאף משק, ולכן אין בסיס לסחר"]}, {"id": "6.18", "stem": "באיזה מחיר עולמי לטון תפוזים, בטונות אבוקדו, <b>לא</b> יתקיים סחר בין המשקים?", "opts": ["<span class=\"m\">0.6</span>", "<span class=\"m\">1</span>", "<span class=\"m\">1.25</span>", "<span class=\"m\">1.8</span>", "<span class=\"m\">2.5</span>"]}, {"id": "6.19", "stem": "במחיר <span class=\"m\">P(x) = 1.25</span>, מהי נקודת הייצור של ״עמק״?", "opts": ["<span class=\"m\">(200, 100)</span>", "<span class=\"m\">(400, 0)</span>", "<span class=\"m\">(0, 200)</span>", "<span class=\"m\">(300, 0)</span>", "<span class=\"m\">(0, 600)</span>"]}, {"id": "6.20", "stem": "מהי משוואת עקומת אפשרויות הצריכה של ״עמק״?", "opts": ["<span class=\"m\">y = 200 − 0.5x</span>", "<span class=\"m\">y = 400 − 1.25x</span>", "<span class=\"m\">y = 600 − 1.25x</span>", "<span class=\"m\">y = 500 − 1.25x</span>", "<span class=\"m\">y = 320 − 0.8x</span>"]}, {"id": "6.21", "stem": "״עמק״ רוצה לצרוך 250 טון אבוקדו. כמה טון תפוזים היא מייצאת?", "opts": ["<span class=\"m\">200</span>", "<span class=\"m\">250</span>", "<span class=\"m\">312.5</span>", "<span class=\"m\">150</span>", "<span class=\"m\">400</span>"]}, {"id": "6.22", "stem": "בהמשך לשאלה 6.21: מה צורכת ״חוף״?", "opts": ["<span class=\"m\">(0, 600)</span>", "<span class=\"m\">(250, 350)</span>", "<span class=\"m\">(200, 350)</span>", "<span class=\"m\">(200, 200)</span>", "<span class=\"m\">(200, 250)</span>"]}, {"id": "6.23", "stem": "בכמה טון אבוקדו הרוויחה ״חוף״ מהסחר, באותה כמות תפוזים?", "opts": ["<span class=\"m\">350</span>", "<span class=\"m\">200</span>", "<span class=\"m\">0</span>", "<span class=\"m\">250</span>", "<span class=\"m\">150</span>"]}, {"id": "6.24", "stem": "״עמק״ ו״חוף״ מתאחדות למשק אחד. היכן נשברת עקומת התמורה המשותפת?", "opts": ["<span class=\"m\">(300, 200)</span>", "<span class=\"m\">(400, 600)</span>", "<span class=\"m\">(400, 200)</span>", "<span class=\"m\">(0, 800)</span>", "<span class=\"m\">(700, 0)</span>"]}, {"id": "6.25", "stem": "המחיר העולמי של טון תפוזים ירד ל-<span class=\"m\">0.4</span> טון אבוקדו. מה יקרה?", "opts": ["״עמק״ תייצא יותר תפוזים", "״חוף״ תתמחה בתפוזים", "שני המשקים ירוויחו יותר", "לא יתקיים סחר בין המשקים", "״עמק״ תצרוך יותר אבוקדו"]}]};
+
+/* ===== lesson 6, round 2: every computed cell explains itself, a lesson map (the funnel), the formulas beside their application,
+   three live Excel exercises (easy, medium, exam), exam level multiple choice, and the submission assignment 6.16 to 6.25 ===== */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `
+  td.tip6c{cursor:pointer;box-shadow:inset 0 -3px 0 rgba(242,183,5,.55)}
+  td.tip6c:hover{background:#fff8e1!important}
+  .tip6{position:fixed;z-index:9000;max-width:380px;background:#fff;border:2px solid #1e2a4a;border-radius:12px;padding:8px 12px 9px;font:15.5px/1.5 Rubik,Heebo,'Segoe UI',sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);direction:rtl;animation:l5pop .3s ease both}
+  .tip6 b.t{display:block;color:#b45309;font-size:14.5px;margin-bottom:2px}
+  .tip6 .fx{display:block;margin:4px 0;background:#f6f7fb;border-radius:8px;padding:3px 8px;font-weight:700}
+  .tip6 .x{position:absolute;top:3px;left:8px;cursor:pointer;color:#888}
+  .hint6{font-size:13.5px;color:#666;margin-top:3px}
+  section.slide .card span.m,section.slide details span.m,.tip6 span.m,.s5c span.m{white-space:nowrap}
+  .hint6bar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;background:#fff8e1;border:1.5px solid #f2b705;border-radius:20px;padding:4px 14px;font:700 14px Rubik,Heebo,sans-serif;color:#7a4b00;direction:rtl;pointer-events:none}
+  @media print{.hint6bar{display:none!important}}
+  .qx6g .l2-qc .qt{font-size:17px}.qx6g .l2-qc .ops .btn{font-size:16px;padding:5px 13px}
+  .fun6{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:4px}
+  .fun6 .st6{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;border-radius:14px;padding:9px 16px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .fun6 .st6 .nb{font-size:28px;font-weight:900;text-align:center}
+  .fun6 .st6 b{display:block;font-size:19px}
+  .fun6 .st6 span.d{font-size:15.5px;opacity:.95}
+  .fun6 .st6 .chip{background:#fff;color:#16213a;border:none;font-weight:800}
+  .fx6{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:16px}
+  .fx6 th{background:var(--ink);color:#fff;padding:6px 10px;font-size:14.5px;text-align:right}
+  .fx6 th:first-child{border-radius:0 10px 10px 0}.fx6 th:last-child{border-radius:10px 0 0 10px}
+  .fx6 td{background:#fff;padding:6px 10px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);vertical-align:middle}
+  .fx6 td:first-child{border-right:1.5px solid var(--line);border-radius:0 10px 10px 0;font-weight:800}
+  .fx6 td:last-child{border-left:1.5px solid var(--line);border-radius:10px 0 0 10px}
+  .fx6 td.f{background:#eef4ff;font-weight:700}
+  .fx6 td.hh{color:#5b21b6}.fx6 td.zz{color:#92400e}
+  .fx6 tr{cursor:pointer}.fx6 tr:hover td{border-color:var(--gold)}
+  .fx6 .num6{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-left:6px}
+  .xsg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:14px;align-items:start}
+  .xsg .l3-q{font-size:15.5px;line-height:1.5}
+  .qx6g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}
+  .qx6g .l2-qc{margin:0}
+  .m6top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start;margin-bottom:8px}
+  .m6g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+  .m6q{background:#fff;border:1px solid #dfe3ec;border-radius:10px;padding:6px 10px;font-size:14.5px;line-height:1.4}
+  .m6q .qn{display:inline-block;background:var(--ink);color:#fff;border-radius:7px;padding:0 7px;margin-left:6px;font-weight:800;font-size:13.5px}
+  .m6q ol{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px}
+  .m6q li b{margin-left:3px}
+  section.slide .l2-qc{position:relative}
+  section.slide .l2-qc>.fb.fbpop{position:absolute;left:6px;right:6px;z-index:45;margin:0;box-shadow:0 12px 30px rgba(0,0,0,.28);border-radius:12px;cursor:pointer;animation:l5pop .3s ease both}
+  section.slide .l2-qc>.fb.fbpop.up{bottom:calc(100% + 6px)}
+  section.slide .l2-qc>.fb.fbpop.dn{top:calc(100% + 6px)}
+  section.slide .l2-qc>.fb.fbpop::after{content:'  ✕ סגירה';font-size:12.5px;color:#666;font-weight:700;white-space:nowrap}
+  `;
+  document.head.appendChild(st);
+})();
+
+/* ---------- a balloon that explains a cell, a formula or a step ---------- */
+function tip6(el, title, html) {
+  document.querySelectorAll('.tip6').forEach(e => e.remove());
+  const t = h('div.tip6', h('span.x', '✕'), h('b.t', { html: title }), h('div', { html }));
+  document.body.appendChild(t);
+  const r = el.getBoundingClientRect();
+  let left = r.left + r.width / 2 - t.offsetWidth / 2; left = Math.max(6, Math.min(left, innerWidth - t.offsetWidth - 6));
+  let top = r.top - t.offsetHeight - 8; if (top < 6) top = r.bottom + 8;
+  t.style.left = left + 'px'; t.style.top = top + 'px';
+  t.addEventListener('click', ev => { ev.stopPropagation(); t.remove(); });
+}
+document.addEventListener('click', ev => { if (!ev.target.closest('.tip6,td.tip6c,.fx6 tr')) document.querySelectorAll('.tip6').forEach(e => e.remove()); });
+const fx = s => '<span class="fx">' + m(s) + '</span>';
+
+/* explanations of the computed cells, per slide: 'row,column' of the table body */
+const TIPS6 = {
+  t1: {
+    '0,1': ['Xmax של ״הדר״', 'כל המשאבים מייצרים חולצות: 600. נתון בשאלה.'],
+    '0,2': ['Ymax של ״הדר״', 'כל המשאבים מייצרים טלפונים: 300. נתון בשאלה.'],
+    '0,3': ['השיפוע', fx('שיפוע = Ymax / Xmax = 300 / 600 = 0.5') + 'כל חולצה נוספת עולה חצי טלפון. זו העלות השולית של חולצה.'],
+    '0,4': ['משוואת העקומה', fx('y = Ymax − MC(x) × x') + 'וב״הדר״:' + fx('y = 300 − 0.5x') + 'מתחילים ב-300 טלפונים, וכל חולצה מורידה חצי טלפון.'],
+    '0,5': ['משק סגור: מייצר וצורך', 'מה שמייצרים צורכים. מציבים ' + m('x = 300') + ':' + fx('y = 300 − 0.5 × 300 = 150')],
+    '1,1': ['Xmax של ״זית״', '400 חולצות. נתון בשאלה.'], '1,2': ['Ymax של ״זית״', '400 טלפונים. נתון בשאלה.'],
+    '1,3': ['השיפוע', fx('400 / 400 = 1') + 'כל חולצה עולה ל״זית״ טלפון שלם.'],
+    '1,4': ['משוואת העקומה', fx('y = 400 − 1 × x = 400 − x')],
+    '1,5': ['משק סגור', 'מציבים ' + m('x = 200') + ':' + fx('y = 400 − 200 = 200')] },
+  t2: {
+    '0,1': ['עלות שולית של חולצה ב״הדר״', fx('MC(x) = Ymax / Xmax = 300 / 600 = 0.5') + 'על כל חולצה מוותרים על חצי טלפון.'],
+    '0,2': ['עלות שולית של טלפון ב״הדר״', fx('MC(y) = Xmax / Ymax = 600 / 300 = 2') + 'ההופכי של ' + m('MC(x)') + ': על כל טלפון מוותרים על 2 חולצות.'],
+    '1,1': ['עלות שולית של חולצה ב״זית״', fx('400 / 400 = 1')], '1,2': ['עלות שולית של טלפון ב״זית״', fx('400 / 400 = 1')],
+    '2,1': ['יתרון יחסי בחולצות', 'משווים עלויות שוליות של חולצה: ' + m('0.5 < 1') + '. ל״הדר״ חולצה זולה יותר, ולכן היתרון שלה.'],
+    '2,2': ['יתרון יחסי בטלפונים', 'משווים עלויות שוליות של טלפון: ' + m('1 < 2') + '. היתרון ל״זית״.'] },
+  t3: {
+    '0,1': ['״הדר״ מייצרת יותר חולצות', '100 חולצות עוברות ל״הדר״, שבה חולצה זולה.'], '0,2': ['״זית״ מייצרת פחות חולצות', '100 חולצות פחות.'],
+    '1,1': ['מה עולה ל״הדר״', fx('ΔY = MC(x) × ΔX = 0.5 × 100 = 50') + 'מוותרת על 50 טלפונים.'],
+    '1,2': ['מה מרוויחה ״זית״', fx('ΔY = MC(x) × ΔX = 1 × 100 = 100') + 'המשאבים שהתפנו מייצרים 100 טלפונים.'],
+    '1,3': ['שני המשקים יחד', fx('−50 + 100 = +50') + 'אותן חולצות, ו-50 טלפונים יותר, בלי משאבים נוספים. הרווח בא מההפרש בעלויות: ' + m('(1 − 0.5) × 100') + '.'] },
+  t5: {
+    '0,1': ['מה ״הדר״ מייצרת', 'היתרון היחסי שלה בחולצות, והמחיר בטווח. לכן היא מייצרת רק חולצות.'],
+    '0,2': ['נקודת הייצור', 'קצה עקומת התמורה: ' + m('(Xmax, 0) = (600, 0)') + '.'],
+    '1,1': ['מה ״זית״ מייצרת', 'היתרון היחסי שלה בטלפונים: רק טלפונים.'], '1,2': ['נקודת הייצור', m('(0, Ymax) = (0, 400)')],
+    '2,2': ['יחד, עם התמחות', fx('600 + 0 = 600') + 'חולצות, ו-' + m('0 + 400 = 400') + ' טלפונים.'],
+    '2,3': ['יחד, לפני הסחר', fx('300 + 200 = 500') + 'חולצות, ו-' + m('150 + 200 = 350') + ' טלפונים.'] },
+  t6: {
+    '0,2': ['הקצה של עקומת הצריכה על ציר y', 'מוכרים את כל החולצות במחיר העולמי:' + fx('Xmax × P(x) = 600 × 0.8 = 480')],
+    '0,3': ['משוואת עקומת הצריכה', fx('y = 480 − 0.8x') + 'כל חולצה שצורכים היא חולצה שלא נמכרה, ולכן 0.8 טלפון פחות. השיפוע הוא המחיר העולמי של חולצה.'],
+    '1,2': ['הקצה על ציר x', 'מוכרים את כל הטלפונים:' + fx('Ymax × P(y) = 400 × 1.25 = 500')],
+    '1,3': ['משוואת עקומת הצריכה', fx('y = 400 − 0.8x') + 'לא קונים כלום: 400 טלפונים. כל חולצה שקונים עולה 0.8 טלפון.'] },
+  t7: {
+    '1,1': ['כמה טלפונים צורכת ״הדר״', 'נתון בשאלה: 200.'],
+    '2,1': ['כמה חולצות צורכת ״הדר״', 'מציבים ' + m('y = 200') + ' בעקומת הצריכה שלה:' + fx('200 = 480 − 0.8x') + fx('0.8x = 280 ⇒ x = 350')],
+    '3,1': ['ייצוא של ״הדר״', 'ייצוא = ייצור פחות צריכה:' + fx('600 − 350 = 250') + 'מה שמייצרים ולא צורכים, מוכרים.'],
+    '4,1': ['ייבוא של ״הדר״', fx('250 × 0.8 = 200') + 'תמורת 250 חולצות במחיר 0.8: בדיוק 200 טלפונים.'],
+    '1,2': ['כמה טלפונים צורכת ״זית״', fx('400 − 200 = 200') + 'מייצרת 400, ומייצאת ל״הדר״ 200.'],
+    '2,2': ['כמה חולצות צורכת ״זית״', fx('0 + 250 = 250') + 'לא מייצרת חולצות. כל מה שהיא צורכת הוא הייבוא.'],
+    '3,2': ['ייצוא של ״זית״', 'מה ש״הדר״ מייבאת, ״זית״ מייצאת: 200 טלפונים.'], '4,2': ['ייבוא של ״זית״', 'מה ש״הדר״ מייצאת, ״זית״ מייבאת: 250 חולצות.'] },
+  t8: {
+    '0,2': ['״הדר״ עם סחר', 'הנקודה ' + m('(350, 200)') + ' מחוץ לעקומת התמורה: לבד, עם 350 חולצות, היו לה רק' + fx('300 − 0.5 × 350 = 125')],
+    '0,3': ['השינוי', fx('(350, 200) − (300, 150)') + '50 חולצות ו-50 טלפונים יותר.'],
+    '1,2': ['״זית״ עם סחר', 'לבד, עם 250 חולצות, היו לה' + fx('400 − 250 = 150') + 'טלפונים. עם סחר 200.'],
+    '1,3': ['השינוי', fx('(250, 200) − (200, 200)') + '50 חולצות יותר.'],
+    '2,3': ['יחד', '100 חולצות ו-50 טלפונים יותר, מאותם משאבים.'] },
+  x1: {
+    '0,1': ['Xmax של ״חרמון״', 'עובדים כפול פיתות לעובד:' + fx('100 × 20 = 2,000')],
+    '0,2': ['Ymax של ״חרמון״', fx('100 × 4 = 400')],
+    '0,3': ['עלות שולית של פיתה', fx('Ymax / Xmax = 400 / 2,000 = 0.2') + 'כל פיתה עולה 0.2 בקבוק מיץ.'],
+    '0,4': ['עלות שולית של מיץ', fx('2,000 / 400 = 5') + 'כל בקבוק עולה 5 פיתות.'],
+    '1,1': ['Xmax של ״מצדה״', fx('500 × 10 = 5,000')], '1,2': ['Ymax של ״מצדה״', fx('500 × 1 = 500')],
+    '1,3': ['עלות שולית של פיתה', fx('500 / 5,000 = 0.1')], '1,4': ['עלות שולית של מיץ', fx('5,000 / 500 = 10')],
+    '2,3': ['יתרון יחסי בפיתות', m('0.1 < 0.2') + ': ל״מצדה״.'], '2,4': ['יתרון יחסי במיץ', m('5 < 10') + ': ל״חרמון״, למרות שהיא מייצרת פחות מיץ.'] },
+  x2: {
+    '0,1': ['המחיר בטווח?', 'מיץ עולה ל״חרמון״ 5 פיתות, והיא מוכרת אותו ב-8: מרוויחה.'], '0,2': ['המחיר בטווח?', 'מיץ עולה ל״מצדה״ 10 פיתות, והיא קונה ב-8: חוסכת.'],
+    '2,1': ['עקומת הצריכה של ״חרמון״', 'מתמחה במיץ (400), וכל פיתה שקונים עולה ' + m('1 / 8') + ' בקבוק:' + fx('y = 400 − x / 8')],
+    '2,2': ['עקומת הצריכה של ״מצדה״', 'מוכרת את כל 5,000 הפיתות:' + fx('5,000 / 8 = 625') + fx('y = 625 − x / 8')],
+    '3,1': ['צריכה של ״חרמון״', 'מציבים ' + m('x = 1,000') + ':' + fx('400 − 1,000 / 8 = 275')],
+    '4,1': ['ייצוא של ״חרמון״', fx('400 − 275 = 125') + 'בקבוקים.'], '5,1': ['ייבוא של ״חרמון״', fx('125 × 8 = 1,000') + 'פיתות.'],
+    '6,1': ['רווח של ״חרמון״', 'לבד, עם 1,000 פיתות:' + fx('400 − 0.2 × 1,000 = 200') + 'עכשיו 275: רווח של 75.'],
+    '3,2': ['צריכה של ״מצדה״', fx('(5,000 − 1,000, 0 + 125) = (4,000, 125)')],
+    '6,2': ['רווח של ״מצדה״', 'לבד, עם 4,000 פיתות:' + fx('500 − 0.1 × 4,000 = 100') + 'עכשיו 125: רווח של 25.'] },
+  x3: {
+    '0,3': ['נקודה A', 'כולם מייצרים מיץ:' + fx('400 + 500 = 900')],
+    '1,3': ['נקודה G', 'קודם עוברת ״מצדה״, שבה פיתה זולה (0.1):' + fx('900 − 500 = 400')], '1,4': ['שיפוע הקטע', fx('500 / 5,000 = 0.1')],
+    '2,2': ['נקודה B', fx('5,000 + 2,000 = 7,000')], '2,4': ['שיפוע הקטע', 'עכשיו עוברת ״חרמון״:' + fx('400 / 2,000 = 0.2')] }
+};
+/* hook every slide: cells with an explanation get a marker, and a click opens the balloon */
+(function () {
+  Deck.slides.forEach(d => {
+    const T = TIPS6[d.id]; if (!T || d.__tip6) return; d.__tip6 = true;
+    const b = d.build;
+    d.build = function (root, ctx) {
+      b.call(this, root, ctx);
+      if (ctx.static) return;
+      const tb = root.querySelector('table.l5t tbody'); if (!tb) return;
+      const mark = () => [...tb.rows].forEach((tr, r) => [...tr.cells].forEach((td, c) => { const t = T[r + ',' + c]; td.classList.toggle('tip6c', !!t && !!td.textContent.trim()); }));
+      mark(); ctx.onStep(() => requestAnimationFrame(mark));
+      tb.addEventListener('click', ev => {
+        const td = ev.target.closest('td.tip6c'); if (!td) return; ev.stopPropagation();
+        const t = T[td.parentNode.rowIndex - 1 + ',' + td.cellIndex]; if (t) tip6(td, t[0], t[1]);
+      });
+    };
+  });
+})();
+
+/* one line in the bottom bar says which cells can be clicked, only on slides that have them */
+(function () {
+  const bar = h('div.hint6bar', '👆 תא עם קו צהוב: לחצו עליו כדי לראות איך הוא חושב');
+  document.body.appendChild(bar);
+  setInterval(() => { const d = Deck.slides[Deck.cur]; bar.style.display = d && TIPS6[d.id] && !document.body.classList.contains('printing') ? '' : 'none'; }, 300);
+})();
+/* quiz answers open as a balloon beside the quiz, so the slide never grows */
+document.addEventListener('click', ev => {
+  const slide = ev.target.closest('section.slide'); if (!slide) return;
+  const fbHit = ev.target.closest('.l2-qc>.fb.fbpop');
+  if (fbHit && !ev.target.closest('t,a,.term,button')) { fbHit.style.display = 'none'; return; }
+  const b = ev.target.closest('.l2-qc button'); if (!b) return;
+  const own = b.closest('.l2-qc'), fb = own.querySelector(':scope > div:last-child'); if (!fb) return;
+  slide.querySelectorAll('.l2-qc>.fb.fbpop').forEach(x => { if (x !== fb) x.style.display = 'none'; });
+  slide.querySelectorAll('.l2-qc').forEach(q => { q.style.zIndex = ''; }); own.style.zIndex = '60';
+  const sr = slide.getBoundingClientRect(), r = own.getBoundingClientRect(), up = r.top > sr.top + sr.height * 0.42;
+  fb.classList.add('fbpop'); fb.classList.toggle('up', up); fb.classList.toggle('dn', !up); fb.style.display = '';
+});
+
+/* ---------- map6: the lesson as a funnel ---------- */
+slide({
+  id: 'map6', kick: 'מפת השיעור', kc: 't', title: 'מהמושג ועד שאלת מבחן: חמש תחנות', steps: 5,
+  build(root, ctx) {
+    const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: () => Deck.go(id) }, t);
+    const S = [
+      ['#1e2a4a', 100, 'כל משק לבד', 'משק סגור, עלות שולית, יתרון יחסי. הדוגמה: ״הדר״ ו״זית״.', 't1'],
+      ['#7c3aed', 92, 'למה ומתי סוחרים', 'תנאי 1: עלויות שונות. תנאי 2: מחיר עולמי בתוך הטווח.', 't3'],
+      ['#be185d', 84, 'מה קורה כשסוחרים', 'התמחות, עקומת אפשרויות הצריכה, טבלת הסחר, ומי הרוויח.', 't5'],
+      ['#0f766e', 76, 'עושים לבד, בגיליון', 'ארבעה גיליונות חיים, מהקל לקשה, ודף נוסחאות שאפשר ללחוץ עליו.', 't9'],
+      ['#b45309', 68, 'שאלות בסגנון מבחן', 'דוגמה מנתוני עובדים, שאלות אמריקאיות ברמת בחינה, ומטלה להגשה.', 'x1']];
+    root.appendChild(h('p.t6lead', { html: 'השיעור בנוי כמשפך: מתחילים במושגים על דוגמה אחת, ומסיימים בשאלות ברמת בחינה. כל תחנה נשענת על הקודמת. לחצו על ״לתחנה״ כדי לעבור אליה.' }));
+    const f = h('div.fun6');
+    S.forEach((s, i) => f.appendChild(rv(h('div.st6', { style: 'background:' + s[0] + ';width:' + s[1] + '%' }, h('div.nb', String(i + 1)), h('div', h('b', s[2]), h('span.d', s[3])), go(s[4], 'לתחנה')), i + 1)));
+    root.appendChild(f);
+  }
+});
+
+/* ---------- f6: the formulas of the topic, each beside its application ---------- */
+slide({
+  id: 'f6', kick: 'סדר העבודה ונוסחאות', kc: 't', title: 'כל שאלת סחר: הנוסחה הכללית, וההצבה ב״הדר״ וב״זית״', steps: 9,
+  build(root, ctx) {
+    const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: ev => { ev.stopPropagation(); Deck.go(id); } }, t);
+    const R = [
+      ['עלות שולית של x', 'MC(x) = Ymax / Xmax', m('300 / 600 = 0.5'), m('400 / 400 = 1'), 'כמה y מוותרים על עוד יחידת x. בעקומה ישרה היא קבועה ושווה לשיפוע.', 't2'],
+      ['עלות שולית של y', 'MC(y) = Xmax / Ymax', m('600 / 300 = 2'), m('400 / 400 = 1'), 'ההופכי של ' + m('MC(x)') + ': כמה x מוותרים על עוד יחידת y.', 't2'],
+      ['יתרון יחסי', 'min MC', 'חולצות, כי ' + m('0.5 < 1'), 'טלפונים, כי ' + m('1 < 2'), 'מי שמוותר על פחות מייצר את המוצר. הכמות הגדולה יותר היא יתרון מוחלט, והיא לא קובעת.', 't2'],
+      ['טווח המחיר', 'MC₁(x) < P(x) < MC₂(x)', m('0.5 < P(x) < 1'), 'ובטלפונים: ' + m('1 < P(y) < 2'), 'המוכר צריך לקבל יותר ממה שהמוצר עולה לו, והקונה לשלם פחות ממה שהמוצר עולה לו. מחוץ לטווח אחד מהם מעדיף לייצר לבד.', 't4'],
+      ['המחיר של y', 'P(y) = 1 / P(x)', m('1 / 0.8 = 1.25'), 'אותו מחיר לשתיהן', 'אם חולצה שווה 0.8 טלפון, טלפון שווה ' + m('1 / 0.8 = 1.25') + ' חולצות.', 't4'],
+      ['התמחות', '(Xmax, 0) | (0, Ymax)', m('(600, 0)'), m('(0, 400)'), 'כשהמחיר בטווח, כל משק מייצר רק את מה שזול לו, עד הקצה של עקומת התמורה.', 't5'],
+      ['עקומת אפשרויות הצריכה', 'y = P(x)·Xmax − P(x)·x', m('y = 480 − 0.8x'), m('y = 400 − 0.8x'), 'מנקודת הייצור, בשיפוע המחיר העולמי. מי שמתמחה ב-y: הקצה על ציר x הוא ' + m('P(y)·Ymax') + ', כאן ' + m('400 × 1.25 = 500') + '.', 't6'],
+      ['טבלת הסחר', 'C = Q + Im − Ex', 'מייצאת ' + m('250') + ' חולצות, מייבאת ' + m('200') + ' טלפונים', 'מייצאת ' + m('200') + ' טלפונים, מייבאת ' + m('250') + ' חולצות', 'C צריכה, Q ייצור, Im ייבוא, Ex ייצוא. מה שמשק אחד מייצא, השני מייבא, וייבוא = ייצוא כפול המחיר.', 't7'],
+      ['רווח מסחר', 'y(trade) − (Ymax − MC(x)·x)', m('200 − 125 = 75'), m('200 − 150 = 50'), 'משווים לעקומת התמורה באותה כמות x. אם הצריכה מעל העקומה, המשק הרוויח.', 't8']];
+    const T = h('table.fx6');
+    T.appendChild(h('thead', h('tr', h('th', 'שלב'), h('th', 'הנוסחה הכללית'), h('th', { html: 'ב<span class="hc">״הדר״</span>' }), h('th', { html: 'ב<span class="zc">״זית״</span>' }), h('th', ''))));
+    const tb = h('tbody'); T.appendChild(tb);
+    R.forEach((r, i) => {
+      const tr = rv(h('tr', h('td', h('span.num6', String(i + 1)), r[0]), h('td.f', { html: m(r[1]) }), h('td.hh', { html: r[2] }), h('td.zz', { html: r[3] }), h('td', go(r[5], 'לשקף'))), i + 1);
+      tr.addEventListener('click', () => tip6(tr.cells[1], r[0] + ': למה?', fx(r[1]) + r[4]));
+      tb.appendChild(tr);
+    });
+    root.appendChild(T);
+    root.appendChild(h('div.hint6', { style: 'font-size:14.5px' }, '👆 לחצו על שורה כדי לראות מה הנוסחה אומרת ולמה היא עובדת'));
+    root.appendChild(rv(h('div.card.y', { style: 'margin-top:8px;padding:7px 12px' }, h('div', { html: '<b>ועכשיו:</b> דוגמה בסגנון מבחן, ״חרמון״ ו״מצדה״, מנתוני עובדים. אותו סדר עבודה בדיוק.' })), 9));
+  }
+});
+
+/* ---------- three live sheets: easy, medium, exam ---------- */
+const XS6 = {};
+function sheet6(o) {
+  slide({
+    id: o.id, kick: o.kick, kc: 'y', title: o.title, steps: 0,
+    build(root, ctx) {
+      const q = qcard(o.src, o.story + '<div style="margin-top:6px"><b>נדרש:</b> ' + o.need + '</div>');
+      if (ctx.static) { root.appendChild(h('div.xsg', h('div.stack', q), h('div.stack', ...o.answer()))); return; }
+      const fbBox = h('div.lvfb'), host = h('div.xlhost');
+      root.appendChild(h('div.xsg', h('div.stack.l2-tight', q, fbBox), host));
+      const cfg = o.cfg();
+      cfg.onChange = () => { try { XS6[o.id] = Object.assign({}, api.sheet.raw); } catch (e) { } };
+      const api = window.__XL.mount(host, cfg);
+      host.addEventListener('keydown', ev => ev.stopPropagation());
+      const fb = host.querySelector('.xl-fb'); if (fb) fbBox.appendChild(fb);
+      if (XS6[o.id]) { const z = {}; cfg.targets.forEach(a => { if (XS6[o.id][a] != null) z[a] = XS6[o.id][a]; }); api.putMany(z); }
+    }
+  });
+}
+const wf6 = t => t.replace(/(=[A-Z0-9(][A-Z0-9:\/*+\-().$]*)/g, '<span class="m">$1</span>');
+function cfg6(c) {
+  c.steps.forEach(s => { s.note = wf6(s.note); });
+  Object.values(c.traps).forEach(list => list.forEach(t => { t[1] = wf6(t[1]); }));
+  const pick = ks => Object.fromEntries(ks.map(a => [a, c.sol[a]]));
+  return { traps: c.traps, rows: c.rows, cols: c.cols, widths: c.widths, data: c.data, solution: c.sol, targets: Object.keys(c.sol), vin: [], values: true, headRows: [1], tools: false, tol: 0.011,
+    steps: c.steps.map(s => ({ cells: pick(s.cells), note: s.note })), hints: c.hints, wrongMsg: 'התוצאה אינה נכונה. לחצו על ״הצעד הבא״ כדי לראות את ההסבר לשלב הזה', done: c.done };
+}
+/* xs1: כרם and שקד, the basics: marginal costs, the price range, and the gain from moving 100 tons */
+sheet6({ id: 'xs1', kick: 'בגיליון 1 מתוך 3: קל', title: 'בגיליון: ״כרם״ ו״שקד״, עלויות שוליות, טווח המחיר ורווח מהעברה', src: 'נסו לבד, בגיליון',
+  story: 'משק ״כרם״ יכול לגדל ' + m('500') + ' טון ענבים (x) או ' + m('250') + ' טון זיתים (y). משק ״שקד״ יכול לגדל ' + m('300') + ' טון ענבים או ' + m('450') + ' טון זיתים. העלויות השוליות קבועות. המחיר העולמי של טון ענבים: ' + m('1.25') + ' טון זיתים.',
+  need: 'חשבו לכל משק את העלות השולית של ענבים ושל זיתים. מצאו את טווח המחיר של ענבים ואת מחיר הזיתים. בסוף: אם 100 טון ענבים עוברים ל״כרם״ (ו״שקד״ מגדלת 100 פחות), מה קורה לזיתים בכל משק ובשניהם יחד?',
+  answer: () => [L2.tbl(['', 'כרם', 'שקד'], [['MC(x)', m('0.5'), m('1.5')], ['MC(y)', m('2'), m('0.67')], ['טווח ענבים', m('0.5 < P(x) < 1.5'), ''], ['מחיר זיתים', m('1 / 1.25 = 0.8'), ''], ['שינוי בזיתים', m('−50'), m('+150')], ['יחד', m('+100'), '']])],
+  cfg: () => cfg6({ rows: 10, cols: 7, widths: [190, 76, 76, 16, 210, 80, 80],
+    data: { A1: '', B1: 'כרם', C1: 'שקד', A2: 'Xmax (ענבים)', B2: '500', C2: '300', A3: 'Ymax (זיתים)', B3: '250', C3: '450', A4: 'MC(x), בזיתים', A5: 'MC(y), בענבים',
+      A7: 'מחיר ענבים: גבול תחתון', A8: 'מחיר ענבים: גבול עליון', A9: 'מחיר ענבים בשוק העולמי', B9: '1.25', A10: 'מחיר זיתים, בענבים',
+      E1: 'ניסוי: 100 טון ענבים ל״כרם״', F1: 'כרם', G1: 'שקד', E2: 'שינוי בענבים', F2: '100', G2: '-100', E3: 'שינוי בזיתים', E4: 'שינוי בזיתים, יחד' },
+    sol: { B4: '=B3/B2', C4: '=C3/C2', B5: '=B2/B3', C5: '=C2/C3', B7: '=MIN(B4:C4)', B8: '=MAX(B4:C4)', B10: '=1/B9', F3: '=-F2*B4', G3: '=-G2*C4', F4: '=F3+G3' },
+    steps: [
+      { cells: ['B4', 'C4'], note: 'העלות השולית של ענבים: Ymax חלקי Xmax. ב״כרם״: 250 / 500 = 0.5. בנוסחה: =B3/B2, וגוררים ימינה.' },
+      { cells: ['B5', 'C5'], note: 'העלות השולית של זיתים היא ההופכי: Xmax חלקי Ymax. ב״כרם״: =B2/B3, כלומר 2.' },
+      { cells: ['B7', 'B8'], note: 'טווח המחיר של ענבים: בין העלות השולית הנמוכה לגבוהה. =MIN(B4:C4) נותן 0.5, ו-=MAX(B4:C4) נותן 1.5. אפשר גם להקליד את המספרים.' },
+      { cells: ['B10'], note: 'מחיר הזיתים הוא ההופכי של מחיר הענבים: =1/B9, כלומר 0.8. המחיר 1.25 בתוך הטווח, ולכן יתקיים סחר.' },
+      { cells: ['F3', 'G3'], note: '״כרם״ מגדלת 100 טון ענבים יותר, וכל טון עולה לה 0.5 טון זיתים: =-F2*B4, כלומר 50 פחות. ״שקד״ מגדלת 100 פחות, ומשחררת 1.5 טון זיתים לכל טון: =-G2*C4, כלומר 150 יותר.' },
+      { cells: ['F4'], note: 'יחד: =F3+G3, כלומר 100 טון זיתים יותר, באותה כמות ענבים. זה הרווח מהעברת הייצור למקום הזול.' }],
+    traps: { B4: [['=B2/B3', 'זו העלות של זיתים בענבים. ענבים עולים Ymax חלקי Xmax.']], B7: [['=MIN(B5:C5)', 'B5:C5 הן העלויות של זיתים. הטווח של ענבים נקבע לפי העלויות של ענבים, B4:C4.']], B10: [['=B9', 'זה מחיר הענבים. מחיר הזיתים הוא ההופכי.']], F3: [['=F2*B4', 'כש״כרם״ מגדלת יותר ענבים, הזיתים שלה יורדים. הסימן שלילי.']] },
+    hints: ['ענבים עולים Ymax / Xmax. זיתים: ההופכי.', 'הטווח: בין שתי העלויות השוליות של ענבים.', 'שינוי בזיתים = מינוס השינוי בענבים כפול העלות השולית.'],
+    done: 'נכון. ענבים זולים ב״כרם״ (0.5) וזיתים ב״שקד״ (0.67). הטווח 0.5 עד 1.5, ומעבר של 100 טון ענבים ל״כרם״ מוסיף 100 טון זיתים.' })
+});
+/* xs2: the same two economies trade */
+sheet6({ id: 'xs2', kick: 'בגיליון 2 מתוך 3: בינוני', title: 'בגיליון: ״שקד״ רוצה 200 טון ענבים. טבלת הסחר והרווח', src: 'נסו לבד, בגיליון',
+  story: '״כרם״: ' + m('500') + ' טון ענבים (x) או ' + m('250') + ' טון זיתים (y). ״שקד״: ' + m('300') + ' טון ענבים או ' + m('450') + ' טון זיתים. המחיר העולמי של טון ענבים: ' + m('1.25') + ' טון זיתים. <b>״שקד״ רוצה לצרוך 200 טון ענבים.</b>',
+  need: 'מלאו את טבלת הסחר: ייצור, ייבוא, ייצוא וצריכה של כל משק. בסוף בדקו: כמה זיתים היו לכל משק לבד, באותה כמות ענבים, ומה הרווח.',
+  answer: () => [L2.tbl(['', 'כרם', 'שקד'], [['ייצור', '500 ענבים', '450 זיתים'], ['ייצוא', '200 ענבים', '250 זיתים'], ['ייבוא', '250 זיתים', '200 ענבים'], ['צריכה', m('(300, 250)'), m('(200, 200)')], ['לבד, באותם ענבים', '100 זיתים', '150 זיתים'], ['רווח', '150 זיתים', '50 זיתים']])],
+  cfg: () => cfg6({ rows: 11, cols: 7, widths: [170, 70, 70, 16, 196, 76, 76],
+    data: { A1: '', B1: 'כרם', C1: 'שקד', A2: 'Xmax (ענבים)', B2: '500', C2: '300', A3: 'Ymax (זיתים)', B3: '250', C3: '450', A4: 'MC(x), בזיתים', A6: 'מחיר ענבים, בזיתים', B6: '1.25', A7: '״שקד״ צורכת ענבים', B7: '200',
+      E1: 'טבלת הסחר', F1: 'כרם', G1: 'שקד', E2: 'ייצור ענבים', G2: '0', E3: 'ייצור זיתים', F3: '0', E4: 'ייבוא ענבים', F4: '0', E5: 'ייצוא זיתים', F5: '0', E6: 'ייצוא ענבים', G6: '0', E7: 'ייבוא זיתים', G7: '0',
+      E8: 'צריכת ענבים', E9: 'צריכת זיתים', E10: 'זיתים לבד, באותם ענבים', E11: 'רווח בזיתים' },
+    sol: { B4: '=B3/B2', C4: '=C3/C2', F2: '=B2', G3: '=C3', G4: '=B7', G5: '=G4*B6', F6: '=G4', F7: '=G5', F8: '=F2+F4-F6', G8: '=G2+G4-G6', F9: '=F3+F7-F5', G9: '=G3+G7-G5', F10: '=B3-B4*F8', G10: '=C3-C4*G8', F11: '=F9-F10', G11: '=G9-G10' },
+    steps: [
+      { cells: ['B4', 'C4'], note: 'עלות שולית של ענבים: =B3/B2. ״כרם״ 0.5, ״שקד״ 1.5. ענבים זולים ב״כרם״, ולכן היא תגדל ענבים.' },
+      { cells: ['F2', 'G3'], note: 'התמחות: ״כרם״ מגדלת את כל ה-Xmax שלה בענבים, =B2. ״שקד״ את כל ה-Ymax בזיתים, =C3.' },
+      { cells: ['G4', 'G5'], note: '״שקד״ מייבאת את 200 הטון שהיא רוצה: =B7. היא משלמת בזיתים: כמות כפול מחיר, =G4*B6, כלומר 250.' },
+      { cells: ['F6', 'F7'], note: 'הצד השני של העסקה: מה ש״שקד״ מייבאת, ״כרם״ מייצאת (=G4), ומה ש״שקד״ מייצאת, ״כרם״ מייבאת (=G5).' },
+      { cells: ['F8', 'G8'], note: 'צריכה = ייצור + ייבוא − ייצוא. ענבים ב״כרם״: =F2+F4-F6, כלומר 500 + 0 − 200 = 300. גוררים ימינה.' },
+      { cells: ['F9', 'G9'], note: 'זיתים: =F3+F7-F5. ב״כרם״: 0 + 250 − 0 = 250. ב״שקד״: 450 + 0 − 250 = 200.' },
+      { cells: ['F10', 'G10'], note: 'כמה זיתים היו לכל משק לבד, עם אותם ענבים? על עקומת התמורה: =B3-B4*F8. ב״כרם״: 250 − 0.5 × 300 = 100. ב״שקד״: 450 − 1.5 × 200 = 150.' },
+      { cells: ['F11', 'G11'], note: 'הרווח: =F9-F10. ״כרם״ 150 טון, ״שקד״ 50 טון. שתיהן צורכות מחוץ לעקומת התמורה שלהן.' }],
+    traps: { G5: [['=G4/B6', 'B6 הוא כמה זיתים עולה טון ענבים. על 200 טון משלמים 200 כפול 1.25.']], F8: [['=F2-F4+F6', 'החלפתם בין ייבוא לייצוא. צריכה = ייצור + ייבוא − ייצוא.']], F10: [['=B3-F8', 'כל טון ענבים עולה ל״כרם״ 0.5 טון זיתים, לא טון שלם: =B3-B4*F8.']] },
+    hints: ['מה שמשק אחד מייבא, השני מייצא.', 'ייבוא זיתים = ייצוא ענבים כפול המחיר.', 'צריכה = ייצור + ייבוא − ייצוא.'],
+    done: 'נכון. ״כרם״ צורכת (300, 250) ו״שקד״ (200, 200). רווח: 150 ו-50 טון זיתים.' })
+});
+/* xs3: an exam question from workers data */
+sheet6({ id: 'xs3', kick: 'בגיליון 3 מתוך 3: שאלת מבחן', title: 'בגיליון: ״נגב״ ו״גליל״, שאלת מבחן מנתוני עובדים, מההתחלה עד הסוף', src: 'שאלה בסגנון מבחן, בגיליון',
+  story: 'במשק ״נגב״ 50 עובדים. כל עובד מייצר ביום 12 שמיכות (x) או 3 מעילים (y). במשק ״גליל״ 100 עובדים. כל עובד מייצר 4 שמיכות או 4 מעילים. בשוק העולמי מעיל עולה ' + m('2') + ' שמיכות. <b>״נגב״ רוצה לצרוך 100 מעילים.</b>',
+  need: 'מצאו לכל משק Xmax, Ymax ועלויות שוליות. מצאו את מחיר השמיכה. מלאו את טבלת הסחר, ובדקו את הרווח של כל משק במעילים.',
+  answer: () => [L2.tbl(['', 'נגב', 'גליל'], [['Xmax, Ymax', '600, 150', '400, 400'], ['MC(x), MC(y)', '0.25, 4', '1, 1'], ['ייצור', '600 שמיכות', '400 מעילים'], ['ייצוא', '200 שמיכות', '100 מעילים'], ['צריכה', m('(400, 100)'), m('(200, 300)')], ['רווח במעילים', '50', '100']])],
+  cfg: () => cfg6({ rows: 11, cols: 7, widths: [176, 64, 64, 16, 200, 70, 70],
+    data: { A1: '', B1: 'נגב', C1: 'גליל', A2: 'עובדים', B2: '50', C2: '100', A3: 'שמיכות לעובד', B3: '12', C3: '4', A4: 'מעילים לעובד', B4: '3', C4: '4', A5: 'Xmax (שמיכות)', A6: 'Ymax (מעילים)', A7: 'MC(x), במעילים', A8: 'MC(y), בשמיכות',
+      A9: 'מחיר מעיל, בשמיכות', B9: '2', A10: 'מחיר שמיכה, במעילים', A11: '״נגב״ צורכת מעילים', B11: '100',
+      E1: 'טבלת הסחר', F1: 'נגב', G1: 'גליל', E2: 'ייצור שמיכות', G2: '0', E3: 'ייצור מעילים', F3: '0', E4: 'ייבוא מעילים', G4: '0', E5: 'ייצוא שמיכות', G5: '0', E6: 'ייבוא שמיכות', F6: '0', E7: 'ייצוא מעילים', F7: '0',
+      E8: 'צריכת שמיכות', E9: 'צריכת מעילים', E10: 'מעילים לבד, באותן שמיכות', E11: 'רווח במעילים' },
+    sol: { B5: '=B2*B3', C5: '=C2*C3', B6: '=B2*B4', C6: '=C2*C4', B7: '=B6/B5', C7: '=C6/C5', B8: '=B5/B6', C8: '=C5/C6', B10: '=1/B9',
+      F2: '=B5', G3: '=C6', F4: '=B11', F5: '=F4*B9', G6: '=F5', G7: '=F4', F8: '=F2+F6-F5', G8: '=G2+G6-G5', F9: '=F3+F4-F7', G9: '=G3+G4-G7', F10: '=B6-B7*F8', G10: '=C6-C7*G8', F11: '=F9-F10', G11: '=G9-G10' },
+    steps: [
+      { cells: ['B5', 'C5', 'B6', 'C6'], note: 'מנתוני עובדים: Xmax = עובדים כפול שמיכות לעובד, =B2*B3, כלומר 600 ב״נגב״. Ymax: =B2*B4, כלומר 150.' },
+      { cells: ['B7', 'C7', 'B8', 'C8'], note: 'עלות שולית של שמיכה: =B6/B5. ״נגב״ 0.25, ״גליל״ 1. של מעיל: ההופכי, 4 ו-1. ל״גליל״ פחות עובדים יעילים, ובכל זאת יתרון יחסי במעילים.' },
+      { cells: ['B10'], note: 'מחיר שמיכה = 1 חלקי מחיר מעיל: =1/B9, כלומר 0.5. הטווח של שמיכה: בין 0.25 ל-1. 0.5 בפנים: יש סחר.' },
+      { cells: ['F2', 'G3'], note: 'התמחות: ״נגב״ מייצרת 600 שמיכות (=B5), ״גליל״ 400 מעילים (=C6).' },
+      { cells: ['F4', 'F5'], note: '״נגב״ מייבאת 100 מעילים (=B11) ומשלמת 2 שמיכות לכל אחד: =F4*B9, כלומר 200 שמיכות.' },
+      { cells: ['G6', 'G7'], note: '״גליל״ מייבאת את השמיכות ש״נגב״ מייצאת (=F5) ומייצאת את המעילים ש״נגב״ מייבאת (=F4).' },
+      { cells: ['F8', 'G8', 'F9', 'G9'], note: 'צריכה = ייצור + ייבוא − ייצוא. ״נגב״: (400, 100). ״גליל״: (200, 300).' },
+      { cells: ['F10', 'G10', 'F11', 'G11'], note: 'לבד, באותן שמיכות: =B6-B7*F8. ״נגב״: 150 − 0.25 × 400 = 50 מעילים, ועכשיו 100: רווח 50. ״גליל״: 400 − 200 = 200, ועכשיו 300: רווח 100.' }],
+    traps: { B5: [['=B2+B3', 'מכפילים עובדים בכמות לעובד, לא מחברים.']], B7: [['=B5/B6', 'זו העלות של מעיל. שמיכה עולה Ymax חלקי Xmax.']], F5: [['=F4/B9', 'כל מעיל עולה 2 שמיכות: 100 כפול 2.']], F10: [['=B6-B8*F8', 'B8 היא העלות של מעיל. לאורך עקומת התמורה כל שמיכה עולה MC(x), B7.']] },
+    hints: ['Xmax = עובדים × שמיכות לעובד.', 'MC(x) = Ymax / Xmax.', 'ייצוא שמיכות = ייבוא מעילים × מחיר מעיל.'],
+    done: 'נכון, כמו בבחינה. ״נגב״ צורכת (400, 100) ו״גליל״ (200, 300). רווח: 50 ו-100 מעילים.' })
+});
+
+/* ---------- exam level multiple choice ---------- */
+const qxStory = '<b class="hc">משק ״אגם״</b>: 200 עובדים, כל עובד מייצר 6 טון קפה (x) או 2 טון תה (y). <b class="zc">משק ״הר״</b>: 100 עובדים, כל עובד מייצר 3 טון קפה או 3 טון תה.';
+function qxSlide(id, title, qs, first) {
+  slide({
+    id, kick: 'שאלות ברמת בחינה', kc: 'p', title, steps: qs.length,
+    build(root, ctx) {
+      root.appendChild(qcard('שאלות אמריקאיות ברמת בחינה', qxStory + (first ? '' : ' המחיר העולמי: טון תה = ' + m('2') + ' טון קפה.')));
+      const g = h('div.qx6g', { style: 'margin-top:10px' });
+      qs.forEach(([q, opts], i) => g.appendChild(rv(qc(ctx, q, opts), i + 1)));
+      root.appendChild(g);
+    }
+  });
+}
+qxSlide('qx6a', '״אגם״ ו״הר״: יתרון מוחלט, יתרון יחסי ומחיר', [
+  ['<b>1.</b> איזו טענה נכונה?', [
+    { t: 'ל״אגם״ יתרון מוחלט בשני המוצרים, ול״הר״ יתרון יחסי בתה', ok: true, why: '״אגם״ מייצרת יותר: 1,200 טון קפה מול 300, ו-400 טון תה מול 300. אבל תה עולה ל״אגם״ ' + m('1,200 / 400 = 3') + ' טון קפה, ול״הר״ רק 1.' },
+    { t: 'ל״אגם״ יתרון יחסי בשני המוצרים', why: 'יתרון יחסי בשני המוצרים לא קיים: מי שזול ב-x יקר ב-y, כי ' + m('MC(y) = 1 / MC(x)') + '.' },
+    { t: 'אין בסיס לסחר, כי ל״אגם״ יתרון מוחלט', why: 'הבסיס לסחר הוא עלויות שוליות שונות: 1/3 מול 1. יתרון מוחלט לא קובע.' },
+    { t: 'ל״הר״ יתרון יחסי בקפה', why: 'קפה עולה ל״הר״ טון תה, ול״אגם״ רק שליש. היתרון בקפה ל״אגם״.' }]],
+  ['<b>2.</b> באיזה מחיר לטון תה, בטונות קפה, יתקיים סחר?', [
+    { t: m('2'), ok: true, why: 'הטווח של תה: בין העלויות השוליות של תה, 1 ב״הר״ ו-3 ב״אגם״. 2 בפנים.' },
+    { t: m('1'), why: 'בדיוק העלות של ״הר״: היא לא מרוויחה דבר, ואין לה סיבה למכור.' },
+    { t: m('3'), why: 'בדיוק העלות של ״אגם״: היא לא חוסכת דבר בקנייה.' },
+    { t: m('0.5'), why: 'מתחת ל-1. ״הר״ תקבל פחות ממה שתה עולה לה, ולא תמכור.' }]],
+  ['<b>3.</b> המחיר: טון תה = 2 טון קפה. מהו הקצה של עקומת אפשרויות הצריכה של ״אגם״ על ציר התה?', [
+    { t: m('600') + ' טון', ok: true, why: '״אגם״ מתמחה בקפה: 1,200 טון. טון קפה שווה ' + m('1 / 2') + ' טון תה. מוכרת הכול: ' + m('1,200 × 0.5 = 600') + '.' },
+    { t: m('400') + ' טון', why: 'זה הקצה של עקומת התמורה, בלי סחר. עם סחר הקצה גבוה יותר.' },
+    { t: m('2,400') + ' טון', why: 'כפלתם במחיר התה. על טון קפה מקבלים חצי טון תה, לא שניים.' },
+    { t: m('300') + ' טון', why: 'זה ה-Ymax של ״הר״.' }]],
+  ['<b>4.</b> ״הר״ רוצה לצרוך 120 טון קפה. כמה טון תה היא צורכת?', [
+    { t: m('240'), ok: true, why: '״הר״ מתמחה בתה: 300. על 120 טון קפה היא משלמת ' + m('120 × 0.5 = 60') + ' טון תה. נשארים ' + m('300 − 60 = 240') + '.' },
+    { t: m('180'), why: 'זה מה שהיה לה לבד: ' + m('300 − 1 × 120') + '. עם סחר הקפה זול יותר.' },
+    { t: m('60'), why: 'זה מה שהיא מייצאת. הצריכה היא מה שנשאר.' },
+    { t: m('300'), why: 'זו כל כמות התה שהיא מייצרת. חלק ממנה היא מוסרת ל״אגם״ תמורת הקפה.' }]]
+], true);
+qxSlide('qx6b', '״אגם״ ו״הר״: צריכה, רווח ואיחוד משקים', [
+  ['<b>5.</b> בהמשך לשאלה 4: בכמה טון תה הרוויחה ״הר״, באותה כמות קפה?', [
+    { t: m('60'), ok: true, why: 'לבד, עם 120 טון קפה: ' + m('300 − 120 = 180') + ' טון תה. עם סחר 240. הרווח ' + m('240 − 180 = 60') + '.' },
+    { t: m('240'), why: 'זו הצריכה, לא הרווח. משווים לעקומת התמורה באותה כמות קפה.' },
+    { t: m('120'), why: 'זו כמות הקפה, לא הרווח בתה.' },
+    { t: m('0'), why: 'הנקודה ' + m('(120, 240)') + ' מעל עקומת התמורה של ״הר״, ולכן יש רווח.' }]],
+  ['<b>6.</b> בהמשך: מה צורכת ״אגם״?', [
+    { t: m('(1,080, 60)'), ok: true, why: 'מייצרת 1,200 טון קפה, מייצאת 120 ומייבאת 60 טון תה.' },
+    { t: m('(1,200, 0)'), why: 'זו נקודת הייצור. הצריכה כוללת את הסחר.' },
+    { t: m('(1,080, 120)'), why: 'על 120 טון קפה היא מקבלת חצי טון תה לכל טון: 60, לא 120.' },
+    { t: m('(120, 240)'), why: 'זו הצריכה של ״הר״.' }]],
+  ['<b>7.</b> ״אגם״ ו״הר״ מתאחדות למשק אחד. מהי העלות השולית של טון הקפה ה-1,300?', [
+    { t: m('1') + ' טון תה', ok: true, why: 'העקומה המשותפת: ' + m('(0, 700)') + ', ואז ״אגם״ עוברת לקפה (זולה, 1/3) עד ' + m('(1,200, 300)') + ', ואז ״הר״ עד ' + m('(1,500, 0)') + '. הטון ה-1,300 בקטע של ״הר״: שיפוע 1.' },
+    { t: m('1 / 3') + ' טון תה', why: 'זה השיפוע בקטע הראשון, עד 1,200 טון. הטון ה-1,300 כבר מעבר לו.' },
+    { t: m('3') + ' טון תה', why: 'זו העלות של תה ב״אגם״, בקפה.' },
+    { t: m('0.5') + ' טון תה', why: 'זה המחיר העולמי של קפה. במשק המאוחד מחשבים לפי השיפועים.' }]],
+  ['<b>8.</b> המחיר העולמי של טון תה עלה ל-3.5 טון קפה. מה יקרה?', [
+    { t: 'לא יתקיים סחר בין המשקים', ok: true, why: '3.5 מעל 3, הגבול העליון. ״אגם״ יכולה לייצר תה בעצמה ב-3 טון קפה, ולא תשלם 3.5.' },
+    { t: '״הר״ תייצא יותר תה', why: '״הר״ הייתה שמחה למכור, אבל אין מי שיקנה ממנה במחיר הזה.' },
+    { t: 'שני המשקים ירוויחו יותר', why: 'מחוץ לטווח אחד המשקים מעדיף לייצר לבד, ולכן אין עסקה.' },
+    { t: '״אגם״ תתמחה בתה', why: 'תה עולה ל״אגם״ 3. היא לא תייצר לשם מכירה ב-3.5 למשק שמייצר אותו ב-1.' }]]
+]);
+
+/* ---------- mcq6: the submission assignment 6.16 to 6.25 (stems and options; full solutions in the PDF) ---------- */
+slide({
+  id: 'mcq6', kick: 'מטלה להגשה', kc: 'y', title: 'מטלה 6: שאלות 6.16 עד 6.25 על סחר בינלאומי', steps: 0,
+  build(root, ctx) {
+    if (typeof SUB6 === 'undefined' || !SUB6) { root.appendChild(h('div.card', 'המטלה תפורסם בקובץ נפרד באתר הקורס.')); return; }
+    const S = SUB6;
+    root.appendChild(h('div.m6top',
+      h('div.card.l2-subm', { style: 'font-size:14.5px;line-height:1.45' }, h('b', '📮 להגשה עד ' + S.due + '. '), h('span', { html: 'ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״. הגשה במקום אחר במודל תגיע רק למר שלומי כץ, ולא אליי. הפתרון המלא והמפורט בקובץ באתר, ליד שיעור 6.' }),
+        ctx.static ? null : h('div', { style: 'margin-top:5px' }, h('a.btn', { href: '../../materials/lesson6-mcq.pdf?v=20261129', target: '_blank', rel: 'noopener' }, 'המטלה עם הפתרונות (PDF)'))),
+      h('div.card.l3-q', { style: 'font-size:14.5px;line-height:1.45' }, h('span', { html: S.story }))));
+    const g = h('div.m6g');
+    S.q.forEach(q => g.appendChild(h('div.m6q', h('div', h('span.qn', q.id), h('span', { html: q.stem })), h('ol', q.opts.map((o, i) => h('li', h('b', 'אבגדה'[i] + '.'), h('span', { html: o })))))));
+    root.appendChild(g);
+  }
+});
+
+/* ---------- sparse slides grow: their main block is zoomed to use the screen ---------- */
+(function () {
+  const Z = { map6: [['.fun6', 1.12], ['.t6lead', 1.1]], q6a: [['.q6g', 1.3]], q6b: [['.q6g', 1.22]], qx6a: [['.qx6g', 1.22]], qx6b: [['.qx6g', 1.36]], sum6: [['.s5g', 1.38]], end6: [['.t6map', 1.4]], xs3: [['.xlhost', 0.97]], t8: [['table.l5t', 0.95]], x3: [['table.l5t', 0.87]], t2: [['table.l5t', 1.12]], xs1: [['.xsg .l3-q', 1.14]] };
+  Deck.slides.forEach(d => {
+    const z = Z[d.id]; if (!z || d.__z6) return; d.__z6 = true; const b = d.build;
+    d.build = function (root, ctx) { b.call(this, root, ctx); z.forEach(([sel, k]) => root.querySelectorAll(sel).forEach(e => { e.style.zoom = k; })); };
+  });
+})();
+
+/* ---------- lesson 6 keeps only its own slides, in this order ---------- */
+(function () {
+  const KEEP = ['cover', 'map6', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 'f6', 'x1', 'x2', 'x3', 'xs1', 'xs2', 'xs3', 'q6a', 'q6b', 'qx6a', 'qx6b', 'sum6', 'mcq6', 'end6'];
   const S = Deck.slides;
   for (let i = S.length - 1; i >= 0; i--) if (!KEEP.includes(S[i].id)) S.splice(i, 1);
   S.sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
