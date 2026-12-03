@@ -3639,7 +3639,7 @@ slide({
 
 /* ---------- sparse slides grow: their main block is zoomed to use the screen ---------- */
 (function () {
-  const Z = { map6: [['.fun6', 1.09], ['.t6lead', 1.1]], q6a: [['.q6g', 1.3]], q6b: [['.q6g', 1.22]], qx6a: [['.qx6g', 1.22]], qx6b: [['.qx6g', 1.36]], sum6: [['.s5g', 1.38]], end6: [['.t6map', 1.4]], xs3: [['.xlhost', 0.97]], t8: [['table.l5t', 0.95]], x3: [['table.l5t', 0.87]], t2: [['table.l5t', 1.12]], xs1: [['.xsg .l3-q', 1.14]] };
+  const Z = { map6: [['.fun6', 1.09], ['.t6lead', 1.1]], q6a: [['.q6g', 1.3]], q6b: [['.q6g', 1.22]], qx6a: [['.qx6g', 1.22]], qx6b: [['.qx6g', 1.22]], sum6: [['.s5g', 1.38]], end6: [['.t6map', 1.4]], xs3: [['.xlhost', 0.97]], t8: [['table.l5t', 0.95]], x3: [['table.l5t', 0.87]], t2: [['table.l5t', 1.12]], xs1: [['.xsg .l3-q', 1.14]] };
   Deck.slides.forEach(d => {
     const z = Z[d.id]; if (!z || d.__z6) return; d.__z6 = true; const b = d.build;
     d.build = function (root, ctx) { b.call(this, root, ctx); z.forEach(([sel, k]) => root.querySelectorAll(sel).forEach(e => { e.style.zoom = k; })); };
