@@ -3655,6 +3655,291 @@ slide({
   Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !KEEP.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
 })();
 
+/* ===== lesson 6: the trade table, cell by cell. A bridge from t7 (the numbers) to the live sheet t9 (the same layout).
+   Four colours, four stages: production, the deal (export out in red, import in in blue, with arrows that cross from one economy
+   to the other), consumption, gain. Every cell, row name and arrow explains itself on a click; a side balloon points at the row
+   being filled and gives the formula, the substitution, the value and the sheet formula. ===== */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `
+  .tfg{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:18px;align-items:start}
+  .tfw{position:relative}
+  .tfg.st{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.tfg.st .tfw{zoom:.75}.tfg.st .tfleg{font-size:12.5px}
+  table.tf6{border-collapse:separate;border-spacing:0 3px;width:100%;font-size:16.5px}
+  table.tf6 th{background:var(--ink);color:#fff;padding:5px 8px;font-size:15.5px;text-align:center}
+  table.tf6 th.lbh{text-align:right;border-radius:0 10px 10px 0}
+  table.tf6 th.rnh{background:#d5dae6;color:#475569;font-size:12px;border-radius:0 8px 8px 0}
+  table.tf6 th.lane{background:transparent}
+  table.tf6 th.hh{border-radius:10px 0 0 10px}
+  table.tf6 th.zz{border-radius:10px}
+  table.tf6 th small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+  table.tf6 td{height:41px;padding:0 8px}
+  table.tf6 td.rn{width:24px;color:#64748b;font-size:12.5px;text-align:center;background:#eef0f5;border-radius:0 8px 8px 0;font-weight:700}
+  table.tf6 td.lb{font-weight:800;border-right:6px solid var(--fc);background:var(--fb);color:var(--fc);cursor:pointer;white-space:nowrap;font-size:16px}
+  table.tf6 td.lb:hover{filter:brightness(.96)}
+  table.tf6 td.lb .sn{display:inline-flex;width:21px;height:21px;border-radius:50%;background:var(--fc);color:#fff;font-size:12.5px;align-items:center;justify-content:center;margin-left:6px;vertical-align:1px}
+  table.tf6 td.v{box-sizing:border-box;width:122px;text-align:center;background:#fff;border:1.5px solid #dfe3ec;border-radius:9px;position:relative;transition:background .3s}
+  table.tf6 td.v.q{color:#c3cad8;font-weight:800;font-size:19px}
+  table.tf6 td.v.z{color:#8a94a6;background:#f4f5f8;cursor:pointer;font-weight:700}
+  table.tf6 td.v.z:hover{background:#e9ecf2}
+  table.tf6 td.v.on{background:var(--fb);color:var(--fc);font-weight:800;border-color:var(--fc);cursor:pointer}
+  table.tf6 td.v.on:hover{filter:brightness(.95)}
+  table.tf6 td.v small{font-size:12.5px;font-weight:700;margin-right:3px}
+  table.tf6 td.v.now{box-shadow:0 0 0 3px var(--fc);animation:tfpulse 1s ease 3}
+  table.tf6 td.v.src{box-shadow:0 0 0 2.5px var(--fc)}
+  table.tf6 td.lane{width:200px;min-width:200px;padding:0;position:relative;vertical-align:top}
+  @keyframes tfpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--fc) 35%,transparent)}}
+  .tfbd{position:absolute;top:-10px;right:-8px;min-width:24px;height:24px;border-radius:12px;background:var(--fc);color:#fff;font:900 16px/24px Rubik,Heebo,sans-serif;text-align:center;padding:0 5px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+  .tfsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+  .tfsvg path.hit{pointer-events:stroke;cursor:pointer}
+  .tfsvg path.ln{stroke-dasharray:100;stroke-dashoffset:0}
+  .tfsvg path.ln.draw{animation:tfdraw 1s ease both}
+  @keyframes tfdraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  .tfchip{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #1e2a4a;border-radius:14px;padding:1px 9px;font:800 13px/1.45 Rubik,Heebo,sans-serif;white-space:nowrap;cursor:pointer;z-index:3;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+  .tfchip:hover{background:#fff8e1}
+  .tfchip.cv{border-color:#dc2626;color:#dc2626;padding:0 7px;font-size:13px;transform:none;left:auto!important;top:auto!important;right:-46px;bottom:-12px}
+  .tfchip.pop{animation:l5pop .35s ease both}
+  .tfleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;font-size:14px;font-weight:700;align-items:center}
+  .tfleg span{display:inline-flex;align-items:center;gap:5px}
+  .tfleg i{width:15px;height:15px;border-radius:4px;display:inline-block;border:2px solid var(--fc);background:var(--fb)}
+  .tfside{display:flex;flex-direction:column;gap:8px}
+  .tfside .l3-q{font-size:15.5px;line-height:1.5;margin:0}
+  .tflad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .tflad span{border-radius:10px;padding:4px 4px;font:800 13.5px Rubik,Heebo,sans-serif;text-align:center;background:#eef0f5;color:#8a94a6;border:2px solid transparent;transition:all .3s}
+  .tflad span.done{background:var(--fb);color:var(--fc);border-color:var(--fc)}
+  .tflad span.cur{background:var(--fc);color:#fff;border-color:var(--fc);transform:scale(1.05)}
+  .tflad span.deal.cur{background:linear-gradient(90deg,#1d4ed8,#dc2626);border-color:#7c3aed}
+  .tfb{position:relative;background:#fff;border:2.5px solid var(--fc);border-radius:14px;padding:8px 13px 10px;font-size:16px;line-height:1.55;box-shadow:0 6px 18px rgba(0,0,0,.09)}
+  .tfb.pop{animation:l5pop .3s ease both}
+  .tfb::after{content:'';position:absolute;right:-22px;top:var(--ty,30px);border:10px solid transparent;border-left-color:var(--fc);transform:translateY(-50%)}
+  .tfb h4{margin:0 0 4px;color:var(--fc);font-size:17px}
+  .tfb p{margin:0 0 5px}
+  .tfb .ln{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:baseline;margin-top:3px}
+  .tfb .ln .lb{background:#f1f3f8;border-radius:7px;font-size:12.5px;font-weight:800;color:#475569;text-align:center;padding:1px 4px}
+  .tfb .ok{color:#15803d;font-weight:800}
+  .tfb ol{margin:2px 0 0;padding:0 20px 0 0}.tfb ol li{margin-bottom:3px}
+  .kP,.kI,.kE,.kC,.kG{font-weight:800;border-radius:6px;padding:0 4px;white-space:nowrap}
+  .kP{color:#a16207;background:#fff4d1}.kI{color:#1d4ed8;background:#e8f0ff}.kE{color:#dc2626;background:#ffeaea}.kC{color:#15803d;background:#e6f7ec}.kG{color:#be185d;background:#fdedf5}
+  .tfgo{margin-top:7px;display:inline-block;background:var(--ink);color:#fff;border-radius:18px;padding:4px 14px;font-weight:800;cursor:pointer}
+  .tfback{display:inline-block;margin-top:6px;background:#fff8e1;border:1.5px solid #f2b705;border-radius:16px;padding:2px 11px;font-weight:800;font-size:14px;color:#7a4b00;cursor:pointer}
+  @media print{.tfb::after{display:none}}
+  `;
+  document.head.appendChild(st);
+})();
+
+const TF6 = (() => {
+  const FAM = { P: ['#a16207', '#fff4d1'], I: ['#1d4ed8', '#e8f0ff'], E: ['#dc2626', '#ffeaea'], C: ['#15803d', '#e6f7ec'], G: ['#be185d', '#fdedf5'], N: ['#1e2a4a', '#f1f3f8'] };
+  const K = (f, t) => '<span class="k' + f + '">' + t + '</span>';
+  const L = (lab, html) => '<div class="ln"><span class="lb">' + lab + '</span><span>' + html + '</span></div>';
+  const XL = s => m(s);
+  const sh = '<span class="hc">״הדר״</span>', sz = '<span class="zc">״זית״</span>';
+  /* rows of the sheet, E2:G11. [sheet row, family, stage, icon, label, label tip, F cell, G cell]; a cell: [step, number, unit, tip title, tip] (step 0 = given zero) */
+  const ROWS = [
+    [2, 'P', 1, '🏭', 'ייצור חולצות', 'כמה חולצות המשק מייצר בעצמו.',
+      [1, '600', 'חולצות', 'ייצור החולצות של ״הדר״', 'היתרון היחסי שלה בחולצות, ולכן היא מתמחה: כל ה-Xmax שלה, ' + m('600') + '. בגיליון: ' + XL('=B2')],
+      [0, '0', '', 'למה 0?', '״זית״ מתמחה בטלפונים. היא לא מייצרת אף חולצה.']],
+    [3, 'P', 1, '🏭', 'ייצור טלפונים', 'כמה טלפונים המשק מייצר בעצמו.',
+      [0, '0', '', 'למה 0?', '״הדר״ מתמחה בחולצות. היא לא מייצרת אף טלפון. לכן כל טלפון שהיא רוצה צריך להגיע מבחוץ.'],
+      [1, '400', 'טלפונים', 'ייצור הטלפונים של ״זית״', 'היתרון היחסי שלה בטלפונים: כל ה-Ymax שלה, ' + m('400') + '. בגיליון: ' + XL('=C3')]],
+    [4, 'I', 2, '📥', 'ייבוא טלפונים', '<b>ייבוא = נכנס.</b> מה שהמשק קונה ממשק אחר.',
+      [2, '200', 'טלפונים', 'ייבוא הטלפונים של ״הדר״', 'הנתון בשאלה: ״הדר״ רוצה 200 טלפונים. היא לא מייצרת טלפונים, ולכן כל ה-200 נכנסים מבחוץ. בגיליון: ' + XL('=B9')],
+      [0, '0', '', 'למה 0?', '״זית״ מייצרת טלפונים בעצמה. משק לא קונה את מה שהוא מייצר.']],
+    [5, 'E', 2, '📤', 'ייצוא חולצות', '<b>ייצוא = יוצא.</b> מה שהמשק מוכר למשק אחר. בזה הוא משלם על הייבוא.',
+      [3, '250', 'חולצות', 'ייצוא החולצות של ״הדר״', 'ככה ״הדר״ משלמת על הטלפונים. כל טלפון עולה 1.25 חולצות:' + fx('200 × 1.25 = 250') + 'בגיליון: ' + XL('=F4*B7')],
+      [0, '0', '', 'למה 0?', '״זית״ לא מייצרת חולצות. אין לה חולצות למכור.']],
+    [6, 'I', 2, '📥', 'ייבוא חולצות', '<b>ייבוא = נכנס.</b> מה שהמשק קונה ממשק אחר.',
+      [0, '0', '', 'למה 0?', '״הדר״ מייצרת חולצות בעצמה. משק לא קונה את מה שהוא מייצר.'],
+      [4, '250', 'חולצות', 'ייבוא החולצות של ״זית״', 'אותן 250 חולצות ש״הדר״ מייצאת. מה שיוצא מ״הדר״ נכנס ל״זית״. בגיליון: ' + XL('=F5')]],
+    [7, 'E', 2, '📤', 'ייצוא טלפונים', '<b>ייצוא = יוצא.</b> מה שהמשק מוכר למשק אחר.',
+      [0, '0', '', 'למה 0?', '״הדר״ לא מייצרת טלפונים. אין לה טלפונים למכור.'],
+      [5, '200', 'טלפונים', 'ייצוא הטלפונים של ״זית״', 'אותם 200 טלפונים ש״הדר״ מייבאת. בגיליון: ' + XL('=F4')]],
+    [8, 'C', 3, '🛒', 'צריכת חולצות', '<b>צריכה = מה שנשאר לאנשים במשק.</b> ייצור + ייבוא − ייצוא.',
+      [6, '350', 'חולצות', 'החולצות של ״הדר״', fx('600 + 0 − 250 = 350') + 'בגיליון: ' + XL('=F2+F6-F5')],
+      [8, '250', 'חולצות', 'החולצות של ״זית״', fx('0 + 250 − 0 = 250') + 'כל החולצות שלה הגיעו מבחוץ. בגיליון: ' + XL('=G2+G6-G5')]],
+    [9, 'C', 3, '🛒', 'צריכת טלפונים', '<b>צריכה = מה שנשאר לאנשים במשק.</b> ייצור + ייבוא − ייצוא.',
+      [7, '200', 'טלפונים', 'הטלפונים של ״הדר״', fx('0 + 200 − 0 = 200') + 'בדיוק מה שרצתה. בגיליון: ' + XL('=F3+F4-F7')],
+      [9, '200', 'טלפונים', 'הטלפונים של ״זית״', fx('400 + 0 − 200 = 200') + 'בגיליון: ' + XL('=G3+G4-G7')]],
+    [10, 'G', 4, '🧍', 'טלפונים לבד, באותן חולצות', 'כמה טלפונים היו למשק בלי סחר, אילו צרך אותה כמות חולצות. נקודה על עקומת התמורה שלו.',
+      [10, '125', 'טלפונים', '״הדר״ לבד', 'על עקומת התמורה, עם 350 חולצות:' + fx('300 − 0.5 × 350 = 125') + 'בגיליון: ' + XL('=B3-B4*F8')],
+      [11, '150', 'טלפונים', '״זית״ לבד', 'על עקומת התמורה, עם 250 חולצות:' + fx('400 − 1 × 250 = 150') + 'בגיליון: ' + XL('=C3-C4*G8')]],
+    [11, 'G', 4, '⭐', 'רווח בטלפונים', 'כמה טלפונים יותר יש למשק בזכות הסחר, באותה כמות חולצות.',
+      [10, '75', 'טלפונים', 'הרווח של ״הדר״', fx('200 − 125 = 75') + 'בגיליון: ' + XL('=F9-F10')],
+      [11, '50', 'טלפונים', 'הרווח של ״זית״', fx('200 − 150 = 50') + 'בגיליון: ' + XL('=G9-G10')]]];
+  /* per step: the colour of the balloon, the rows it points at, the cells it marks with a sign, and its text */
+  const S = [
+    { f: 'N', rows: [], t: 'איך קוראים את הטבלה',
+      b: '<p>זו טבלת הסחר מהגיליון בשקף הבא, עם המספרים של ' + sh + ' ו' + sz + '. השורות באותו סדר, ומספרי השורות בצד הם מספרי השורות בגיליון.</p>' +
+        '<p><b>כל צבע הוא שלב</b>, וממלאים מלמעלה למטה: ' + K('P', '1 ייצור') + ' ' + '2 העסקה: ' + K('I', 'ייבוא') + K('E', 'ייצוא') + ' ' + K('C', '3 צריכה') + ' ' + K('G', '4 רווח') + '.</p>' +
+        '<p>' + K('I', 'ייבוא = נכנס') + ' ' + K('E', 'ייצוא = יוצא') + '. סימן שאלה: עוד נחשב. האפסים כבר בגיליון.</p><p>👆 לחצו על כל תא, על שם של שורה ועל כל חץ.</p>' },
+    { f: 'P', rows: [2, 3], t: 'שלב 1 · ייצור: מי מייצר מה?',
+      b: '<p>המחיר בטווח, ולכן כל משק <b>מתמחה</b>: מייצר רק את המוצר שזול לו, עד הסוף.</p>' +
+        L('' + sh, K('P', '600 חולצות') + ', כל ה-Xmax.') + L('' + sz, K('P', '400 טלפונים') + ', כל ה-Ymax.') +
+        L('האפסים', '״הדר״ לא מייצרת טלפונים, ו״זית״ לא מייצרת חולצות.') + L('בגיליון', XL('F2: =B2') + ' &nbsp; ' + XL('G3: =C3')) },
+    { f: 'I', rows: [4], t: 'שלב 2 · העסקה: מתחילים מהנתון',
+      b: '<p>' + sh + ' רוצה <b>200 טלפונים</b>. כמה היא מייצרת? אפס (שורה 3). אז מאיפה הם יגיעו?</p>' +
+        L('תשובה', 'מבחוץ. כל ה-200 ' + K('I', 'נכנסים') + ': זה ' + K('I', 'ייבוא 200 טלפונים') + '.') + L('בגיליון', XL('F4: =B9')) },
+    { f: 'E', rows: [5], t: 'שלב 2 · העסקה: במה ״הדר״ משלמת?',
+      b: '<p>טלפונים לא מקבלים בחינם. ' + sh + ' משלמת <b>בחולצות</b>, וכל טלפון עולה ' + m('1.25') + ' חולצות.</p>' +
+        L('נוסחה', 'ייצוא = ייבוא × מחיר הטלפון') + L('הצבה', m('200 × 1.25')) + L('תוצאה', K('E', '250 חולצות יוצאות') + ' מ״הדר״') + L('בגיליון', XL('F5: =F4*B7')) +
+        '<p style="margin-top:5px;font-size:14.5px">⚠️ לא ' + m('200 × 0.8') + ': משלמים על טלפונים, ולכן לפי מחיר הטלפון.</p>' },
+    { f: 'I', rows: [6], t: 'שלב 2 · העסקה: החץ הראשון',
+      b: '<p>250 החולצות לא נעלמות. הן עוברות ל' + sz + '. <b>זו אותה עסקה, בשתי שורות:</b></p>' +
+        L('' + sh, 'החולצות ' + K('E', 'יוצאות') + ': ייצוא, שורה 5.') + L('' + sz, 'אותן חולצות ' + K('I', 'נכנסות') + ': ייבוא, שורה 6.') +
+        L('הכלל', 'מה שמשק אחד מייצא, השני מייבא.') + L('בגיליון', XL('G6: =F5')) },
+    { f: 'E', rows: [7], t: 'שלב 2 · העסקה: החץ השני',
+      b: '<p>ו-200 הטלפונים ש' + sh + ' מייבאת? ' + sz + ' שולחת אותם.</p>' +
+        L('' + sz, 'הטלפונים ' + K('E', 'יוצאים') + ': ייצוא, שורה 7.') + L('' + sh, 'אותם טלפונים ' + K('I', 'נכנסים') + ': ייבוא, שורה 4.') + L('בגיליון', XL('G7: =F4')) +
+        '<p style="margin-top:5px">שימו לב לצורת ה-X: כל חץ יוצא משורה ' + K('E', 'אדומה') + ' של משק אחד ונכנס לשורה ' + K('I', 'כחולה') + ' של השני, באותו מוצר ובאותו מספר.</p>' },
+    { f: 'C', rows: [8], t: 'שלב 3 · צריכה: כמה חולצות נשארות ל״הדר״?',
+      b: '<p>חשבו על <b>מחסן</b>: מה שנכנס (ייצור וייבוא), פחות מה שיצא (ייצוא), הוא מה שנשאר לצרוך.</p>' +
+        L('נוסחה', K('C', 'צריכה') + ' = ' + K('P', 'ייצור') + ' + ' + K('I', 'ייבוא') + ' − ' + K('E', 'ייצוא')) +
+        L('הצבה', K('P', '600') + ' + ' + K('I', '0') + ' − ' + K('E', '250')) + L('תוצאה', K('C', '350 חולצות')) + L('בגיליון', XL('F8: =F2+F6-F5')) +
+        '<p style="margin-top:5px;font-size:14.5px">שלושת התאים מסומנים בטבלה ב-+ וב-−.</p>' },
+    { f: 'C', rows: [9], t: 'שלב 3 · צריכה: הטלפונים של ״הדר״',
+      b: L('נוסחה', K('C', 'צריכה') + ' = ' + K('P', 'ייצור') + ' + ' + K('I', 'ייבוא') + ' − ' + K('E', 'ייצוא')) +
+        L('הצבה', K('P', '0') + ' + ' + K('I', '200') + ' − ' + K('E', '0')) + L('תוצאה', K('C', '200 טלפונים')) + L('בגיליון', XL('F9: =F3+F4-F7')) +
+        '<p style="margin-top:5px" class="ok">✓ בדיקה: 200, בדיוק מה ש״הדר״ רצתה. ״הדר״ צורכת ' + m('(350, 200)') + '.</p>' },
+    { f: 'C', rows: [8], t: 'שלב 3 · צריכה: החולצות של ״זית״',
+      b: '<p>אותה נוסחה, בעמודה של ' + sz + '. בגיליון גוררים את הנוסחה ימינה.</p>' +
+        L('הצבה', K('P', '0') + ' + ' + K('I', '250') + ' − ' + K('E', '0')) + L('תוצאה', K('C', '250 חולצות')) + L('בגיליון', XL('G8: =G2+G6-G5')) +
+        '<p style="margin-top:5px">כל החולצות של ״זית״ הגיעו מבחוץ.</p>' },
+    { f: 'C', rows: [9], t: 'שלב 3 · צריכה: הטלפונים של ״זית״',
+      b: L('הצבה', K('P', '400') + ' + ' + K('I', '0') + ' − ' + K('E', '200')) + L('תוצאה', K('C', '200 טלפונים')) + L('בגיליון', XL('G9: =G3+G4-G7')) +
+        '<p style="margin-top:5px">ייצרה 400, שלחה 200 ל״הדר״, ונשארו לה 200. ' + sz + ' צורכת ' + m('(250, 200)') + '.</p>' },
+    { f: 'G', rows: [10, 11], t: 'שלב 4 · רווח: ״הדר״',
+      b: '<p>השאלה: <b>לבד</b>, עם אותן 350 חולצות, כמה טלפונים היו לה? על עקומת התמורה.</p>' +
+        L('לבד', m('Ymax − MC(x) × x = 300 − 0.5 × 350 = 125')) + L('רווח', K('C', '200') + ' − ' + m('125') + ' = ' + K('G', '75 טלפונים')) +
+        L('בגיליון', XL('F10: =B3-B4*F8') + ' &nbsp; ' + XL('F11: =F9-F10')) },
+    { f: 'G', rows: [10, 11], t: 'שלב 4 · רווח: ״זית״',
+      b: L('לבד', m('400 − 1 × 250 = 150')) + L('רווח', K('C', '200') + ' − ' + m('150') + ' = ' + K('G', '50 טלפונים')) +
+        L('בגיליון', XL('G10: =C3-C4*G8') + ' &nbsp; ' + XL('G11: =G9-G10')) +
+        '<p style="margin-top:5px" class="ok">✓ לשתיהן רווח חיובי: שתיהן צורכות מחוץ לעקומת התמורה שלהן.</p>' },
+    { f: 'N', rows: [], t: 'המתכון: ארבעה שלבים, כל טבלת סחר',
+      b: '<ol><li>' + K('P', 'ייצור') + ': כל משק מייצר רק את המוצר שלו, Xmax או Ymax.</li>' +
+        '<li>' + K('I', 'ייבוא') + ' מהנתון, ' + K('E', 'ייצוא') + ' = ייבוא × מחיר. ואז <b>מצליבים</b>: הייצוא של אחד הוא הייבוא של השני.</li>' +
+        '<li>' + K('C', 'צריכה') + ' = ייצור + ייבוא − ייצוא.</li>' +
+        '<li>' + K('G', 'רווח') + ' = צריכה פחות מה שהיה לבד, באותה כמות חולצות.</li></ol>' }];
+  /* signs on the cells that feed the current step */
+  const SIGN = { 6: [['F2', '+'], ['F6', '+'], ['F5', '−']], 7: [['F3', '+'], ['F4', '+'], ['F7', '−']], 8: [['G2', '+'], ['G6', '+'], ['G5', '−']], 9: [['G3', '+'], ['G4', '+'], ['G7', '−']],
+    10: [['F8', 'x'], ['F9', '+']], 11: [['G8', 'x'], ['G9', '+']] };
+  const STAGE = k => k === 0 ? 0 : k === 12 ? 5 : k <= 1 ? 1 : k <= 5 ? 2 : k <= 9 ? 3 : 4;
+  return { FAM, ROWS, S, SIGN, STAGE, K };
+})();
+
+slide({
+  id: 'tflow', kick: 'לפני הגיליון', kc: 't', title: 'טבלת הסחר, תא אחר תא: מאיפה מגיע כל מספר', steps: 12,
+  build(root, ctx) {
+    const { FAM, ROWS, S, SIGN, STAGE } = TF6;
+    const famVars = f => '--fc:' + FAM[f][0] + ';--fb:' + FAM[f][1];
+    const T = h('table.tf6');
+    T.appendChild(h('thead', h('tr', h('th.rnh', 'שורה'), h('th.lbh', 'טבלת הסחר'), h('th.hh', { html: '״הדר״<small>עמודה F</small>' }), h('th.lane', ''), h('th.zz', { html: '״זית״<small>עמודה G</small>' }))));
+    const tb = h('tbody'); T.appendChild(tb);
+    const cells = {}, rowEl = {};
+    const lane = h('td.lane', { rowspan: 10 });
+    const open = (el, title, html) => { if (!ctx.static) tip6(el, title, html); };
+    ROWS.forEach(([rn, f, sg, ic, lab, ltip, F, G]) => {
+      const lb = h('td.lb', { html: '<span class="sn">' + sg + '</span>' + ic + ' ' + lab });
+      lb.addEventListener('click', ev => { ev.stopPropagation(); open(lb, ic + ' ' + lab, ltip); });
+      const mk = (col, c) => {
+        const td = h('td.v'); const key = col + rn;
+        td.addEventListener('click', ev => { ev.stopPropagation(); if (td.classList.contains('q')) { open(td, 'עוד לא חישבנו', 'לחצו ״הבא״, והתא הזה יתמלא בתורו.'); return; } open(td, c[3], c[4]); });
+        cells[key] = { td, c, f }; return td;
+      };
+      const tr = h('tr', { style: famVars(f) }, h('td.rn', String(rn)), lb, mk('F', F), rn === 2 ? lane : null, mk('G', G));
+      rowEl[rn] = tr; tb.appendChild(tr);
+    });
+    const wrap = h('div.tfw', T);
+    const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('class', 'tfsvg'); svg.setAttribute('width', 200); svg.setAttribute('height', 437); lane.appendChild(svg);
+    const chipA = h('div.tfchip', { style: 'border-color:#7c3aed' }, '👕 250 חולצות'), chipB = h('div.tfchip', { style: 'border-color:#b45309' }, '📱 200 טלפונים'), chipC = h('div.tfchip.cv', '⬇ × 1.25');
+    [chipA, chipB].forEach(c => lane.appendChild(c));
+    const tipA = ['👕 250 חולצות: מ״הדר״ ל״זית״', 'עסקה אחת, שתי שורות. אצל ״הדר״ החולצות ' + TF6.K('E', 'יוצאות') + ': ייצוא, שורה 5. אצל ״זית״ אותן חולצות ' + TF6.K('I', 'נכנסות') + ': ייבוא, שורה 6. לכן המספר זהה. בגיליון: ' + m('G6: =F5')];
+    const tipB = ['📱 200 טלפונים: מ״זית״ ל״הדר״', 'אצל ״זית״ הטלפונים ' + TF6.K('E', 'יוצאים') + ': ייצוא, שורה 7. אצל ״הדר״ הם ' + TF6.K('I', 'נכנסים') + ': ייבוא, שורה 4. בגיליון: ' + m('G7: =F4')];
+    const tipC = ['× 1.25: המחיר', 'כל טלפון ש״הדר״ מקבלת עולה לה 1.25 חולצות:' + fx('200 × 1.25 = 250') + 'אז 250 חולצות יוצאות ממנה.'];
+    chipA.addEventListener('click', ev => { ev.stopPropagation(); open(chipA, ...tipA); });
+    chipB.addEventListener('click', ev => { ev.stopPropagation(); open(chipB, ...tipB); });
+    chipC.addEventListener('click', ev => { ev.stopPropagation(); open(chipC, ...tipC); });
+    const leg = h('div.tfleg', [['P', 'ייצור'], ['I', 'ייבוא: נכנס'], ['E', 'ייצוא: יוצא'], ['C', 'צריכה'], ['G', 'רווח']].map(([f, t]) => h('span', { style: famVars(f) }, h('i'), t)),
+      h('span', { style: 'color:#64748b;font-weight:600' }, '👆 כל תא, שורה וחץ: לחצו להסבר'));
+    const q = qcard('הנתונים', 'אחרי ההתמחות: <span class="hc">״הדר״</span> מייצרת ' + m('600') + ' חולצות, <span class="zc">״זית״</span> ' + m('400') + ' טלפונים. מחיר טלפון בשוק העולמי ' + m('1.25') + ' חולצות. <b>״הדר״ רוצה לצרוך 200 טלפונים.</b> לשלב 4: ״הדר״ ' + m('Ymax = 300, MC(x) = 0.5') + ', ״זית״ ' + m('Ymax = 400, MC(x) = 1') + '.');
+    const lad = h('div.tflad', [['P', '1 ייצור', ''], ['I', '2 העסקה', 'deal'], ['C', '3 צריכה', ''], ['G', '4 רווח', '']].map(([f, t, c]) => h('span' + (c ? '.' + c : ''), { style: famVars(f) }, t)));
+    const bub = h('div.tfb');
+    const go = h('span.tfgo', { role: 'button', onclick: ev => { ev.stopPropagation(); Deck.go('t9'); } }, 'לגיליון: עכשיו ״הדר״ רוצה 120 טלפונים ←');
+    const side = h('div.tfside', q, lad, bub);
+    root.appendChild(h('div.tfg' + (ctx.static ? '.st' : ''), h('div', wrap, leg), side));
+
+    /* arrows: from the export cell of one economy to the import cell of the other */
+    let shown = { A: false, B: false }, drawA = false, drawB = false;
+    /* arrows: drawn in one tall lane cell with fixed geometry (rows of 41px, 3px apart), so the screen and the PDF agree */
+    const RH = 41, GAP = 3, W = 200, cyOf = i => i * (RH + GAP) + RH / 2;
+    const bz = (p0, p1, p2, p3, t) => { const u = 1 - t; return [0, 1].map(j => u * u * u * p0[j] + 3 * u * u * t * p1[j] + 3 * u * t * t * p2[j] + t * t * t * p3[j]); };
+    const ARW = { A: { from: [W, cyOf(3)], to: [3, cyOf(4)], chip: chipA, t: 0.27 }, B: { from: [0, cyOf(5)], to: [W - 3, cyOf(2)], chip: chipB, t: 0.3 } };
+    function arrows() {
+      let s = '';
+      Object.entries(ARW).forEach(([id, a]) => {
+        const dir = a.to[0] > a.from[0] ? 1 : -1, p0 = a.from, p3 = a.to, p1 = [p0[0] + dir * 70, p0[1]], p2 = [p3[0] - dir * 70, p3[1]];
+        const d = 'M' + P(...p0) + ' C' + P(...p1) + ' ' + P(...p2) + ' ' + P(...p3), g = 'tfg' + id + (ctx.static ? 's' : '');
+        const c = bz(p0, p1, p2, p3, a.t); a.chip.style.left = c[0] + 'px'; a.chip.style.top = c[1] + 'px'; a.chip.style.display = shown[id] ? '' : 'none';
+        if (!shown[id]) return;
+        s += '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="' + p0[0] + '" y1="0" x2="' + p3[0] + '" y2="0"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
+          '<marker id="m' + g + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>' +
+          '<path class="ln' + ((id === 'A' ? drawA : drawB) ? ' draw' : '') + '" pathLength="100" d="' + d + '" fill="none" stroke="url(#' + g + ')" stroke-width="4.5" stroke-linecap="round" marker-end="url(#m' + g + ')"/>' +
+          '<path class="hit" data-a="' + id + '" d="' + d + '" fill="none" stroke="transparent" stroke-width="18"/>';
+      });
+      svg.innerHTML = s;
+      svg.querySelectorAll('path.hit').forEach(p => p.addEventListener('click', ev => { ev.stopPropagation(); const A = p.dataset.a === 'A'; open(A ? chipA : chipB, ...(A ? tipA : tipB)); }));
+    }
+    /* the balloon's tail points at the row being filled (screen only) */
+    function tail() {
+      if (!wrap.isConnected || ctx.static) return;
+      const rows = S[cur].rows; if (!rows.length) { bub.style.setProperty('--ty', '-999px'); return; }
+      const br = bub.getBoundingClientRect(), sc = br.width / (bub.offsetWidth || 1) || 1;
+      const ys = rows.map(r => { const e = rowEl[r].getBoundingClientRect(); return (e.top + e.height / 2 - br.top) / sc; });
+      const y = (Math.min(...ys) + Math.max(...ys)) / 2; bub.style.setProperty('--ty', Math.max(18, Math.min(y, bub.offsetHeight - 18)) + 'px');
+    }
+    let cur = 0;
+    function draw(k, anim) {
+      cur = k;
+      Object.entries(cells).forEach(([key, { td, c, f }]) => {
+        td.classList.remove('on', 'q', 'z', 'now', 'src');
+        const [s, v, u] = c;
+        if (s === 0) { td.classList.add('z'); td.textContent = '0'; }
+        else if (k >= s) { td.classList.add('on'); td.innerHTML = '<b>' + v + '</b><small>' + u + '</small>'; if (s === k) td.classList.add('now'); }
+        else { td.classList.add('q'); td.textContent = '?'; }
+      });
+      (SIGN[k] || []).forEach(([key, sg]) => { const { td } = cells[key]; td.classList.add('src'); td.appendChild(h('span.tfbd', sg)); });
+      chipC.style.display = k >= 3 ? '' : 'none'; if (anim && k === 3) { chipC.classList.remove('pop'); void chipC.offsetWidth; chipC.classList.add('pop'); }
+      shown = { A: k >= 4, B: k >= 5 }; drawA = !!anim && k === 4; drawB = !!anim && k === 5;
+      const sg = STAGE(k);
+      [...lad.children].forEach((e, i) => { e.classList.toggle('cur', sg === i + 1); e.classList.toggle('done', sg > i + 1); });
+      const st = S[k]; bub.style.cssText = '--fc:' + FAM[st.f][0] + ';--fb:' + FAM[st.f][1];
+      bub.innerHTML = '<h4>' + st.t + '</h4>' + st.b; if (k === 12) bub.appendChild(go);
+      if (!ctx.static) { bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
+      if (k >= 3) cells.F4.td.appendChild(chipC);
+      arrows(); tail(); requestAnimationFrame(tail);
+    }
+    draw(ctx.static ? 12 : 0, false);
+    if (ctx.static) return;
+    ctx.onStep((k, dir, init) => draw(k, !init && dir > 0));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!wrap.isConnected) { ro.disconnect(); return; } tail(); }); ro.observe(wrap); }
+  }
+});
+
+/* place it right after t8, before the first live sheet; the sheets with a trade table get a way back to it */
+(function () {
+  const S = Deck.slides, i = S.findIndex(s => s.id === 'tflow'); if (i < 0) return;
+  const d = S.splice(i, 1)[0]; S.splice(S.findIndex(s => s.id === 't8') + 1, 0, d);
+  ['t9', 'xs2', 'xs3'].forEach(id => {
+    const def = S.find(s => s.id === id); if (!def || def.__tfb) return; def.__tfb = true; const b = def.build;
+    def.build = function (root, ctx) {
+      b.call(this, root, ctx); if (ctx.static) return;
+      const qc = root.querySelector('.card.l3-q'); if (!qc) return;
+      qc.appendChild(h('div', h('span.tfback', { role: 'button', onclick: ev => { ev.stopPropagation(); Deck.go('tflow'); } }, '🧭 מתבלבלים בטבלת הסחר? חזרה לטבלה, תא אחר תא')));
+    };
+  });
+})();
+
 /* ===== lesson 6: charts first. The chart column is wider and the charts taller; the practice question moves to the text column,
    and cards of definitions and rules open when they appear and then fold into a one-line note (a click opens them again) ===== */
 (function () {
