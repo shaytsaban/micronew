@@ -3940,6 +3940,719 @@ slide({
   });
 })();
 
+/* ===== the slow lane ("לאט לאט"): an appendix at the end of the deck for students who are lost in the trade table.
+   A yellow button on the trade slides hops twice when the slide opens and then rests; a click leads here, and every slide
+   here carries a button that returns to the slide (and the click) the student came from.
+   Built around what a student wrote (6.12.2026): the four words (production, import, export, consumption), how the table is
+   built, what to do after the consumption line is drawn, and how to carry it over to the homework (6.21 onward).
+   One idea per slide, one move per click. Home story first (דנה), then ״חרמון״ and ״מצדה״ with the numbers of slide x2,
+   then two typed exercises with a new pair (״תבור״ and ״כרמל״), then a map of the assignment by step, without solving it.
+   Self contained: it uses only the base helpers, so the same file serves lessons 6 and 7. ===== */
+const SLW = (() => {
+  const st = document.createElement('style');
+  st.textContent = `
+  .slhelp{margin-inline-start:auto;align-self:center;margin-block:-7px;display:inline-flex;flex-direction:column;align-items:center;border:2.5px solid #b45309;background:#fde047;color:#422006;border-radius:16px;padding:3px 16px 4px;font-family:inherit;font-weight:700;font-size:14.5px;line-height:1.25;cursor:pointer;box-shadow:0 4px 0 #b45309;transform-origin:50% 100%;animation:slhop .8s cubic-bezier(.3,.6,.4,1) .7s 2}
+  .slhelp b{font-size:17.5px;font-weight:900;color:#b91c1c}
+  .slhelp:hover{background:#facc15}.slhelp:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
+  .slhelp:focus-visible,.slback:focus-visible,.slbar .slp:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+  .slhelp.st{display:block;width:fit-content;margin:8px auto 0;animation:none;box-shadow:none;border-width:1.5px;font-size:13px;padding:2px 14px;text-align:center;cursor:default}
+  @keyframes slhop{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-24px) scale(1.07)}55%{transform:translateY(0) scale(1.04,.93)}75%{transform:translateY(-7px) scale(1)}}
+  @media (prefers-reduced-motion:reduce){.slhelp{animation:none}}
+  .slw{font-size:19.5px;line-height:1.5}
+  .slbar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px}
+  .slbar .slp{font-size:13.5px;font-weight:700;border-radius:99px;padding:2px 11px;background:#fff;border:1.5px solid #d5dae6;color:#64748b;cursor:pointer;white-space:nowrap}
+  .slbar .slp.done{background:#e6f7ec;border-color:#86d0a3;color:#15803d}
+  .slbar .slp.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+  .slback{margin-inline-start:auto;border:2px solid #15803d;background:#15803d;color:#fff;border-radius:99px;padding:3px 16px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+  .slback:hover{background:#166534}
+  .sld{background:#fff;border:1.5px dashed #c9cfdc;border-radius:11px;padding:5px 12px;font-size:15.5px;line-height:1.45;margin:0 0 10px;color:var(--ink2)}
+  .slz .rv.on{animation:slin .4s both}
+  @keyframes slin{from{opacity:0}to{opacity:1}}
+  .slg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:start}
+  .slg.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .slc{display:flex;flex-direction:column;gap:9px;min-width:0}
+  .slq{background:var(--ink);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 16px;font-size:22px;font-weight:700;line-height:1.4}
+  .slq .m{color:#fde047}
+  .sla{background:#fff;border:1.5px solid #dfe3ec;border-right:7px solid var(--fc,#64748b);border-radius:12px;padding:8px 14px}
+  .sla.f{background:var(--fb)}
+  .sln{background:#fffbea;border:1.5px dashed #e5b93c;border-radius:12px;padding:7px 14px;font-size:18px}
+  .slk{color:var(--fc);background:var(--fb);border-radius:6px;padding:0 4px;font-weight:800;white-space:nowrap}
+  .slw .m{font-weight:700}
+  .slbig{font-size:25px;font-weight:800;text-align:center;padding:10px 12px;line-height:1.6}
+  table.slt{border-collapse:separate;border-spacing:5px;width:100%;font-size:20px}
+  table.slt th{font-size:16.5px;font-weight:800;padding:3px 4px;text-align:center;color:var(--ink2)}
+  table.slt th .em{font-size:22px}
+  table.slt th.g{color:#fff;border-radius:10px;font-size:18px;padding:4px}
+  table.slt th.g.hcb{background:#7c3aed}table.slt th.g.zcb{background:#b45309}table.slt th.g.dcb{background:#0f766e}
+  table.slt td.lb{background:var(--fb);color:var(--fc);border-right:7px solid var(--fc);border-radius:10px;padding:5px 10px;font-weight:800;white-space:nowrap;line-height:1.2}
+  table.slt td.lb small{display:block;font-size:13px;font-weight:600;opacity:.9}
+  table.slt td.lb .sg{display:inline-block;width:1.1em;font-weight:900}
+  table.slt td.v{height:45px;min-width:74px;text-align:center;border-radius:10px;border:2px solid #dfe3ec;background:#fff;font-weight:800;font-size:22px;transition:background .3s}
+  table.slt td.v.q{color:#c3cad8}
+  table.slt td.v.z{color:#8a94a6;background:#f4f5f8}
+  table.slt td.v.on{background:var(--fb);color:var(--fc);border-color:var(--fc)}
+  table.slt td.v.now{box-shadow:0 0 0 4px var(--fc);animation:slpulse 1s ease 3}
+  table.slt td.v.hi{outline:4px solid #f0b429;outline-offset:1px}
+  table.slt.two{font-size:17px;border-spacing:4px}table.slt.two td.v{min-width:58px;font-size:19px;height:43px}
+  @keyframes slpulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--fc) 30%,transparent)}}
+  .slcap{font-size:15px;color:var(--ink2);text-align:center;font-weight:600}
+  .slf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+  .slh{border-radius:14px;padding:8px 14px;color:#fff;text-align:center;font-weight:800;font-size:19px;line-height:1.25;min-width:96px}
+  .slh small{display:block;font-size:13px;font-weight:600;opacity:.92}
+  .slh.hcb{background:#7c3aed}.slh.zcb{background:#b45309}.slh.dcb{background:#0f766e}.slh.ncb{background:#64748b}
+  .slmid{display:flex;flex-direction:column;gap:7px}
+  .slar{color:#fff;font-weight:800;font-size:16.5px;text-align:center;padding:5px 22px;visibility:hidden;white-space:nowrap}
+  .slar.on{visibility:visible}
+  .slar.o{background:linear-gradient(to left,#dc2626,#1d4ed8);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}
+  .slar.i{background:linear-gradient(to right,#dc2626,#1d4ed8);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+  .slar.on.pop{animation:rvin .5s both}
+  .slcv{border-collapse:collapse;width:100%;font-size:19px;background:#fff;border-radius:12px;overflow:hidden}
+  .slcv th{background:var(--ink);color:#fff;font-size:15.5px;padding:5px 6px}
+  .slcv td{text-align:center;padding:4px 6px;border-bottom:1px solid #e8ebf2;font-weight:700;height:36px}
+  .slcv tr.cur td{background:#fff4d1}
+  .slchw{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.07);padding:4px;max-width:540px;width:100%;margin:0 auto}
+  svg.slch{direction:ltr;display:block;width:100%;height:auto;font-family:Rubik,Heebo,'Segoe UI',sans-serif}
+  svg.slch text{unicode-bidi:plaintext;font-size:15px;font-weight:700;fill:#44506b}
+  svg.slch text.ax{font-size:15.5px;fill:#16213a;font-weight:800}
+  svg.slch text.rd{fill:#dc2626}svg.slch text.bl{fill:#1d4ed8}svg.slch text.gd{fill:#a16207}svg.slch text.gn{fill:#15803d}
+  svg.slch .cl{stroke:#dc2626;stroke-width:3.6;stroke-dasharray:10 6;fill:none}
+  svg.slch .gl{stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:4 4}
+  .slchain{display:flex;align-items:stretch;justify-content:center;gap:0;margin:2px 0 4px}
+  .slnode{position:relative;background:var(--fb);border:2.5px solid var(--fc);color:var(--fc);border-radius:14px;padding:6px 14px;text-align:center;font-weight:800;font-size:17px;line-height:1.3;min-width:128px}
+  .slnode b{display:block;font-size:26px;color:var(--ink)}
+  .slnode .bd{position:absolute;top:-13px;right:-9px;background:var(--ink);color:#fff;border-radius:99px;min-width:26px;height:26px;line-height:26px;font-size:14.5px;padding:0 8px;font-weight:800}
+  .slnode .bd.g{background:#f0b429;color:#16213a}
+  .sllink{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9px;font-weight:800;font-size:15.5px;color:var(--ink2);white-space:nowrap}
+  .sllink i{font-style:normal;font-size:24px;line-height:1;color:#94a3b8}
+  .slbars{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(22,33,58,.07)}
+  .slbars h4{margin:0 0 6px;font-size:17.5px}
+  .slbr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;margin:5px 0;font-weight:700;font-size:16.5px}
+  .slbr .tr{display:flex;align-items:center;gap:8px}
+  .slbr i{display:block;height:30px;border-radius:8px;background:#94a3b8}
+  .slbr.t i{background:#15803d}
+  .slbr em{font-style:normal;background:#fdedf5;color:#be185d;border-radius:8px;padding:0 8px;font-weight:900}
+  .slrec{counter-reset:r;display:flex;flex-direction:column;gap:7px}
+  .slrec .it{background:#fff;border:1.5px solid #dfe3ec;border-right:7px solid var(--fc);border-radius:12px;padding:6px 12px;font-size:18px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center}
+  .slrec .it .n{width:32px;height:32px;border-radius:50%;background:var(--fc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .slrec .it b.t{color:var(--fc)}
+  .slgo{display:inline-block;border:1.5px solid #1d4ed8;color:#1d4ed8;background:#fff;border-radius:99px;padding:0 10px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .slgo:hover{background:#e8f0ff}
+  .slask{background:#fff;border:2px solid #dfe3ec;border-radius:13px;padding:5px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+  .slask .slfb{grid-column:1/-1}.slask .slfb:empty{display:none}
+  .slfbox{min-height:62px;border-radius:13px;padding:8px 14px;font-size:17.5px;font-weight:600;background:#f1f3f8;color:var(--ink2);border:2px dashed #c9cfdc}
+  .slfbox.ok{background:var(--oks);border:2px solid var(--ok);color:#0f5132}.slfbox.no{background:var(--bads);border:2px solid var(--bad);color:#7a1020}
+  .slfbox a{color:#1d4ed8;font-weight:700;cursor:pointer;text-decoration:underline;margin-inline-start:6px}
+  .slask.lock{opacity:.42}
+  .slask.done{border-color:#86d0a3;background:#f3fbf6}
+  .slask .q{font-weight:700;font-size:18px}
+  .slask .r{display:flex;gap:8px;align-items:center}
+  .slask input{width:92px;font:800 20px Rubik,Heebo,sans-serif;text-align:center;border:2px solid var(--ink);border-radius:10px;padding:3px 6px;direction:ltr}
+  .slask .u{font-weight:700;color:var(--ink2);font-size:16.5px}
+  .slfb{font-size:16.5px;margin-top:4px;font-weight:600}
+  .slfb.ok{color:#146c3c}.slfb.no{color:#b3182a}
+  .slfb a{color:#1d4ed8;font-weight:700;cursor:pointer;text-decoration:underline;margin-inline-start:6px}
+  .slmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .slmap .card{padding:9px 13px}.slmap h3{margin:0 0 2px;font-size:18px}.slmap .card div{font-size:16px;line-height:1.4}
+  .slmap .card{cursor:pointer}.slmap .card:hover{box-shadow:0 0 0 3px #f0b429}
+  .slx{border-collapse:separate;border-spacing:0 4px;width:100%;font-size:17px}
+  .slx th{background:var(--ink);color:#fff;padding:5px 8px;font-size:15.5px;text-align:center}
+  .slx th:first-child{border-radius:0 10px 10px 0}.slx th:last-child{border-radius:10px 0 0 10px;text-align:right}
+  .slx td{background:#fff;padding:5px 9px;text-align:center;font-weight:700;border-top:1.5px solid #e3e7f0;border-bottom:1.5px solid #e3e7f0}
+  .slx td.l{background:var(--fb);color:var(--fc);border-right:7px solid var(--fc);border-radius:0 10px 10px 0;font-weight:800;text-align:right;white-space:nowrap}
+  .slx td.w{text-align:right;font-weight:500;font-size:16px;border-radius:10px 0 0 10px;border-left:1.5px solid #e3e7f0}
+  .slhw{display:flex;flex-direction:column;gap:6px}
+  .slhw .r{background:#fff;border:1.5px solid #dfe3ec;border-radius:11px;padding:5px 12px;font-size:16.5px;line-height:1.4}
+  .slhw .r b.n{display:inline-block;background:#ece8ff;color:#5b21b6;border-radius:7px;padding:0 7px;margin-left:6px}
+  .slend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .pslide .slbar{margin:0 0 6px}.pslide .slar{visibility:visible}.pslide .slask.lock{opacity:1}
+  `;
+  document.head.appendChild(st);
+
+  const FAM = { P: ['#a16207', '#fff4d1'], I: ['#1d4ed8', '#e8f0ff'], E: ['#dc2626', '#ffeaea'], C: ['#15803d', '#e6f7ec'], G: ['#be185d', '#fdedf5'], N: ['#475569', '#f1f3f8'] };
+  const fv = f => '--fc:' + FAM[f][0] + ';--fb:' + FAM[f][1];
+  const K = (f, t) => '<b class="slk" style="' + fv(f) + '">' + t + '</b>';
+  const nf = v => Number(v).toLocaleString('en-US');
+  const PARTS = ['ארבע מילים', 'הסיפור של ״חרמון״', 'עקומת הצריכה', '״מצדה״', 'רווח', 'הטבלה המלאה', 'תרגול', 'שיעורי הבית'];
+  const FIRST = ['sl1', 'sl4', 'sl10', 'sl13', 'sl15', 'sl16', 'sl17', 'sl19'];
+
+  /* ---------- the way in and the way back ---------- */
+  let from = null;
+  const home = () => ['x2', 'r2'].find(id => Deck.byId(id) >= 0);
+  function enter() { const d = Deck.slides[Deck.cur]; from = d ? { id: d.id, step: Deck.step } : null; Deck.go('sl0'); }
+  function back() {
+    const f = from || { id: home(), step: 0 }; if (f.id === undefined) { Deck.go(0); return; }
+    Deck.go(f.id); let g = 0; while (Deck.step < f.step && g++ < 80) Deck.next();
+  }
+  const goChip = (ctx, id, t) => ctx.static ? null : h('span.slgo', { role: 'button', tabindex: 0, onclick: ev => { ev.stopPropagation(); Deck.go(id); } }, t);
+
+  /* ---------- frame: the eight parts, the way back, then the slide ---------- */
+  function S(o) {
+    slide({
+      id: o.id, kick: o.part < 0 ? 'נספח: לאט לאט' : 'לאט לאט · חלק ' + (o.part + 1) + ' מתוך 8', kc: 'y', title: o.title, steps: o.steps,
+      build(root, ctx) {
+        root.classList.add('slw');
+        const bar = h('div.slbar');
+        PARTS.forEach((p, i) => {
+          const e = h('span.slp' + (i === o.part ? '.cur' : i < o.part ? '.done' : ''), (i + 1) + '. ' + p);
+          if (!ctx.static) { e.setAttribute('role', 'button'); e.tabIndex = 0; e.addEventListener('click', () => Deck.go(FIRST[i])); }
+          bar.appendChild(e);
+        });
+        if (!ctx.static) bar.appendChild(h('button.slback', { type: 'button', onclick: back }, '↩ הבנתי, חזרה לשקף שממנו באתי'));
+        root.appendChild(bar);
+        const box = h('div.slz'); root.appendChild(box);
+        o.build(box, ctx);
+        if (!ctx.static) { const f = () => fit(box); requestAnimationFrame(f); const on = () => { if (!box.isConnected) { removeEventListener('resize', on); return; } f(); }; addEventListener('resize', on); }
+      }
+    });
+  }
+  /* the content grows to use the screen, or shrinks to stay on it: measured with every click already open and with room for the
+     feedback of each check, so that nothing jumps or scrolls while the student clicks through */
+  function fit(box) {
+    const sec = box.closest('section.slide'); if (!sec) return;
+    const hid = [...box.querySelectorAll('.rv:not(.on)')]; hid.forEach(e => e.classList.add('on'));
+    const pads = [...box.querySelectorAll('.l2-qc')].filter(q => !q.querySelector('.fb')).map(q => q.appendChild(h('div.fb.ok', { style: 'visibility:hidden', html: 'א<br>א' })));
+    const an = box.style.animation; let z = 1;
+    for (let i = 0; i < 4; i++) {
+      box.style.zoom = z;
+      const top = box.getBoundingClientRect().top - sec.getBoundingClientRect().top + sec.scrollTop, room = sec.clientHeight - 100 - top, hgt = box.getBoundingClientRect().height;
+      if (!hgt || room <= 0) break;
+      const nz = Math.max(0.8, Math.min(1.3, z * room / hgt)); if (Math.abs(nz - z) < 0.004) break; z = nz;
+    }
+    box.style.zoom = z; box.style.animation = an;
+    pads.forEach(e => e.remove()); hid.forEach(e => e.classList.remove('on'));
+  }
+  const Q = html => h('div.slq', { html });
+  const A = (k, html, f) => rv(h('div.sla' + (f ? '.f' : ''), { style: fv(f || 'N'), html }), k);
+  const N = (k, html) => rv(h('div.sln', { html }), k);
+  const two = (a, b, even) => h('div.slg' + (even ? '.even' : ''), h('div.slc', a), h('div.slc', b));
+  /* runs fn(k) now and on every click; the printed version gets the last click */
+  const live = (ctx, steps, fn) => { fn(ctx.static ? steps : 0, false); ctx.onStep((k, dir, init) => fn(k, !init && dir > 0)); };
+
+  /* ---------- the table: read every column from top to bottom, like a bill ----------
+     o = {cols: [[emoji, name]], groups: [{name, cls, v: {P: [a, b], I, E, C}}], cells: {'0P1': step}}; a key is group + row + column */
+  const ROWS = [['P', '', 'ייצור', 'מה שמכינים'], ['I', '+', 'ייבוא', 'מה שנכנס מבחוץ'], ['E', '−', 'ייצוא', 'מה שיוצא החוצה'], ['C', '=', 'צריכה', 'מה שיש בסוף']];
+  function tbl(o) {
+    const multi = o.groups.length > 1, T = h('table.slt' + (multi ? '.two' : '')), tds = {};
+    const th = h('thead');
+    th.appendChild(h('tr', h('th', ''), o.groups.map(g => h('th.g.' + g.cls, { colspan: 2 }, g.name))));
+    th.appendChild(h('tr', h('th', ''), o.groups.map(() => o.cols.map(([e, n]) => h('th', { html: '<span class="em">' + e + '</span> ' + n }))).flat()));
+    T.appendChild(th);
+    const tb = h('tbody'); T.appendChild(tb);
+    ROWS.forEach(([f, sg, name, sub]) => {
+      const tr = h('tr', { style: fv(f) }, h('td.lb', { html: '<span class="sg">' + sg + '</span>' + name + (multi ? '' : '<small>' + sub + '</small>') }));
+      o.groups.forEach((g, gi) => [0, 1].forEach(c => { const td = h('td.v'); td._v = g.v[f][c]; td._c = c; td._g = gi; tds[gi + f + c] = td; tr.appendChild(td); }));
+      tb.appendChild(tr);
+    });
+    let hi = null;
+    function set(k) {
+      Object.entries(tds).forEach(([key, td]) => {
+        const s = o.cells[key], on = s !== undefined && k >= s;
+        td.className = 'v' + (on ? (td._v === 0 ? ' z' : ' on') : ' q') + (on && s === k && k > 0 ? ' now' : '') + (hi !== null && td._g === hi[0] && td._c === hi[1] ? ' hi' : '');
+        td.textContent = on ? nf(td._v) : '?';
+      });
+    }
+    return { el: T, set, cells: o.cells, mark(g, c) { hi = g === null ? null : [g, c]; } };
+  }
+
+  /* ---------- two economies and what passes between them: red where it leaves, blue where it arrives ---------- */
+  function flow(o) {
+    const out = h('div.slar.o', { html: o.out }), inn = h('div.slar.i', { html: o.inn });
+    const el = h('div.slf', h('div.slh.' + o.a[1], h('b', o.a[0]), h('small', o.a[2] || '')), h('div.slmid', out, inn), h('div.slh.' + o.b[1], h('b', o.b[0]), h('small', o.b[2] || '')));
+    return { el, set(a, b, pop) { out.classList.toggle('on', !!a); inn.classList.toggle('on', !!b); [out, inn].forEach(e => e.classList.toggle('pop', !!pop)); } };
+  }
+
+  /* ---------- a small chart of our own: big type, arrows that can be labelled ---------- */
+  function chart(o) {
+    const W = 560, H = 322, L = 60, R = 22, T = 24, B = 44;
+    const sx = x => L + x / o.xmax * (W - L - R), sy = y => H - B - y / o.ymax * (H - T - B);
+    const el = h('div.slchw');
+    const mk = (id, c) => '<marker id="' + id + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + c + '"/></marker>';
+    const base = '<defs>' + mk('slm-r', '#dc2626') + mk('slm-b', '#1d4ed8') + '</defs>' +
+      '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R + 8) + '" y2="' + (H - B) + '" stroke="#16213a" stroke-width="2.2"/>' +
+      '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + L + '" y2="' + (T - 10) + '" stroke="#16213a" stroke-width="2.2"/>' +
+      '<text class="ax" x="' + ((L + W - R) / 2 + 40) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xl + '</text><text class="ax" x="' + (L + 46) + '" y="' + (T - 6) + '" text-anchor="middle">' + o.yl + '</text>';
+    const api = {
+      el, sx, sy,
+      txt: (x, y, s, cls, dx, dy) => '<text class="' + (cls || '') + '" x="' + (sx(x) + (dx || 0)) + '" y="' + (sy(y) + (dy || 0)) + '" text-anchor="middle">' + s + '</text>',
+      tx: v => '<line x1="' + sx(v) + '" y1="' + (H - B) + '" x2="' + sx(v) + '" y2="' + (H - B + 6) + '" stroke="#16213a" stroke-width="2"/><text x="' + sx(v) + '" y="' + (H - B + 22) + '" text-anchor="middle">' + nf(v) + '</text>',
+      ty: v => '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (L - 6) + '" y2="' + sy(v) + '" stroke="#16213a" stroke-width="2"/><text x="' + (L - 10) + '" y="' + (sy(v) + 5) + '" text-anchor="end">' + nf(v) + '</text>',
+      line: (a, b, cls) => '<line class="' + cls + '" x1="' + sx(a[0]) + '" y1="' + sy(a[1]) + '" x2="' + sx(b[0]) + '" y2="' + sy(b[1]) + '"/>',
+      arrow: (a, b, c) => '<line x1="' + sx(a[0]) + '" y1="' + sy(a[1]) + '" x2="' + sx(b[0]) + '" y2="' + sy(b[1]) + '" stroke="' + (c === 'r' ? '#dc2626' : '#1d4ed8') + '" stroke-width="5" stroke-linecap="round" marker-end="url(#slm-' + c + ')"/>',
+      dot: (x, y, c, r) => '<circle cx="' + sx(x) + '" cy="' + sy(y) + '" r="' + (r || 8) + '" fill="' + c + '" stroke="#fff" stroke-width="2.5"/>',
+      draw(items) { el.innerHTML = '<svg class="slch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.aria || 'גרף') + '">' + base + items.filter(Boolean).join('') + '</svg>'; }
+    };
+    return api;
+  }
+
+  /* ---------- a chain of cells: one known cell is enough to reach the others ---------- */
+  function chain(nodes, links) {
+    const el = h('div.slchain'), ns = [];
+    nodes.forEach(([f, t, v], i) => {
+      const bd = h('span.bd', ''); bd.style.display = 'none';
+      const n = h('div.slnode', { style: fv(f) }, bd, h('span', { html: t }), h('b', v)); n._bd = bd; ns.push(n); el.appendChild(n);
+      if (i < links.length) el.appendChild(h('div.sllink', h('span', { html: links[i] }), h('i', '⟷')));
+    });
+    return { el, set(marks) { ns.forEach((n, i) => { const t = marks && marks[i]; n._bd.style.display = t ? '' : 'none'; n._bd.textContent = t || ''; n._bd.classList.toggle('g', t === 'נתון'); }); } };
+  }
+
+  /* ---------- a typed answer with a reason for every common slip; the next question opens after a correct one ---------- */
+  function ask(ctx, o) {
+    const inp = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'התשובה שלכם' });
+    const btn = h('button.btn.pri', { type: 'button' }, 'בדיקה'), fb = h('div.slfb');
+    const el = h('div.slask', h('div.q', { html: o.q }), h('div.r', inp, h('span.u', o.unit), btn), fb);
+    let tries = 0, done = false;
+    /* sums inside a Hebrew sentence are wrapped so that they read from left to right */
+    const mx = t => String(t).replace(/\d[\d,.]*(?:\s*[−×\/=+]\s*\d[\d,.]*)+/g, x => m(x));
+    const say = (cls, html) => { html = mx(html); const b = el._box || fb; b.className = (el._box ? 'slfbox ' : 'slfb ') + cls; b.innerHTML = html; return b; };
+    function good(shown) {
+      done = true; el.classList.add('done'); inp.disabled = btn.disabled = true; inp.value = nf(o.ans);
+      say('ok', (shown ? '<b>התשובה: ' + nf(o.ans) + '.</b> ' : '<b>נכון.</b> ') + o.ok + (el._next ? ' <b>ממשיכים לסעיף הבא.</b>' : ' <b>סיימתם את התרגיל.</b>'));
+      if (o.onOk) o.onOk(); if (el._next) el._next.open();
+    }
+    function check() {
+      if (done) return;
+      const v = Number(String(inp.value).trim().replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+      if (String(inp.value).trim() === '' || isNaN(v)) { say('no', 'הקלידו מספר, ואז ״בדיקה״.'); return; }
+      if (Math.abs(v - o.ans) < 0.011) { good(false); return; }
+      tries++; const b = say('no', '<b>עוד לא.</b> ' + ((o.wrong || {})[String(v)] || o.hint) + ' נסו שוב.');
+      if (tries >= 2) b.appendChild(h('a', { role: 'button', tabindex: 0, onclick: () => good(true) }, 'הצגת התשובה'));
+    }
+    btn.addEventListener('click', check);
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
+    el.open = () => { el.classList.remove('lock'); inp.disabled = btn.disabled = done; if (!done && document.activeElement !== inp) safe(() => inp.focus({ preventScroll: true })); };
+    el.lock = () => { el.classList.add('lock'); inp.disabled = btn.disabled = true; };
+    if (ctx.static) { inp.value = nf(o.ans); inp.disabled = true; fb.className = 'slfb ok'; fb.innerHTML = mx(o.ok); btn.style.display = 'none'; if (o.onOk) o.onOk(); }
+    return el;
+  }
+  function askChain(ctx, list) {
+    if (ctx.static) return list;
+    const box = h('div.slfbox', { 'aria-live': 'polite' }, 'כאן יופיע המשוב על כל תשובה. מתחילים מסעיף א, והסעיף הבא נפתח אחרי תשובה נכונה.');
+    list.forEach((e, i) => { e._next = list[i + 1]; e._box = box; if (i) e.lock(); });
+    return [...list, box];
+  }
+
+  /* ---------- the yellow button on the trade slides ---------- */
+  function hook(ids) {
+    ids.forEach(id => {
+      const d = Deck.slides.find(s => s.id === id); if (!d || d.__slw) return; d.__slw = true; const b = d.build;
+      d.build = function (root, ctx) {
+        b.call(this, root, ctx);
+        if (ctx.static) { root.appendChild(h('div.slhelp.st', 'לא מובן? הסבר איטי יותר, צעד אחר צעד: בנספח ״לאט לאט״, בסוף המצגת')); return; }
+        const btn = h('button.slhelp', { type: 'button', title: 'הסבר איטי יותר, צעד אחר צעד. אפשר לחזור לכאן בכל רגע', onclick: ev => { ev.stopPropagation(); enter(); } },
+          h('span', 'לא מובן? רוצים את התהליך עוד יותר הדרגתי?'), h('b', 'לחצו כאן!!!'));
+        Promise.resolve().then(() => { const sh = root.querySelector('.sh'); (sh || root).appendChild(btn); });
+      };
+    });
+  }
+  return { S, Q, A, N, K, two, live, tbl, flow, chart, chain, ask, askChain, hook, goChip, back, nf, fv, FAM, PARTS, FIRST };
+})();
+
+(function () {
+  const { S, Q, A, N, K, two, live, tbl, flow, chart, chain, ask, askChain, goChip } = SLW;
+  const DANA = { name: 'דנה', cls: 'dcb', v: { P: [10, 0], I: [0, 8], E: [4, 0], C: [6, 8] } };
+  const HER = { name: '״חרמון״', cls: 'hcb', v: { P: [0, 400], I: [1000, 0], E: [0, 125], C: [1000, 275] } };
+  const MAS = { name: '״מצדה״', cls: 'zcb', v: { P: [5000, 0], I: [0, 125], E: [1000, 0], C: [4000, 125] } };
+  const CK = [['🍰', 'עוגות'], ['🧃', 'מיץ']], PJ = [['🥙', 'פיתות'], ['🧃', 'מיץ']], AC = [['🍎', 'תפוחים'], ['🧀', 'גבינה']];
+  const dataH = () => h('div.sld', { html: '<b>הנתונים:</b> <b class="hc">״חרמון״</b>: ' + m('100') + ' עובדים, כל אחד ' + m('20') + ' פיתות או ' + m('4') + ' בקבוקי מיץ. <b class="zc">״מצדה״</b>: ' + m('500') + ' עובדים, כל אחד ' + m('10') + ' פיתות או בקבוק מיץ אחד. מחיר בקבוק מיץ: ' + m('8') + ' פיתות. <b>״חרמון״ צורכת ' + m('1,000') + ' פיתות.</b>' });
+  const all = (g, s) => { const o = {}; ['P', 'I', 'E', 'C'].forEach(f => [0, 1].forEach(c => { o[g + f + c] = s; })); return o; };
+  const cap = t => h('div.slcap', t);
+  const CAP = 'קוראים כל עמודה מלמעלה למטה: ייצור, ועוד ייבוא, פחות ייצוא, שווה צריכה.';
+
+  /* ---------- opening ---------- */
+  S({
+    id: 'sl0', part: -1, title: 'לאט לאט: סחר בין שני משקים, מההתחלה', steps: 0,
+    build(root, ctx) {
+      const D = [['ארבע מילים', 'ייצור, ייבוא, ייצוא וצריכה, בסיפור קטן מהבית.'], ['הסיפור של ״חרמון״', 'ממלאים את הטבלה שלה, תא אחר תא.'], ['עקומת הצריכה', 'מה היא אומרת, ומה עושים אחרי שבונים אותה.'], ['״מצדה״', 'הצד השני של אותה עסקה, כמעט בלי חישוב.'],
+        ['רווח', 'איך בודקים שהסחר השתלם.'], ['הטבלה המלאה', 'חוזרים לטבלה מהשקף המקורי, שורה אחר שורה.'], ['תרגול', 'שתי שאלות חדשות: מקלידים תשובה ומקבלים משוב.'], ['שיעורי הבית', 'איזה צעד עונה על איזו שאלה במטלה 6.']];
+      const g = h('div.slmap');
+      D.forEach(([t, d], i) => { const c = h('div.card', h('h3', (i + 1) + '. ' + t), h('div', d)); if (!ctx.static) c.addEventListener('click', () => Deck.go(SLW.FIRST[i])); g.appendChild(c); });
+      root.appendChild(two([
+        Q('הטבלה של ייצור, ייבוא, ייצוא וצריכה לא מסתדרת? מתחילים כאן מההתחלה.'),
+        h('div.sla', { style: SLW.fv('C'), html: '<b>רעיון אחד בכל שקף, צעד אחד בכל לחיצה.</b> מתקדמים ברווח או בחץ שמאלה.' }),
+        h('div.sla', { style: SLW.fv('P'), html: '<b>לא צריך לזכור דבר מהשיעור.</b> מתחילים מארבע מילים, ורק אחר כך מגיעים למשקים.' }),
+        h('div.sla', { style: SLW.fv('I'), html: '<b>החשבון עצמו הוא חיבור, חיסור, כפל וחילוק.</b> מה שלומדים כאן הוא הדרך: מה מחשבים, ובאיזה סדר.' }),
+        h('div.sla', { style: SLW.fv('G'), html: '<b>אפשר לחזור בכל רגע.</b> הכפתור הירוק למעלה מחזיר לשקף שממנו באתם.' })
+      ], [g]));
+    }
+  });
+
+  /* ---------- part 1: four words ---------- */
+  S({
+    id: 'sl1', part: 0, title: 'ארבע מילים, בסיפור אחד מהבית', steps: 5,
+    build(root, ctx) {
+      const T = tbl({ cols: CK, groups: [DANA], cells: { '0P0': 1, '0P1': 1, '0I0': 2, '0I1': 2, '0E0': 3, '0E1': 3, '0C0': 4, '0C1': 4 } });
+      const F = flow({ a: ['דנה', 'dcb', 'אופה עוגות'], b: ['השכנה', 'ncb', 'יש לה מיץ'], out: '🍰 4 עוגות יוצאות', inn: '🧃 8 בקבוקים נכנסים' });
+      root.appendChild(two([
+        Q('דנה אפתה ' + m('10') + ' עוגות. היא רוצה ' + m('8') + ' בקבוקי מיץ לארוחה. השכנה נותנת ' + m('2') + ' בקבוקים על כל עוגה.'),
+        A(1, K('P', 'ייצור') + ' הוא מה שהכנתי בעצמי. דנה ייצרה ' + m('10') + ' עוגות, ו-' + m('0') + ' בקבוקי מיץ.', 'P'),
+        A(2, K('I', 'ייבוא') + ' הוא מה שנכנס אליי מבחוץ. דנה רוצה ' + m('8') + ' בקבוקים ואין לה אף אחד, ולכן כל ה-' + m('8') + ' נכנסים מבחוץ.', 'I'),
+        A(3, K('E', 'ייצוא') + ' הוא מה שיוצא ממני החוצה. על ' + m('8') + ' בקבוקים דנה נותנת ' + m('8 / 2 = 4') + ' עוגות.', 'E'),
+        A(4, K('C', 'צריכה') + ' היא מה שיש לי בסוף. עוגות: ' + m('10 − 4 = 6') + '. מיץ: ' + m('8') + '.', 'C'),
+        N(5, CAP + ' עוגות: ' + m('10 + 0 − 4 = 6') + '. מיץ: ' + m('0 + 8 − 0 = 8') + '.')
+      ], [T.el, F.el]));
+      live(ctx, 5, (k, anim) => { T.set(k); F.set(k >= 3, k >= 2, anim && (k === 2 || k === 3)); });
+    }
+  });
+  S({
+    id: 'sl2', part: 0, title: 'בדיקה קצרה: מי זה מי?', steps: 0,
+    build(root, ctx) {
+      const T = tbl({ cols: CK, groups: [DANA], cells: all(0, 0) }); T.set(0);
+      root.appendChild(two([
+        qc(ctx, '<b>1.</b> דנה נתנה לשכנה 4 עוגות. איך קוראים לזה?', [
+          { t: 'ייצוא', ok: true, why: 'העוגות יצאו ממנה החוצה.' },
+          { t: 'ייבוא', why: 'ייבוא הוא מה שנכנס. העוגות יצאו.' },
+          { t: 'צריכה', why: 'צריכה היא מה שנשאר אצלה בסוף: 6 עוגות.' }]),
+        qc(ctx, '<b>2.</b> כמה בקבוקי מיץ דנה ייצרה?', [
+          { t: m('0'), ok: true, why: 'היא אופה רק עוגות. כל המיץ שיש לה נכנס מבחוץ, כלומר ייבוא.' },
+          { t: m('8'), why: '8 הם הבקבוקים שיש לה בסוף. היא לא הכינה אותם, היא קיבלה אותם.' },
+          { t: m('4'), why: '4 הן העוגות שנתנה לשכנה.' }]),
+        qc(ctx, '<b>3.</b> בסוף היום יש לדנה 6 עוגות. מאיפה המספר?', [
+          { t: m('10 − 4'), ok: true, why: 'ייצור פחות ייצוא: הכינה 10, נתנה 4.' },
+          { t: m('10 − 8'), why: '8 הם בקבוקי מיץ. מעוגות מחסרים עוגות.' },
+          { t: m('8 − 2'), why: '2 הוא המחיר: שני בקבוקים לעוגה. הוא לא כמות של עוגות.' }])
+      ], [T.el, cap(CAP)]));
+    }
+  });
+  S({
+    id: 'sl3', part: 0, title: 'כלל אחד, שני חשבונות קצרים', steps: 4,
+    build(root, ctx) {
+      const T = tbl({ cols: CK, groups: [DANA], cells: all(0, 0) });
+      const br = rv(h('div.sln', { style: 'text-align:center', html: 'הגשר בין שתי העמודות הוא המחיר: ' + m('4 🍰 × 2 = 8 🧃') }), 4);
+      root.appendChild(two([
+        Q('איך יודעים מה יש לי בסוף?'),
+        rv(h('div.sla.slbig', { style: SLW.fv('N'), html: K('C', 'צריכה') + ' = ' + K('P', 'ייצור') + ' + ' + K('I', 'ייבוא') + ' − ' + K('E', 'ייצוא') }), 1),
+        A(2, '<b>במוצר שאני מכינה</b> (עוגות) לא נכנס דבר מבחוץ. נשאר חשבון קצר: צריכה = ייצור − ייצוא. ' + m('10 − 4 = 6') + '.', 'E'),
+        A(3, '<b>במוצר שאני לא מכינה</b> (מיץ) לא הכנתי ולא נתתי. נשאר: צריכה = ייבוא. ' + m('8') + '.', 'I'),
+        A(4, '<b>המחיר מחבר בין שני החשבונות:</b> מה שיצא, כפול המחיר, הוא מה שנכנס. מכאן והלאה רק מחליפים את דנה במשק, ואת המספרים הקטנים בגדולים.', 'N')
+      ], [T.el, br, cap('שתי עמודות, שני חשבונות. המסגרת הצהובה מסמנת את העמודה שעליה מדברים.')]));
+      live(ctx, 4, k => { T.mark(k === 2 ? 0 : k === 3 ? 0 : null, k === 2 ? 0 : 1); T.set(0); });
+    }
+  });
+
+  /* ---------- part 2: the story of חרמון, one cell per slide ---------- */
+  const herT = cells => tbl({ cols: PJ, groups: [HER], cells });
+  const herF = () => flow({ a: ['״חרמון״', 'hcb', 'מכינה מיץ'], b: ['״מצדה״', 'zcb', 'מכינה פיתות'], out: '🧃 125 בקבוקים יוצאים', inn: '🥙 1,000 פיתות נכנסות' });
+  S({
+    id: 'sl4', part: 1, title: 'עכשיו משק שלם. קודם כול: מה ״חרמון״ מכינה?', steps: 4,
+    build(root, ctx) {
+      const T = herT({ '0P0': 3, '0P1': 3 });
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('מה ״חרמון״ מכינה בעצמה, וכמה?'),
+        A(1, 'כל משק מכין רק את המוצר שזול לו יותר להכין. בקבוק מיץ עולה ל״חרמון״ ' + m('20 / 4 = 5') + ' פיתות, ול״מצדה״ ' + m('10 / 1 = 10') + ' פיתות.', 'N'),
+        A(2, 'מיץ זול יותר ב״חרמון״. לכן ״חרמון״ מכינה רק מיץ, ו״מצדה״ רק פיתות. בשיעור קראנו לזה יתרון יחסי והתמחות.', 'N'),
+        A(3, K('P', 'ייצור') + ': כל ' + m('100') + ' העובדים מכינים מיץ. ' + m('100 × 4 = 400') + ' בקבוקים. פיתות: ' + m('0') + '.', 'P'),
+        N(4, 'כמו דנה, שאפתה רק עוגות: ״חרמון״ מתחילה עם ' + m('400') + ' בקבוקי מיץ, ובלי אף פיתה.')
+      ], [T.el, cap('התא הראשון בטבלה: שורת הייצור.')]));
+      live(ctx, 4, k => T.set(k));
+    }
+  });
+  S({
+    id: 'sl5', part: 1, title: 'המחיר: בקבוק מיץ אחד שווה 8 פיתות', steps: 5,
+    build(root, ctx) {
+      const cv = h('table.slcv', h('thead', h('tr', h('th', '🧃 בקבוקי מיץ'), h('th', ''), h('th', '🥙 פיתות'))), h('tbody'));
+      const R = [[1, '1', 'שווה', '8'], [2, '10', 'כפול 8 ←', '80'], [3, '10', '→ חלקי 8', '80'], [4, '125', 'שווים', '1,000']];
+      const trs = R.map(([s, a, mid, b]) => { const tr = rv(h('tr', h('td', { html: m(a) }), h('td', { style: 'color:#64748b;font-size:16px' }, mid), h('td', { html: m(b) })), s); cv.lastChild.appendChild(tr); return tr; });
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('מה עושים עם המחיר?'),
+        A(1, 'המחיר הוא שער חליפין בין שני המוצרים: 🧃 ' + m('1') + ' שווה 🥙 ' + m('8') + '.', 'N'),
+        A(2, '<b>מוכרים מיץ, ורוצים לדעת כמה פיתות מקבלים: כופלים ב-8.</b> ' + m('10 × 8 = 80') + ' פיתות.', 'N'),
+        A(3, '<b>רוצים פיתות, וצריך לדעת כמה מיץ הן עולות: מחלקים ב-8.</b> ' + m('80 / 8 = 10') + ' בקבוקים.', 'N'),
+        N(4, 'בדיקה מהירה: בקבוק שווה הרבה פיתות, ולכן מספר הפיתות תמיד גדול ממספר הבקבוקים. אם יצא הפוך, כפלתם במקום לחלק.')
+      ], [cv, rv(qc(ctx, 'כמה בקבוקי מיץ עולות 400 פיתות?', [
+        { t: m('50'), ok: true, why: m('400 / 8 = 50') + '. מפיתות לבקבוקים מחלקים.' },
+        { t: m('3,200'), why: 'כפלתם. 3,200 הן הפיתות שמקבלים על 400 בקבוקים.' },
+        { t: m('392'), why: 'לא מחסרים. המחיר הוא יחס: מחלקים ב-8.' }]), 5)]));
+      live(ctx, 5, k => trs.forEach((tr, i) => tr.classList.toggle('cur', R[i][0] === k)));
+    }
+  });
+  S({
+    id: 'sl6', part: 1, title: 'מה ״חרמון״ רוצה? מתרגמים את הנתון לתא בטבלה', steps: 4,
+    build(root, ctx) {
+      const T = herT({ '0P0': 0, '0P1': 0, '0C0': 1, '0I0': 3 });
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('בשאלה כתוב: ״חרמון״ צורכת ' + m('1,000') + ' פיתות. מה זה אומר?'),
+        A(1, '<b>״צורכת״</b> פירושו: זה מה שיש לה בסוף. ' + K('C', 'צריכת') + ' הפיתות היא ' + m('1,000') + '.', 'C'),
+        A(2, 'כמה פיתות היא מכינה בעצמה? ' + m('0') + '. היא מכינה רק מיץ.', 'P'),
+        A(3, 'אז מאיפה ' + m('1,000') + ' הפיתות? כולן נכנסות מבחוץ. ' + K('I', 'ייבוא') + ' הפיתות הוא ' + m('1,000') + '.', 'I'),
+        N(4, 'זה הצעד שהכי קל לפספס. <b>כל נתון בשאלה הוא תא אחד בטבלה.</b> קודם מוצאים איזה תא, ורק אחר כך מחשבים.')
+      ], [T.el, cap('שני תאים חדשים בעמודת הפיתות: הצריכה (הנתון) והייבוא.')]));
+      live(ctx, 4, k => T.set(k));
+    }
+  });
+  S({
+    id: 'sl7', part: 1, title: 'כמה זה עולה לה? הייצוא', steps: 4,
+    build(root, ctx) {
+      const T = herT({ '0P0': 0, '0P1': 0, '0C0': 0, '0I0': 0, '0E1': 3, '0I1': 4, '0E0': 4 }), F = herF();
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('״חרמון״ מקבלת ' + m('1,000') + ' פיתות. במה היא משלמת, וכמה?'),
+        A(1, 'היא משלמת במה שיש לה: מיץ. מיץ שיוצא ממנה החוצה הוא ' + K('E', 'ייצוא') + '.', 'E'),
+        A(2, 'כמה מיץ? מפיתות לבקבוקים מחלקים ב-8.', 'N'),
+        A(3, m('1,000 / 8 = 125') + '. ״חרמון״ ' + K('E', 'מייצאת') + ' ' + m('125') + ' בקבוקי מיץ.', 'E'),
+        N(4, 'בדיקה: ' + m('125 × 8 = 1,000') + ' פיתות. ושני האפסים בטבלה: מיץ היא לא מייבאת, ופיתות היא לא מייצאת.')
+      ], [T.el, F.el]));
+      live(ctx, 4, (k, anim) => { T.set(k); F.set(k >= 3, k >= 3, anim && k === 3); });
+    }
+  });
+  S({
+    id: 'sl8', part: 1, title: 'מה נשאר לה? הצריכה', steps: 4,
+    build(root, ctx) {
+      const c = all(0, 0); c['0C1'] = 1; const T = herT(c), F = herF(); F.set(true, true);
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('״חרמון״ הכינה ' + m('400') + ' בקבוקים ונתנה ' + m('125') + '. כמה מיץ יש לה בסוף?'),
+        A(1, m('400 − 125 = 275') + ' בקבוקים. זו ' + K('C', 'צריכת') + ' המיץ.', 'C'),
+        A(2, 'ובפיתות: ' + m('0 + 1,000 − 0 = 1,000') + '.', 'C'),
+        A(3, 'נקודת הצריכה של ״חרמון״: ' + m('(1,000, 275)') + '. כלומר ' + m('1,000') + ' פיתות ו-' + m('275') + ' בקבוקי מיץ.', 'C'),
+        N(4, CAP + ' שני החשבונות מסתדרים.')
+      ], [T.el, F.el]));
+      live(ctx, 4, k => T.set(k));
+    }
+  });
+  S({
+    id: 'sl9', part: 1, title: 'עוצרים רגע: הטבלה של ״חרמון״ מוכנה. באיזה סדר מילאנו?', steps: 2,
+    build(root, ctx) {
+      const T = herT(all(0, 0)); T.set(0);
+      const it = (f, n, t, d) => h('div.it', { style: SLW.fv(f) }, h('span.n', String(n)), h('div', { html: '<b class="t">' + t + '</b> ' + d }));
+      root.appendChild(dataH());
+      root.appendChild(two([
+        h('div.slrec',
+          it('P', 1, 'ייצור:', 'רק המוצר שזול לה. ' + m('400') + ' בקבוקי מיץ.'),
+          it('I', 2, 'ייבוא:', 'הנתון. ' + m('1,000') + ' פיתות.'),
+          it('E', 3, 'ייצוא:', 'הייבוא חלקי המחיר. ' + m('1,000 / 8 = 125') + ' בקבוקים.'),
+          it('C', 4, 'צריכה:', 'ייצור פחות ייצוא. ' + m('400 − 125 = 275') + ' בקבוקים.'))
+      ], [T.el, cap(CAP)]));
+      root.appendChild(h('div.slg.even', { style: 'margin-top:10px' },
+        rv(qc(ctx, 'ואם ״חרמון״ הייתה רוצה 1,600 פיתות? כמה מיץ היה נשאר לה?', [
+          { t: m('200'), ok: true, why: 'ייצוא: ' + m('1,600 / 8 = 200') + '. נשאר: ' + m('400 − 200 = 200') + '.' },
+          { t: m('275'), why: '275 מתאים ל-1,000 פיתות. עכשיו היא קונה יותר פיתות, ולכן משלמת יותר מיץ.' },
+          { t: m('1,200'), why: 'חיסרתם פיתות ממיץ. קודם הופכים את הפיתות לבקבוקים: ' + m('1,600 / 8') + '.' }]), 1),
+        rv(qc(ctx, 'ואם היא רוצה 3,200 פיתות? כמה מיץ נשאר לה?', [
+          { t: m('0'), ok: true, why: m('3,200 / 8 = 400') + '. היא נותנת את כל המיץ. זה המרב שהיא יכולה לקנות, וזה קצה אחד של עקומת הצריכה.' },
+          { t: m('400'), why: '400 נשארים כשהיא לא קונה אף פיתה. כאן היא קונה 3,200.' },
+          { t: m('3,200'), why: '3,200 הן פיתות. ב״חרמון״ יש רק 400 בקבוקי מיץ.' }]), 2)));
+    }
+  });
+
+  /* ---------- part 3: the consumption line, and what to do once it is drawn ---------- */
+  const LINE = [[0, 0, 400], [800, 100, 300], [1000, 125, 275], [1600, 200, 200], [3200, 400, 0]];
+  S({
+    id: 'sl10', part: 2, title: 'ואיפה עקומת הצריכה? אותו חשבון, לכל כמות של פיתות', steps: 6,
+    build(root, ctx) {
+      const cv = h('table.slcv', h('thead', h('tr', h('th', '🥙 רוצה פיתות'), h('th', '🧃 משלמת מיץ'), h('th', '🧃 נשאר לה מיץ'))), h('tbody'));
+      const ST = [1, 2, 3, 4, 4];
+      const trs = LINE.map(([x, p, y], i) => { const tr = rv(h('tr', h('td', { html: m(SLW.nf(x)) }), h('td', { html: m(SLW.nf(x) + ' / 8 = ' + p) }), h('td', { html: m('400 − ' + p + ' = ' + y) })), ST[i]); cv.lastChild.appendChild(tr); return tr; });
+      const C = chart({ xmax: 3600, ymax: 470, xl: 'פיתות (x)', yl: 'מיץ (y)', aria: 'עקומת אפשרויות הצריכה של חרמון' });
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('עד עכשיו ״חרמון״ רצתה ' + m('1,000') + ' פיתות. ואם היא רוצה כמות אחרת?'),
+        cv,
+        A(5, 'בכל שורה אותו חשבון. כותבים x במקום הפיתות ו-y במקום המיץ שנשאר: <span class="m" style="font-size:22px">y = 400 − x / 8</span><br>' + K('P', '400') + ' הוא הייצור. ' + K('E', 'x / 8') + ' הוא הייצוא: המיץ שהיא משלמת על x פיתות. ' + K('C', 'y') + ' הוא מה שנשאר לה.', 'N'),
+      ], [C.el, cap('כל שורה בטבלה היא נקודה אחת. הקו מחבר את כולן.'),
+        N(6, '<b>עקומת אפשרויות הצריכה היא תפריט:</b> כל הסלים ש״חרמון״ יכולה לבחור. השאלה בוחרת מתוכו סל אחד.')]));
+      live(ctx, 6, k => {
+        trs.forEach((tr, i) => tr.classList.toggle('cur', ST[i] === k));
+        C.draw([k >= 5 ? C.line([0, 400], [3200, 0], 'cl') : '', C.ty(400), C.tx(3200),
+          ...LINE.map(([x, p, y], i) => k >= ST[i] ? C.dot(x, y, x === 1000 ? '#15803d' : '#d4a017') + (x > 0 && y > 0 ? C.txt(x, y, '(' + SLW.nf(x) + ', ' + y + ')', x === 1000 ? 'gn' : 'gd', x === 1000 ? -52 : 58, x === 1000 ? 26 : -10) : '') : ''),
+          k >= 5 ? C.txt(2300, 190, 'y = 400 − x / 8', 'rd', 0, 0) : '']);
+      });
+    }
+  });
+  S({
+    id: 'sl11', part: 2, title: 'בניתי את עקומת הצריכה. איך מתקדמים מכאן? שלושה צעדים', steps: 5,
+    build(root, ctx) {
+      const C = chart({ xmax: 3600, ymax: 490, xl: 'פיתות (x)', yl: 'מיץ (y)', aria: 'מנקודת הייצור לנקודת הצריכה' });
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('יש לי ' + m('y = 400 − x / 8') + '. מה עושים איתה? שלושה צעדים, תמיד באותו סדר.'),
+        A(1, '<b>צעד 1: מציבים את הנתון.</b> נתון: ' + m('1,000') + ' פיתות. ' + m('y = 400 − 1,000 / 8 = 275') + '. זו נקודת ' + K('C', 'הצריכה') + ': ' + m('(1,000, 275)') + '.', 'C'),
+        A(2, '<b>צעד 2: ' + K('E', 'ייצוא') + ' = ייצור − צריכה,</b> במוצר שהיא מכינה. ' + m('400 − 275 = 125') + ' בקבוקים. בגרף: כמה ירדנו.', 'E'),
+        A(3, '<b>צעד 3: ' + K('I', 'ייבוא') + ' = ייצוא × המחיר.</b> ' + m('125 × 8 = 1,000') + ' פיתות. בגרף: כמה זזנו ימינה.', 'I'),
+        N(4, 'אלה בדיוק שורות 4, 5 ו-6 בטבלה שבשקף המקורי: צריכה, ייצוא, ייבוא.')
+      ], [C.el, h('div.slcap', { html: '<span style="color:#a16207">●</span> נקודת הייצור ' + m('(0, 400)') + ' &nbsp; <span style="color:#15803d">●</span> נקודת הצריכה ' + m('(1,000, 275)') }), cap('מנקודת הייצור לנקודת הצריכה: ימינה זה מה שנכנס, למטה זה מה שיצא.'),
+        N(5, 'קיבלנו אותם מספרים כמו בסיפור. <b>שתי דרכים, אותה תשובה:</b> בסיפור התחלנו מהייבוא, וכאן מהצריכה.')]));
+      live(ctx, 5, k => C.draw([C.line([0, 400], [3200, 0], 'cl'), C.ty(400), C.tx(3200), C.txt(2450, 170, 'y = 400 − x / 8', 'rd', 0, 0),
+        k >= 1 ? C.line([1000, 0], [1000, 275], 'gl') + C.line([0, 275], [1000, 275], 'gl') + C.tx(1000) + C.ty(275) : '',
+        k >= 2 && k < 3 ? C.line([0, 400], [1000, 400], 'gl') : '',
+        k >= 3 ? C.arrow([0, 400], [960, 400], 'b') + C.txt(500, 400, 'ייבוא: 1,000 פיתות', 'bl', 0, -11) : '',
+        k >= 2 ? C.arrow([1000, 400], [1000, 290], 'r') + C.txt(1000, 340, 'ייצוא: 125 בקבוקים', 'rd', 92, 5) : '',
+        C.dot(0, 400, '#d4a017'),
+        k >= 1 ? C.dot(1000, 275, '#15803d') + C.txt(1000, 275, 'צריכה', 'gn', -64, 26) + C.txt(1000, 275, '(1,000, 275)', 'gn', -64, 46) : '']));
+    }
+  });
+  S({
+    id: 'sl12', part: 2, title: 'מאיזה תא מתחילים? תלוי מה נתון בשאלה', steps: 4,
+    build(root, ctx) {
+      const CH = chain([['C', 'צריכת 🥙 פיתות', '1,000'], ['I', 'ייבוא 🥙 פיתות', '1,000'], ['E', 'ייצוא 🧃 מיץ', '125'], ['C', 'צריכת 🧃 מיץ', '275']], ['אותו מספר', 'דרך המחיר, ' + m('8'), 'מתוך הייצור, ' + m('400')]);
+      root.appendChild(dataH());
+      root.appendChild(Q('ארבעה תאים, שלושה קשרים. מספיק לדעת תא אחד כדי להגיע לכל השאר.'));
+      root.appendChild(h('div', { style: 'margin:16px 0 10px' }, CH.el));
+      root.appendChild(two([
+        A(1, '<b>נתון כמה היא צורכת מהמוצר שהיא לא מכינה</b> (פיתות). זה הייבוא. ממשיכים: ייצוא = ייבוא / מחיר, ואז צריכת המיץ = ייצור − ייצוא.', 'I'),
+        A(2, '<b>נתון כמה היא צורכת מהמוצר שהיא כן מכינה</b> (מיץ). ייצוא = ייצור − צריכה, ואז ייבוא = ייצוא × מחיר.', 'C'),
+        A(3, '<b>נתון כמה היא מייצאת.</b> ייבוא = ייצוא × מחיר, וצריכת המיץ = ייצור − ייצוא.', 'E')
+      ], [rv(qc(ctx, 'בשאלה אחרת כתוב: ״חרמון״ צורכת 300 בקבוקי מיץ. כמה פיתות היא מייבאת?', [
+        { t: m('800'), ok: true, why: 'ייצוא: ' + m('400 − 300 = 100') + ' בקבוקים. ייבוא: ' + m('100 × 8 = 800') + ' פיתות.' },
+        { t: m('2,400'), why: m('2,400 = 300 × 8') + '. אבל 300 הם הבקבוקים שנשארו אצלה. היא מייצאת רק ' + m('400 − 300 = 100') + '.' },
+        { t: m('100'), why: '100 הם הבקבוקים שהיא מייצאת. הייבוא הוא בפיתות: ' + m('100 × 8') + '.' }]), 4),
+      rv(cap('העיגולים על התאים מראים מאיפה מתחילים, ובאיזה סדר ממשיכים.'), 1)], true));
+      live(ctx, 4, k => CH.set(k === 1 ? ['נתון', '1', '2', '3'] : k === 2 ? ['3', '2', '1', 'נתון'] : k === 3 ? ['2', '1', 'נתון', '1'] : null));
+    }
+  });
+
+  /* ---------- part 4: the other side of the same deal ---------- */
+  const bothT = cells => tbl({ cols: PJ, groups: [HER, MAS], cells: Object.assign(all(0, 0), cells) });
+  S({
+    id: 'sl13', part: 3, title: '״מצדה״: הצד השני של אותה עסקה', steps: 4,
+    build(root, ctx) {
+      const T = bothT({ '1P0': 99, '1P1': 99, '1C0': 99, '1C1': 99, '1I1': 2, '1E0': 3, '1I0': 4, '1E1': 4 }), F = herF();
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('מה ״מצדה״ מייצאת, ומה היא מייבאת? אין כאן מה לחשב.'),
+        A(1, 'בעסקה יש שני צדדים. מה שיוצא מ״חרמון״ נכנס ל״מצדה״, ומה שנכנס ל״חרמון״ יצא מ״מצדה״.', 'N'),
+        A(2, m('125') + ' בקבוקי המיץ ש״חרמון״ מייצאת הם ' + K('I', 'הייבוא') + ' של ״מצדה״.', 'I'),
+        A(3, m('1,000') + ' הפיתות ש״חרמון״ מייבאת הן ' + K('E', 'הייצוא') + ' של ״מצדה״.', 'E'),
+        N(4, '<b>מעתיקים באלכסון:</b> הייצוא של משק אחד הוא הייבוא של המשק השני, באותו מוצר ובאותה כמות.')
+      ], [F.el, T.el], true));
+      live(ctx, 4, (k, anim) => { T.set(k); F.set(true, true, false); });
+    }
+  });
+  S({
+    id: 'sl14', part: 3, title: 'מה נשאר ל״מצדה״?', steps: 4,
+    build(root, ctx) {
+      const T = bothT({ '1P0': 1, '1P1': 1, '1C0': 2, '1C1': 3 }), F = herF(); F.set(true, true);
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('״מצדה״ מכינה רק פיתות. מה יש לה בסוף?'),
+        A(1, K('P', 'ייצור') + ': ' + m('500 × 10 = 5,000') + ' פיתות. מיץ: ' + m('0') + '.', 'P'),
+        A(2, K('C', 'צריכת') + ' הפיתות: הכינה ' + m('5,000') + ', נתנה ' + m('1,000') + '. ' + m('5,000 − 1,000 = 4,000') + '.', 'C'),
+        A(3, K('C', 'צריכת') + ' המיץ: לא הכינה, קיבלה ' + m('125') + '. יש לה ' + m('125') + ' בקבוקים.', 'C'),
+        N(4, 'נקודת הצריכה של ״מצדה״: ' + m('(4,000, 125)') + '. אותו כלל בדיוק: ייצור, ועוד ייבוא, פחות ייצוא.')
+      ], [F.el, T.el], true));
+      live(ctx, 4, k => T.set(k));
+    }
+  });
+
+  /* ---------- part 5: was it worth it ---------- */
+  S({
+    id: 'sl15', part: 4, title: 'האם הסחר השתלם? משווים למה שהיה לה לבד', steps: 5,
+    build(root, ctx) {
+      const bars = (t, a, b, s1, s2) => h('div.slbars', h('h4', { html: t }),
+        h('div.slbr', h('span', 'לבד'), h('div.tr', h('i', { style: 'width:' + (a / b * 62) + '%' }), h('b', { html: m(String(a)) }))),
+        rv(h('div.slbr.t', h('span', 'עם סחר'), h('div.tr', h('i', { style: 'width:62%' }), h('b', { html: m(String(b)) }), h('em', { html: m('+' + (b - a)) }))), s2));
+      const b1 = rv(bars('<span class="hc">״חרמון״</span>, עם ' + m('1,000') + ' פיתות: כמה מיץ?', 200, 275, 2, 3), 2);
+      const b2 = rv(bars('<span class="zc">״מצדה״</span>, עם ' + m('4,000') + ' פיתות: כמה מיץ?', 100, 125, 4, 4), 4);
+      root.appendChild(dataH());
+      root.appendChild(two([
+        Q('״חרמון״ צורכת עכשיו ' + m('1,000') + ' פיתות ו-' + m('275') + ' בקבוקים. כמה מיץ היה לה לבד, עם אותן ' + m('1,000') + ' פיתות?'),
+        A(1, 'לבד היא מכינה את הפיתות בעצמה. ' + m('1,000') + ' פיתות דורשות ' + m('1,000 / 20 = 50') + ' עובדים.', 'N'),
+        A(2, 'נשארים ' + m('50') + ' עובדים למיץ: ' + m('50 × 4 = 200') + ' בקבוקים. אותה תשובה מעקומת התמורה: ' + m('400 − 0.2 × 1,000 = 200') + '.', 'N'),
+        A(3, K('G', 'רווח') + ' של ״חרמון״: עם סחר ' + m('275') + ', לבד ' + m('200') + '. ' + m('275 − 200 = 75') + ' בקבוקים.', 'G'),
+        A(4, '״מצדה״, עם ' + m('4,000') + ' פיתות: ' + m('4,000 / 10 = 400') + ' עובדים לפיתות, ונשארים ' + m('100') + ' למיץ: ' + m('100') + ' בקבוקים. עם סחר ' + m('125') + '. ' + K('G', 'רווח') + ': ' + m('25') + '.', 'G'),
+      ], [b1, b2, N(5, '<b>הכלל:</b> משווים באותה כמות של מוצר אחד, ובודקים כמה יש מהמוצר השני. אם עם סחר יש יותר, המשק הרוויח.')]));
+    }
+  });
+
+  /* ---------- part 6: the table of the original slide, row by row ---------- */
+  S({
+    id: 'sl16', part: 5, title: 'חוזרים לטבלה מהשקף המקורי: עכשיו כל שורה היא משפט אחד', steps: 7,
+    build(root, ctx) {
+      const R = [['N', '1. המחיר בטווח?', 'מיץ עולה לה 5, מוכרת ב-8', 'מיץ עולה לה 10, קונה ב-8', 'שתיהן מרוויחות מהעסקה, ולכן יש סחר.', 'sl4'],
+        ['P', '2. ייצור', m('400') + ' מיץ', m('5,000') + ' פיתות', 'כל אחת מכינה רק את המוצר שזול לה.', 'sl4'],
+        ['E', '3. עקומת הצריכה', m('y = 400 − x / 8'), m('y = 625 − x / 8'), 'התפריט: מה נשאר ממוצר אחד אחרי שקונים את השני. ״מצדה״ מוכרת את כל הפיתות: ' + m('5,000 / 8 = 625') + '.', 'sl10'],
+        ['C', '4. צריכה', m('(1,000, 275)'), m('(4,000, 125)'), 'מציבים את הנתון. מה שיש לכל אחת בסוף.', 'sl11'],
+        ['E', '5. ייצוא', m('400 − 275 = 125') + ' מיץ', m('1,000') + ' פיתות', 'ייצור פחות צריכה. אצל ״מצדה״: הייבוא של ״חרמון״.', 'sl7'],
+        ['I', '6. ייבוא', m('125 × 8 = 1,000') + ' פיתות', m('125') + ' מיץ', 'ייצוא כפול המחיר. אצל ״מצדה״: הייצוא של ״חרמון״.', 'sl13'],
+        ['G', '7. רווח', m('275') + ' מול ' + m('200') + ': ' + m('+75'), m('125') + ' מול ' + m('100') + ': ' + m('+25'), 'משווים למצב לבד, באותה כמות פיתות.', 'sl15']];
+      const T = h('table.slx', h('thead', h('tr', h('th', 'שלב'), h('th', { html: '״חרמון״' }), h('th', { html: '״מצדה״' }), h('th', 'במילים פשוטות'))), h('tbody'));
+      R.forEach(([f, l, a, b, w, id], i) => T.lastChild.appendChild(rv(h('tr', { style: SLW.fv(f) }, h('td.l', l), h('td', { html: a }), h('td', { html: b }), h('td.w', h('span', { html: w + ' ' }), goChip(ctx, id, 'להסבר'))), i + 1)));
+      root.appendChild(dataH());
+      root.appendChild(T);
+      root.appendChild(rv(h('div.slend', h('span', { style: 'font-weight:700' }, 'זו אותה טבלה שהתחלתם ממנה. אם כל שורה ברורה עכשיו, אפשר לחזור. ואפשר להמשיך לתרגול, כאן אחרי השקף הזה.'), ctx.static ? null : h('button.slback', { type: 'button', style: 'margin:0', onclick: SLW.back }, '↩ חזרה לשקף שממנו באתי')), 7));
+    }
+  });
+
+  /* ---------- part 7: two typed exercises with a new pair ---------- */
+  const TAB = P => ({ name: '״תבור״', cls: 'hcb', v: P[0] }), CAR = P => ({ name: '״כרמל״', cls: 'zcb', v: P[1] });
+  const pStory = last => h('div.sld', { html: '<b>הנתונים:</b> שני משקים סוחרים זה עם זה. <b class="hc">״תבור״</b> מכינה רק תפוחים: ' + m('600') + ' ארגזים. <b class="zc">״כרמל״</b> מכינה רק גבינה: ' + m('900') + ' גלגלים. מחיר ארגז תפוחים: ' + m('1.5') + ' גלגלי גבינה. <b>' + last + '</b>' });
+  function prac(o) {
+    S({
+      id: o.id, part: 6, title: o.title, steps: 0,
+      build(root, ctx) {
+        const cells = { '0P0': 0, '0P1': 0, '1P0': 0, '1P1': 0, '0I0': 0, '0E1': 0, '1I1': 0, '1E0': 0 };
+        const T = tbl({ cols: AC, groups: [TAB(o.v), CAR(o.v)], cells });
+        const fill = (...keys) => () => { keys.forEach(k => { cells[k] = 0; }); T.set(0); };
+        const list = askChain(ctx, o.asks.map(a => ask(ctx, Object.assign({}, a, { onOk: fill(...a.keys) }))));
+        root.appendChild(pStory(o.given));
+        root.appendChild(two(list, [T.el, cap('הטבלה מתמלאת עם כל תשובה נכונה. האפסים כבר במקום: משק לא מייבא את מה שהוא מכין, ולא מייצא את מה שהוא לא מכין.')], true));
+        T.set(0);
+      }
+    });
+  }
+  prac({
+    id: 'sl17', title: 'תרגול 1: עכשיו אתם. ״תבור״ רוצה 300 גלגלי גבינה', given: '״תבור״ רוצה לצרוך ' + m('300') + ' גלגלי גבינה.',
+    v: [{ P: [600, 0], I: [0, 300], E: [200, 0], C: [400, 300] }, { P: [0, 900], I: [200, 0], E: [0, 300], C: [200, 600] }],
+    asks: [
+      { q: '<b>א.</b> כמה גלגלי גבינה ״תבור״ מייבאת?', unit: 'גלגלים', ans: 300, keys: ['0I1', '0C1'], ok: 'היא לא מכינה גבינה, ולכן כל מה שהיא צורכת נכנס מבחוץ. הנתון עצמו הוא הייבוא.', hint: 'כמה גבינה היא מכינה בעצמה? 0. אז מאיפה מגיעים 300 הגלגלים?',
+        wrong: { 450: '450 = 300 × 1.5. עוד לא מחשבים דבר. הנתון עצמו הוא הייבוא.', 200: '200 הוא הייצוא, בארגזי תפוחים. כאן שואלים על הגבינה שנכנסת.' } },
+      { q: '<b>ב.</b> כמה ארגזי תפוחים היא מייצאת?', unit: 'ארגזים', ans: 200, keys: ['0E0'], ok: 'מגבינה לתפוחים מחלקים במחיר: 300 / 1.5 = 200.', hint: 'היא משלמת בתפוחים. ארגז אחד שווה 1.5 גלגלים. כמה ארגזים שווים 300 גלגלים?',
+        wrong: { 450: 'כפלתם. ארגז שווה יותר מגלגל, ולכן צריך פחות ארגזים מגלגלים: מחלקים ב-1.5.', 300: 'ארגז וגלגל אינם שווים. ארגז אחד שווה 1.5 גלגלים.' } },
+      { q: '<b>ג.</b> כמה ארגזי תפוחים נשארים ל״תבור״?', unit: 'ארגזים', ans: 400, keys: ['0C0'], ok: 'ייצור פחות ייצוא: 600 − 200 = 400.', hint: 'הכינה 600 ארגזים, ונתנה את מה שמצאתם בסעיף ב.',
+        wrong: { 300: '600 − 300 מחסר גבינה מתפוחים. מחסרים את הייצוא: 200 ארגזים.', 200: '200 הם הארגזים שיצאו. מה שנשאר: 600 − 200.' } },
+      { q: '<b>ד.</b> כמה ארגזי תפוחים ״כרמל״ מייבאת?', unit: 'ארגזים', ans: 200, keys: ['1I0', '1C0'], ok: 'הייצוא של ״תבור״ הוא הייבוא של ״כרמל״. אין מה לחשב.', hint: 'מה שיוצא מ״תבור״ נכנס ל״כרמל״. כמה ארגזים יצאו מ״תבור״?',
+        wrong: { 300: '300 הם גלגלי הגבינה ש״כרמל״ נותנת. היא מקבלת את הארגזים ש״תבור״ מייצאת.' } },
+      { q: '<b>ה.</b> כמה גלגלי גבינה נשארים ל״כרמל״?', unit: 'גלגלים', ans: 600, keys: ['1E1', '1C1'], ok: 'ייצור פחות ייצוא: 900 − 300 = 600. ״כרמל״ צורכת 200 ארגזים ו-600 גלגלים.', hint: 'הכינה 900 גלגלים, ונתנה ל״תבור״ את מה ש״תבור״ ייבאה.',
+        wrong: { 700: '700 = 900 − 200. היא מייצאת 300 גלגלים. 200 הם הארגזים שקיבלה.' } }]
+  });
+  prac({
+    id: 'sl18', title: 'תרגול 2: הנתון מתחלף. ״תבור״ צורכת 450 ארגזי תפוחים', given: 'הפעם: ״תבור״ צורכת ' + m('450') + ' ארגזי תפוחים.',
+    v: [{ P: [600, 0], I: [0, 225], E: [150, 0], C: [450, 225] }, { P: [0, 900], I: [150, 0], E: [0, 225], C: [150, 675] }],
+    asks: [
+      { q: '<b>א.</b> הנתון הוא הצריכה של המוצר ש״תבור״ מכינה. כמה ארגזים היא מייצאת?', unit: 'ארגזים', ans: 150, keys: ['0C0', '0E0'], ok: 'ייצוא = ייצור − צריכה: 600 − 450 = 150.', hint: 'הכינה 600 ארגזים, ונשארו אצלה 450. כמה יצאו?',
+        wrong: { 450: '450 הם הארגזים שנשארו אצלה. יוצא מה שלא נשאר: 600 − 450.', 300: '450 / 1.5 = 300, אבל 450 הם תפוחים שנשארו אצלה, ולא תשלום. קודם מוצאים כמה יצאו.' } },
+      { q: '<b>ב.</b> כמה גלגלי גבינה היא מייבאת?', unit: 'גלגלים', ans: 225, keys: ['0I1', '0C1'], ok: 'מתפוחים לגבינה כופלים במחיר: 150 × 1.5 = 225.', hint: 'על כל ארגז שהיא נותנת היא מקבלת 1.5 גלגלים. היא נותנת 150 ארגזים.',
+        wrong: { 100: 'חילקתם. ארגז שווה 1.5 גלגלים, ולכן מקבלים יותר גלגלים מארגזים: כופלים.', 675: '675 = 450 × 1.5. היא נותנת רק 150 ארגזים, לא 450.' } },
+      { q: '<b>ג.</b> כמה ארגזי תפוחים צורכת ״כרמל״?', unit: 'ארגזים', ans: 150, keys: ['1I0', '1C0'], ok: 'הייצוא של ״תבור״ הוא הייבוא של ״כרמל״, והיא לא מכינה תפוחים בעצמה.', hint: 'כמה ארגזים יצאו מ״תבור״? אלה הארגזים שיש ל״כרמל״.',
+        wrong: { 450: '450 הם הארגזים שנשארו ב״תבור״. ל״כרמל״ מגיעים הארגזים שיצאו.' } },
+      { q: '<b>ד.</b> כמה גלגלי גבינה צורכת ״כרמל״?', unit: 'גלגלים', ans: 675, keys: ['1E1', '1C1'], ok: 'ייצור פחות ייצוא: 900 − 225 = 675.', hint: 'הכינה 900 גלגלים, ונתנה את מה ש״תבור״ ייבאה בסעיף ב.',
+        wrong: { 750: '750 = 900 − 150. היא מייצאת 225 גלגלים. 150 הם הארגזים שקיבלה.' } }]
+  });
+
+  /* ---------- part 8: how to approach the homework, and where every step of the assignment is explained ---------- */
+  S({
+    id: 'sl19', part: 7, title: 'איך ניגשים לשאלה בשיעורי הבית: חמש שאלות לעצמי', steps: 5,
+    build(root, ctx) {
+      const it = (k, f, t, d, id) => rv(h('div.it', { style: SLW.fv(f) }, h('span.n', String(k)), h('div', { html: '<b class="t">' + t + '</b> ' + d }), goChip(ctx, id, 'להסבר')), k);
+      const hw = (n, t) => h('div.r', { html: '<b class="n">' + n + '</b>' + t });
+      const dest = ['tflow', 'r2'].find(id => Deck.byId(id) >= 0);
+      root.appendChild(two([
+        h('div.slrec',
+          it(1, 'P', 'מה כל משק מכין?', 'הכול מהמוצר שזול לו. זו שורת הייצור.', 'sl4'),
+          it(2, 'I', 'מה נתון לי, ואיזה תא זה?', 'צריכה של מוצר שהמשק לא מכין היא הייבוא שלו.', 'sl6'),
+          it(3, 'E', 'איך עוברים ממוצר למוצר?', 'דרך המחיר: כופלים או מחלקים. בודקים שמהמוצר הזול יש יותר.', 'sl5'),
+          it(4, 'C', 'מה נשאר?', 'צריכה = ייצור + ייבוא − ייצוא, בכל עמודה בנפרד.', 'sl8'),
+          it(5, 'N', 'ומה עם המשק השני?', 'מעתיקים באלכסון: הייצוא של אחד הוא הייבוא של השני.', 'sl13'))
+      ], [
+        h('div.card.l2-subm', { style: 'padding:9px 13px' }, h('h3', { style: 'margin:0 0 5px;font-size:18px' }, '📮 מטלה 6: איזה צעד עונה על איזו שאלה'),
+          h('div.slhw',
+            hw('6.19', 'נקודת הייצור: שאלה 1 לעצמי.'),
+            hw('6.20', 'משוואת עקומת הצריכה: מה שנשאר = הייצור פחות מה שמשלמים. כמו בחלק 3.'),
+            hw('6.21', 'נתונה צריכה של המוצר שהמשק לא מכין, ושואלים על הייצוא: שאלות 2 ו-3. כמו תרגול 1.'),
+            hw('6.22', 'מה צורך המשק השני: שאלות 5 ו-4.'),
+            hw('6.23', 'רווח: משווים למצב לבד, באותה כמות. כמו בחלק 5.'))),
+        h('div.slend', ctx.static ? null : h('button.slback', { type: 'button', style: 'margin:0', onclick: SLW.back }, '↩ חזרה לשקף שממנו באתי'),
+          dest ? goChip(ctx, dest, 'לטבלת הסחר, תא אחר תא') : null, goChip(ctx, 'sl17', 'שוב לתרגול'))
+      ], true));
+    }
+  });
+
+  /* the yellow button: on the slides where the table of production, import, export and consumption is built (t6 has no room for it beside its title) */
+  SLW.hook(['t7', 'tflow', 'x2', 'r1', 'r2']);
+})();
+
 /* ===== lesson 6: charts first. The chart column is wider and the charts taller; the practice question moves to the text column,
    and cards of definitions and rules open when they appear and then fold into a one-line note (a click opens them again) ===== */
 (function () {
