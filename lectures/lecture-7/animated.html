@@ -3148,7 +3148,7 @@ slide({
   }
 });
 
-/* ===== lesson 7 (08.12.2026, DRAFT): one more trade question in a slow table, the joint production possibility curve
+/* ===== lesson 7 (08.12.2026): one more trade question in a slow table, the joint production possibility curve
    (moved here from lesson 6, which did not reach it), and efficient allocation (notebook unit 7).
    This file: styles, click balloons, the cell-explanation hook, live sheets, question grids, cover and map. ===== */
 (function () {
@@ -3279,28 +3279,28 @@ slide({
   build(root, ctx) {
     ctx.container.classList.add('cv');
     const pg = ctx.container.parentElement; if (pg && pg.classList.contains('pslide')) pg.classList.add('cv');
-    const chips = ['📦 טבלת הסחר, לאט', '🤝 עקומה משותפת', '👷 תפוקה שולית', '🧩 הקצאת עובדים', '🌾 תפוקה שולית של שדה', '💰 שכר = ערך התפוקה השולית', '⚖️ שכר מינימום'];
+    const chips = ['📋 כללי טבלת הסחר', '🤝 עקומה משותפת', '👷 תפוקה שולית', '🧩 הקצאת עובדים', '🌾 תפוקה שולית של שדה', '💰 שכר = ערך התפוקה השולית', '⚖️ שכר מינימום'];
     root.appendChild(h('div.cvw', h('div.orb.o1'), h('div.orb.o2'), h('div.orb.o3'),
-      h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 7 · 08.12.2026 <span class="draft7">טיוטה</span>' }),
+      h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 7 · 08.12.2026' }),
       h('h1', 'מסחר להקצאה יעילה', h('span.ac', 'כל עובד במקום שבו הוא תורם הכי הרבה')),
-      h('div.st', 'פותחים בעוד שאלת סחר, תא אחר תא. אחר כך שני משקים מתאחדים לאחד: עקומת התמורה המשותפת. ומשם לנושא החדש: איך מחלקים עובדים בין שדות כדי לייצר הכי הרבה, ומה זה אומר על השכר.'),
+      h('div.st', 'פותחים בכללים של טבלת הייבוא והייצוא ובעקומת התמורה המשותפת, צעד אחר צעד. עיקר השיעור: הקצאה יעילה. איך מחלקים עובדים בין חלקות כדי לייצר הכי הרבה, ומה זה אומר על השכר.'),
       h('div.chips', { style: 'max-width:66%' }, chips.map(c => h('span', c))),
       h('div.tw', h('div.mmt', 'עוד עובד, עוד תפוקה?'), h('div', { html: '<svg viewBox="0 0 160 160" aria-hidden="true">' + ART.sweat + '</svg>' }), h('div.mmb', 'תלוי איפה שמים אותו')),
       h('div.ft', { html: '<b>ד״ר שי צבאן</b> · המרכז האקדמי רופין · סמסטר א׳ תשפ״ז' })));
   }
 });
 
-/* ---------- map7: the lesson in three stations ---------- */
+/* ---------- map7: the lesson in four stations ---------- */
 slide({
-  id: 'map7', kick: 'מפת השיעור', kc: 't', title: 'ארבע תחנות: סחר, עקומה משותפת, הקצאה יעילה, שכר', steps: 4,
+  id: 'map7', kick: 'מפת השיעור', kc: 't', title: 'ארבע תחנות: כללי הסחר, עקומה משותפת, הקצאה יעילה, שכר', steps: 4,
   build(root, ctx) {
     const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: () => Deck.go(id) }, t);
     const S = [
-      ['#be185d', 100, 'טבלת הסחר, לאט', 'שאלת סחר חדשה, ״ירדן״ ו״יפו״, מהעלות השולית ועד הרווח. כל תא בצבע של השלב שלו, וחיצים מראים מה עובר ממשק למשק.', 'r1'],
-      ['#0f766e', 90, 'עקומת התמורה המשותפת', '״ירדן״ ו״יפו״ מתאחדות למשק אחד. מי מייצר קודם, איפה העקומה נשברת, ולמה היא קעורה.', 'j1'],
-      ['#7c3aed', 80, 'הקצאה יעילה', 'תפוקה שולית, הקצאת עובדים לשדות, תפוקה שולית של עובד ושל שדה. ״עין גדי״ מההתחלה עד הסוף.', 'a1'],
-      ['#b45309', 70, 'שכר ורווח', 'שכר = ערך התפוקה השולית של העובד האחרון. רווח של בעל שדה, שכר מינימום, ושני מוצרים עם מחירים.', 'w1']];
-    root.appendChild(h('p.lead7', { html: 'כל תחנה נשענת על הקודמת. בכל אחת: דוגמה, גיליון חי שאתם ממלאים, ושאלות אמריקאיות. לחצו על ״לתחנה״ כדי לעבור אליה.' }));
+      ['#be185d', 100, 'כללי טבלת הייבוא והייצוא', 'ארבע מילים, כלל אחד לכל עמודה, ושבעה כללים בסדר קבוע. ההמחשות המלאות נמצאות בסוף המצגת, לעיון עצמי.', 'tr1'],
+      ['#0f766e', 92, 'עקומת התמורה המשותפת', 'שני משקים כיחידה אחת: שקף של הסבר כללי, בנייה צעד אחר צעד, ומה נובע מהעקומה.', 'jg0'],
+      ['#7c3aed', 84, 'הקצאה יעילה: עיקר השיעור', 'מההתחלה: סך תפוקה, תפוקה שולית, הקצאת עובדים לחלקות, תפוקה שולית של עובד ושל חלקה, וסיכום כללים.', 'ag0'],
+      ['#b45309', 76, 'שכר ורווח', 'שכר = ערך התפוקה השולית של העובד האחרון. רווח של בעל חלקה, שכר מינימום, ושני מוצרים עם מחירים.', 'w1']];
+    root.appendChild(h('p.lead7', { html: 'כל תחנה נשענת על הקודמת. לחצו על ״לתחנה״ כדי לעבור אליה. בסוף המצגת: המחשות לעיון עצמי, דוגמאות נוספות בהקלדה, ונספח ״לאט לאט״.' }));
     const f = h('div.fun7');
     S.forEach((s, i) => f.appendChild(rv(h('div.st7', { style: 'background:' + s[0] + ';width:' + s[1] + '%' }, h('div.nb', String(i + 1)), h('div', h('b', s[2]), h('span.d', s[3])), go(s[4], 'לתחנה')), i + 1)));
     root.appendChild(f);
@@ -3876,7 +3876,7 @@ slide({
       { t: m('560'), ok: true, why: 'שלוש הקבוצות הראשונות: ' + m('240 + 180 + 140 = 560') + '.' },
       { t: m('540'), why: 'בדקו את הסדר: אחרי ב1 (24) ו-א1 (18) בא א2 (14), לפני ב2 (12). ' + m('240 + 180 + 140 = 560') + '.' },
       { t: m('730'), why: '730 היא התפוקה של 45 עובדים.' }]), 8);
-    root.appendChild(qcard('״עין גדי״', e7Story + ' בכל תא: כמה מוסיף העובד שיושב שם (מהשקף הקודם).'));
+    root.appendChild(qcard('״עין גדי״', e7Story + ' בכל תא: כמה מוסיף העובד שיושב שם (התפוקה השולית שחישבנו).'));
     root.appendChild(h('div.a7g', { style: 'margin-top:8px' }, h('div.stack.l2-tight', G.T, fgKey(), exp, quiz), h('div.stack.l2-tight', T, rule)));
     const say = ['<b class="t">כל תא הוא מקום עבודה</b>עמודה היא חלקה, שורה היא העובד הראשון, השני, השלישי בחלקה. המספר: כמה הוא מוסיף. מושיבים 45 עובדים, ובכל פעם בוחרים את המספר הגבוה ביותר שעוד פנוי.',
       '<b class="t">עובדים 1 עד 10</b>המספר הכי גבוה: 24, העובד הראשון בחלקה ב. יש 10 חלקות ב, ולכן 10 עובדים נכנסים: ' + m('10 × 24 = 240') + '.',
@@ -4259,11 +4259,13 @@ slide({
     const S = SUB7;
     root.appendChild(h('div.m7top',
       h('div.card.l2-subm', h('b', '📮 להגשה עד ' + S.due + '. '), h('span', { html: 'ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״. הגשה במקום אחר במודל תגיע רק למר שלומי כץ, ולא אליי. הפתרון המלא והמפורט בקובץ באתר, ליד שיעור 7.' }),
-        ctx.static ? null : h('div', { style: 'margin-top:5px' }, h('a.btn', { href: '../../materials/lesson7-mcq.pdf?v=20261203', target: '_blank', rel: 'noopener' }, 'המטלה עם הפתרונות (PDF)'))),
+        ctx.static ? null : h('div', { style: 'margin-top:5px' }, h('a.btn', { href: '../../materials/lesson7-mcq.pdf?v=20261208', target: '_blank', rel: 'noopener' }, 'המטלה עם הפתרונות (PDF)'))),
       h('div.card.l3-q', h('b', 'חלק א, שאלות 7.17 ו-7.18. '), h('span', { html: S.story1 })),
       h('div.card.l3-q', h('b', 'חלק ב, שאלות 7.19 עד 7.26. '), h('span', { html: S.story2 }))));
-    const g = h('div.m7g');
-    S.q.forEach((q, k) => g.appendChild(h('div.m7q' + (k < 2 ? '.p1' : ''), h('div', h('span.qn', q.id), h('span', { html: q.stem })), h('ol', q.opts.map((o, i) => h('li', h('b', 'אבגדה'[i] + '.'), h('span', { html: o })))))));
+    const g = h('div.m7g', { style: ctx.static ? '' : 'zoom:.94' });
+    /* every question points to the slide that teaches it */
+    const WH = { '7.17': ['jg3', 'נקודת השבר'], '7.18': ['jg5', 'משוואת הקטע'], '7.19': ['ag2', 'תפוקה שולית'], '7.20': ['a2', 'טבלת ההקצאה'], '7.21': ['a3', 'MP של עובד'], '7.22': ['a4', 'MP של חלקה'], '7.23': ['w1', 'שכר'], '7.24': ['w2', 'רווח של בעל חלקה'], '7.25': ['w3', 'שכר מינימום'], '7.26': ['v2', 'כמה עובדים להעסיק'] };
+    S.q.forEach((q, k) => { const w = WH[q.id]; g.appendChild(h('div.m7q' + (k < 2 ? '.p1' : ''), h('div', h('span.qn', q.id), h('span', { html: q.stem }), w && !ctx.static ? h('span.slgo', { role: 'button', tabindex: 0, style: 'margin-right:8px;font-size:12.5px', onclick: ev => { ev.stopPropagation(); Deck.go(w[0]); } }, 'ההסבר: ' + w[1]) : null), h('ol', q.opts.map((o, i) => h('li', h('b', 'אבגדה'[i] + '.'), h('span', { html: o })))))); });
     root.appendChild(g);
   }
 });
@@ -4314,33 +4316,15 @@ qGrid7('q7b', 'תחנה 4: תרגול', 'שכר ורווח: ארבע שאלות'
     { t: m('6'), why: '6 עובדים זה בשכר 10.' }]]]);
 
 slide({
-  id: 'sum7', kick: 'סיכום', kc: 't', title: 'שיעור 7 בשקף אחד',
-  build(root, ctx) {
-    const C = [
-      ['#be185d', 'טבלת הסחר', 'ייצור, ייבוא מהנתון, ייצוא = ייבוא × מחיר, מצליבים, צריכה = ייצור + ייבוא − ייצוא, רווח.', '״ירדן״ מייבאת 250 בקבוקים ומשלמת ' + m('250 × 0.8 = 200') + ' גבינות.'],
-      ['#0f766e', 'עקומה משותפת', 'קצוות: מחברים. נקודת השבר: הזול ראשון. השיפוע עולה, ולכן העקומה קעורה.', m('A (0, 1,000)') + ', ' + m('G (800, 600)') + ', ' + m('B (1,100, 0)') + '.'],
-      ['#7c3aed', 'תפוקה שולית', m('MP = TP(n) − TP(n − 1)') + '. כמה מוסיף העובד האחרון. פוחתת.', 'חלקה א: 18, 14, 10, 6.'],
-      ['#2563eb', 'הקצאה יעילה', 'כל עובד למקום הפנוי עם ה-MP הגבוה ביותר. כמה נכנסים: הנמוך מבין מספר החלקות והעובדים שנשארו.', '45 עובדים: ' + m('730') + ' ארגזים.'],
-      ['#0891b2', 'MP של עובד', 'ה-MP של העובד האחרון בטבלת ההקצאה. בכמה תרד התפוקה אם עובד יעזוב.', '״עין גדי״: 10.'],
-      ['#b45309', 'MP של חלקה', 'התפוקה של החלקה, פחות מה שהעובדים שלה מייצרים במקום הבא. בערך מוחלט.', 'חלקה ב: ' + m('−36 + 2 × 10 = −16') + '.'],
-      ['#15803d', 'שכר', m('W = VMP = MP × P') + ' של העובד האחרון. רווח של בעל חלקה: ' + m('TP × P − L × W') + '.', m('10 × 5 = 50') + ' ש״ח. חלקה ב: ' + m('180 − 100 = 80') + '.'],
-      ['#dc2626', 'שכר מינימום ושני מוצרים', 'מעסיקים כל עוד ' + m('VMP ≥ W') + '. מעל השכר בשוק: מי שמכניס פחות מפוטר. שני מוצרים: מקצים לפי VMP.', 'מינימום 65: ' + m('65 / 5 = 13') + ', 15 מפוטרים.']];
-    const g = h('div.s5g');
-    C.forEach((c, i) => g.appendChild(rv(h('div.s5c', { style: '--c:' + c[0] }, h('h4', (i + 1) + '. ' + c[1]), h('div', { html: c[2] }), h('div.ex', { html: c[3] })), i + 1)));
-    root.appendChild(g);
-  }
-});
-
-slide({
   id: 'end7', kick: 'מה הלאה', kc: 'y', title: 'אחרי השיעור', steps: 0,
   build(root, ctx) {
     const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: () => Deck.go(id) }, t);
     root.appendChild(h('div.t6map', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
-      h('div.card.l2-subm', h('h3', '📮 שתי מטלות להגשה'), h('div', { html: '<b>עד 15.12.2026:</b> מטלה 6, סחר בינלאומי, 6.16 עד 6.25. שאלה 6.24 עוסקת בעקומה המשותפת, שלמדנו היום.<br><b>עד 22.12.2026:</b> מטלה 7, עקומה משותפת והקצאה יעילה, 7.17 עד 7.26.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('mcq7', 'מטלה 7'), ctx.static ? null : h('a.lk6', { href: '../../materials/lesson7-mcq.pdf?v=20261203', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'מטלה 7 עם הפתרונות (PDF)'))),
-      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'שלושה גיליונות חיים ושתים עשרה שאלות אמריקאיות.' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('r3', 'גיליון: טבלת סחר'), go('j3', 'שאלות: עקומה משותפת'), go('a5', 'גיליון: הקצאה'), go('v3', 'גיליון: שכר ורווח'), go('q7a', 'שאלות: הקצאה'), go('q7b', 'שאלות: שכר'))),
-      h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'כל עובד הולך למקום שבו הוא מוסיף הכי הרבה, וכולם מקבלים את מה שמוסיף העובד האחרון.' })),
+      h('div.card.l2-subm', h('h3', '📮 שתי מטלות להגשה'), h('div', { html: '<b>עד 15.12.2026:</b> מטלה 6, סחר בינלאומי, 6.16 עד 6.25. שאלה 6.24 עוסקת בעקומה המשותפת, שלמדנו היום. מי שטבלת הסחר עדיין לא מסתדרת לו: נספח ״לאט לאט״ בסוף המצגת.<br><b>עד 22.12.2026:</b> מטלה 7, עקומה משותפת והקצאה יעילה, 7.17 עד 7.26.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('mcq7', 'מטלה 7'), ctx.static ? null : h('a.lk6', { href: '../../materials/lesson7-mcq.pdf?v=20261208', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'מטלה 7 עם הפתרונות (PDF)'))),
+      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'ארבעה תרגילים בהקלדה, שלושה גיליונות חיים ושתים עשרה שאלות אמריקאיות. בכל אחד מהם הפתרון נפתח צעד אחר צעד.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('tx1', 'בהקלדה: טבלת סחר'), go('jx1', 'בהקלדה: עקומה משותפת'), go('ax1', 'בהקלדה: הקצאה'), go('r3', 'גיליון: טבלת סחר'), go('a5', 'גיליון: הקצאה'), go('v3', 'גיליון: שכר ורווח'), go('j3', 'שאלות: עקומה משותפת'), go('q7a', 'שאלות: הקצאה'), go('q7b', 'שאלות: שכר'))),
+      h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'כל עובד הולך למקום שבו הוא מוסיף הכי הרבה, וכולם מקבלים את מה שמוסיף העובד האחרון.' }), h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('arul', 'סיכום כללים: הקצאה יעילה'), go('sum7', 'כל הכללים של השיעור'))),
       h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div', { html: 'הנושא הבא במחברת: עקומת היצע ופונקציית ייצור.' }))));
   }
 });
@@ -5084,6 +5068,726 @@ const SLW = (() => {
 
   /* the yellow button: on the slides where the table of production, import, export and consumption is built (t6 has no room for it beside its title) */
   SLW.hook(['t7', 'tflow', 'x2', 'r1', 'r2']);
+})();
+
+/* ===== lesson 7, the gradual layer (08.12.2026). Shay asked to break the lesson into small, clear steps:
+   an opening note (the class is behind, so the import/export explanations were broken down here and in the updated lesson 6 deck),
+   the rules of the trade table, an ordered list of the illustrations that are NOT covered in class (they move to the end of the deck),
+   the joint production possibility curve (one general slide, then step by step, then what follows from it),
+   and the main part: efficient allocation from zero, for a student with no background (where every number comes from), with a summary of rules.
+   More examples, typed and gradual, sit at the end of the deck. One idea per slide, one move per click; every slide fits itself to the screen.
+   Uses the slow-lane toolkit (SLW, l6_slow.js) and the ״עין גדי״ data (E7, l7_alloc.js). Loaded after l6_slow.js; sets the final slide order. ===== */
+const G7 = (() => {
+  const { Q, A, N, K, two, live, chart, ask, askChain, nf, fv, tbl } = SLW;
+  const st = document.createElement('style');
+  st.textContent = `
+  .g7four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .g7four .sla{font-size:17.5px;line-height:1.45}
+  .g7four .sla h4{margin:0 0 2px;font-size:19.5px;color:var(--fc)}
+  .g7chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .slgo.st{cursor:default;border-style:dashed}
+  a.slgo{text-decoration:none}
+  table.g7r{border-collapse:separate;border-spacing:0 5px;width:100%;font-size:16.5px;line-height:1.4}
+  table.g7r th{background:var(--ink);color:#fff;padding:5px 9px;font-size:15px;text-align:right}
+  table.g7r th:first-child{border-radius:0 10px 10px 0}table.g7r th:last-child{border-radius:10px 0 0 10px}
+  table.g7r td{background:#fff;padding:5px 9px;border-top:1.5px solid #e3e7f0;border-bottom:1.5px solid #e3e7f0;vertical-align:middle}
+  table.g7r td.l{background:var(--fb);color:var(--fc);border-right:7px solid var(--fc);border-radius:0 10px 10px 0;font-weight:800;white-space:nowrap}
+  table.g7r td.l i{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--fc);color:#fff;align-items:center;justify-content:center;margin-left:7px;font-size:15px}
+  table.g7r td.w{color:var(--ink2);font-size:15.5px}
+  table.g7r td.e{border-radius:10px 0 0 10px;border-left:1.5px solid #e3e7f0;font-weight:600;background:#fbfcff}
+  table.g7r tr.rv.on td{animation:slin .4s both}
+  .pslide table.g7r tr.rv.on td{animation:none}
+  .g7seats{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+  .g7plot{background:#fff;border-radius:16px;padding:8px 10px 10px;box-shadow:0 2px 8px rgba(22,33,58,.08);display:flex;flex-direction:column;gap:7px;min-width:176px}
+  .g7plot .hd{color:#fff;border-radius:10px;text-align:center;font-weight:800;font-size:19px;padding:3px 8px}
+  .g7plot.ta .hd{background:#0e7490}.g7plot.tb .hd{background:#b45309}
+  .g7plot.off{opacity:.38}
+  .g7seat{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;height:52px;border-radius:12px;background:#f1f3f8;border:2.5px solid transparent;padding:0 12px;color:#94a3b8;transition:background .3s}
+  .g7seat small{font-size:14px;font-weight:700}
+  .g7seat b{font-size:26px;font-weight:900;text-align:left;direction:ltr}
+  .g7seat .who{position:absolute;top:-10px;right:10px;background:var(--ink);color:#fff;border-radius:99px;font-size:12.5px;font-weight:800;padding:0 9px;line-height:20px}
+  .g7seat .who:empty{display:none}
+  .g7plot.ta .g7seat.on{background:#0e7490;color:#fff}.g7plot.tb .g7seat.on{background:#d97706;color:#fff}
+  .g7seat.now{animation:fgpop .5s ease both}
+  .g7seat.cand{border-color:#f0b429;color:#475569;background:#fffbea}
+  .g7seat.last{border-color:#111;box-shadow:0 0 0 3px #111}
+  .g7seat.gone{background:repeating-linear-gradient(45deg,#fee2e2,#fee2e2 5px,#fecaca 5px,#fecaca 10px)!important;color:#b91c1c!important}
+  .g7seat.gone b{text-decoration:line-through}
+  .g7seat.mv{background:#dc2626!important;color:#fff!important;border-color:#7f1d1d}
+  svg.g7b{display:block;width:100%;height:auto;font-family:Rubik,Heebo,'Segoe UI',sans-serif;direction:ltr}
+  svg.g7b text{unicode-bidi:plaintext;font-weight:800}
+  .g7tot{font-size:23px;font-weight:800;text-align:center;background:#e6f7ec;border:2px solid #86d0a3;color:#0f5132;border-radius:12px;padding:5px 10px}
+  .slcv td.k{background:var(--fb);color:var(--fc);font-weight:800}
+  .slcv tr.hl td{background:#fff4d1}
+  .slcv tr.best td{background:#e6f7ec;color:#0f5132}
+  .slcv td.q{color:#c3cad8}
+  .g7st{display:flex;flex-direction:column;gap:7px}
+  .g7st .it{background:#fff;border:1.5px solid #dfe3ec;border-right:7px solid var(--fc);border-radius:12px;padding:6px 12px;font-size:17.5px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:center;line-height:1.4}
+  .g7st .it .n{width:32px;height:32px;border-radius:50%;background:var(--fc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .g7st .it b.t{color:var(--fc)}
+  .g7st h4{margin:6px 0 0;font-size:17px;color:var(--ink2)}
+  svg.slch text.vi{fill:#7c3aed}svg.slch text.am{fill:#b45309}svg.slch text.big{font-size:17px}
+  .pslide .g7plot.off{opacity:.6}
+  `;
+  document.head.appendChild(st);
+
+  /* the content grows to use the screen or shrinks to stay on it (measured with every click open) */
+  function fit(box) {
+    const sec = box.closest('section.slide'); if (!sec) return;
+    const hid = [...box.querySelectorAll('.rv:not(.on)')]; hid.forEach(e => e.classList.add('on'));
+    const pads = [...box.querySelectorAll('.l2-qc')].filter(q => !q.querySelector('.fb')).map(q => q.appendChild(h('div.fb.ok', { style: 'visibility:hidden', html: 'א<br>א' })));
+    /* height grows faster than the zoom (bigger type also wraps into more lines), so the largest size that fits is searched for directly */
+    const fits = z => { box.style.zoom = z; const top = box.getBoundingClientRect().top - sec.getBoundingClientRect().top + sec.scrollTop; return box.getBoundingClientRect().height <= sec.clientHeight - 96 - top; };
+    if (!sec.clientHeight) { pads.forEach(e => e.remove()); hid.forEach(e => e.classList.remove('on')); return; }
+    let lo = 0.8, hi = 1.5;
+    if (fits(hi)) lo = hi; else if (fits(lo)) { for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; } }
+    box.style.zoom = lo;
+    pads.forEach(e => e.remove()); hid.forEach(e => e.classList.remove('on'));
+  }
+  const go = (ctx, id, t) => ctx.static ? h('span.slgo.st', t) : h('span.slgo', { role: 'button', tabindex: 0, onclick: ev => { ev.stopPropagation(); Deck.go(id); } }, t);
+  function S7(o) {
+    slide({
+      id: o.id, kick: o.kick, kc: o.kc || 't', title: o.title, steps: o.steps,
+      build(root, ctx) {
+        root.classList.add('slw');
+        if (o.back && !ctx.static) root.appendChild(h('div.slbar', h('span.slp.cur', o.back), h('button.slback', { type: 'button', onclick: () => Deck.go('tr3') }, '↩ לרשימת ההמחשות והדוגמאות')));
+        const box = h('div.slz'); root.appendChild(box);
+        o.build(box, ctx);
+        if (!ctx.static) { const f = () => fit(box); requestAnimationFrame(f); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (box.isConnected) f(); }); const on = () => { if (!box.isConnected) { removeEventListener('resize', on); return; } f(); }; addEventListener('resize', on); /* an answer opens feedback text: the slide refits itself */ const later = () => setTimeout(() => { if (box.isConnected) f(); }, 40); box.addEventListener('click', later); box.addEventListener('keydown', ev => { if (ev.key === 'Enter') later(); }); }
+      }
+    });
+  }
+  const cap = t => h('div.slcap', t);
+  const card = (f, title, html, chips) => h('div.sla.f', { style: fv(f) }, h('h4', title), h('div', { html }), chips && chips.length ? h('div.g7chips', chips) : null);
+  /* a rules table: one row per click */
+  function rules(head, rows, k0) {
+    const T = h('table.g7r', h('thead', h('tr', head.map(t => h('th', t)))));
+    const tb = h('tbody'); T.appendChild(tb);
+    rows.forEach((r, i) => tb.appendChild(rv(h('tr', { style: fv(r[0]) }, h('td.l', h('i', String(i + 1)), r[1]), h('td', { html: r[2] }), h('td.w', { html: r[3] }), r.length > 5 ? h('td.w', { html: r[4] }) : null, h('td.e', { html: r[r.length - 1] })), (k0 || 0) + i + 1)));
+    return T;
+  }
+  /* line and label helpers on the slow-lane chart */
+  const ln = (ch, a, b, c, w, dash) => '<line x1="' + ch.sx(a[0]) + '" y1="' + ch.sy(a[1]) + '" x2="' + ch.sx(b[0]) + '" y2="' + ch.sy(b[1]) + '" stroke="' + c + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  const JC = '#15803d', HC = '#7c3aed', ZC = '#b45309';
+
+  /* seats of a small farm: each plot is a column, each seat shows what a worker placed there adds */
+  function seats(plots, rows) {
+    const el = h('div.g7seats'), cell = [], cols = [];
+    plots.forEach((p, pi) => {
+      const col = h('div.g7plot.' + p.cls, h('div.hd', p.name)); cell[pi] = []; cols.push(col);
+      for (let s = 0; s < rows; s++) { const c = h('div.g7seat', h('small', 'מקום ' + (s + 1)), h('b', String(p.mp[s])), h('span.who', '')); cell[pi][s] = c; col.appendChild(c); }
+      el.appendChild(col);
+    });
+    function set(list, off) {
+      cell.flat().forEach(c => { c.className = 'g7seat'; c.querySelector('.who').textContent = ''; });
+      cols.forEach((c, i) => c.classList.toggle('off', off === i));
+      list.forEach(x => { const c = cell[x[0]][x[1]]; x[2].split(' ').forEach(cl => cl && c.classList.add(cl)); c.querySelector('.who').textContent = x[3] || ''; });
+    }
+    return { el, set };
+  }
+  /* bars of total product; with inc, each bar shows what the last worker added on top of the bar before it */
+  function tpBars(host, vals, k, o = {}) {
+    const W = 520, H = 300, L = 30, base = 250, bw = 74, gap = 34, top = Math.max(...vals), sy = v => base - v / top * 200, col = o.col || '#0e7490';
+    let s = '<line x1="' + L + '" y1="' + base + '" x2="' + (W - 10) + '" y2="' + base + '" stroke="#16213a" stroke-width="2.2"/>';
+    vals.forEach((v, i) => {
+      if (i + 1 > k) return;
+      const x = L + 22 + i * (bw + gap), prev = i ? vals[i - 1] : 0;
+      if (o.inc) {
+        s += '<rect x="' + x + '" y="' + sy(prev) + '" width="' + bw + '" height="' + (base - sy(prev)) + '" rx="5" fill="#cbd5e1"/>';
+        s += '<rect x="' + x + '" y="' + sy(v) + '" width="' + bw + '" height="' + (sy(prev) - sy(v)) + '" rx="5" fill="' + col + '"/>';
+        s += '<text x="' + (x + bw / 2) + '" y="' + ((sy(v) + sy(prev)) / 2 + 6) + '" text-anchor="middle" font-size="19" fill="#fff">+' + (v - prev) + '</text>';
+        if (i) s += '<text x="' + (x + bw / 2) + '" y="' + (sy(prev) + (base - sy(prev)) / 2 + 6) + '" text-anchor="middle" font-size="15" fill="#475569">' + prev + '</text>';
+      } else s += '<rect x="' + x + '" y="' + sy(v) + '" width="' + bw + '" height="' + (base - sy(v)) + '" rx="5" fill="' + col + '"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (sy(v) - 8) + '" text-anchor="middle" font-size="20" fill="#16213a">' + v + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="15.5" fill="#44506b">' + (i ? (i + 1) + ' עובדים' : 'עובד אחד') + '</text>';
+    });
+    s += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="15" fill="#64748b">' + (o.cap || 'סך התפוקה של החלקה, בארגזים') + '</text>';
+    host.innerHTML = '<svg class="g7b" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="תפוקה לפי מספר העובדים">' + s + '</svg>';
+  }
+  return { S7, go, cap, card, rules, ln, seats, tpBars, JC, HC, ZC, fit };
+})();
+
+/* ===== lesson 7, gradual layer, part 1: the opening note, the rules of the trade table, and the ordered list of self-study illustrations ===== */
+(function () {
+  const { Q, A, N, K, two, live, tbl, fv } = SLW, { S7, go, cap, card, rules } = G7;
+
+  /* ---------- op7: the opening note, in the lecturer's voice ---------- */
+  S7({
+    id: 'op7', kick: 'לפני שמתחילים', kc: 'y', title: 'פירקתי את ההסברים של הייבוא והייצוא לצעדים קטנים', steps: 5,
+    build(root, ctx) {
+      root.appendChild(Q('אנחנו בפיגור משמעותי בחומר. לכן ערכתי פירוק משמעותי מאוד של ההסברים בנושאי הייבוא והייצוא: גם במצגת של שיעור 6, שעודכנה, וגם במצגת הזו.'));
+      const l6 = ctx.static ? h('span.slgo.st', 'המצגת של שיעור 6, באתר הקורס') : h('a.slgo', { href: '../lecture-6/animated.html?v=20261206#sl0', target: '_blank', rel: 'noopener' }, 'לנספח במצגת של שיעור 6');
+      root.appendChild(h('div.g7four',
+        rv(card('I', '1. במצגת של שיעור 6, המעודכנת', 'נוסף נספח ״לאט לאט״: ' + m('20') + ' שקפים שבונים את טבלת הסחר מההתחלה, רעיון אחד בכל שקף, עם שני תרגילים בהקלדה. כפתור צהוב בשקפי הטבלה מוביל אליו, וכפתור ירוק מחזיר למקום שממנו יצאתם.', [l6, go(ctx, 'sl0', 'אותו נספח, במצגת הזו')]), 1),
+        rv(card('P', '2. במצגת הזו, בפתיחת השיעור', 'הכללים של טבלת הייבוא והייצוא, בשני שקפים. אחריהם עקומת התמורה המשותפת: שקף של הסבר כללי, ואז בנייה צעד אחר צעד.', [go(ctx, 'tr1', 'לכללי הטבלה'), go(ctx, 'jg0', 'לעקומה המשותפת')]), 2),
+        rv(card('G', '3. המחשות ודוגמאות לעיון עצמי, בסוף המצגת', 'שלוש המחשות מלאות של טבלת הסחר, ודוגמאות נוספות לשני הנושאים. <b>לא נעבור עליהן בכיתה.</b> הן בנויות כך שאפשר לעבור עליהן לבד, לחיצה אחר לחיצה.', [go(ctx, 'tr3', 'לרשימה המסודרת')]), 3),
+        rv(card('C', '4. עיקר השיעור: הקצאה יעילה', 'נושא חדש. נלמד אותו מההתחלה, בלי להניח ידע משיעורים קודמים, ונראה מאיפה מגיע כל מספר. בסופו: סיכום כללים.', [go(ctx, 'ag0', 'להקצאה היעילה')]), 4)));
+      root.appendChild(h('div', { style: 'margin-top:10px' }, N(5, '<b>מי שטבלת הסחר עדיין לא מסתדרת לו:</b> כדאי לעבור על נספח ״לאט לאט״ לפני הגשת מטלה 6 (להגשה עד ' + m('15.12.2026') + ').')));
+    }
+  });
+
+  /* ---------- tr1: four words and one rule ---------- */
+  S7({
+    id: 'tr1', kick: 'תחנה 1: כללי טבלת הסחר', kc: 't', title: 'טבלת הייבוא והייצוא: ארבע מילים וכלל אחד', steps: 6,
+    build(root, ctx) {
+      const T = tbl({ cols: [['🧀', 'גבינות'], ['🍷', 'יין']], groups: [{ name: '״ירדן״', cls: 'hcb', v: { P: [800, 0], I: [0, 250], E: [200, 0], C: [600, 250] } }],
+        cells: { '0P0': 1, '0P1': 1, '0I0': 2, '0I1': 2, '0E0': 3, '0E1': 3, '0C0': 4, '0C1': 4 } });
+      root.appendChild(two([
+        Q('בכל שאלת סחר ממלאים אותה טבלה. לכל משק ולכל מוצר יש בה ארבעה מספרים.'),
+        A(1, K('P', 'ייצור') + ': מה שהמשק מייצר בעצמו. ״ירדן״ מתמחה בגבינות, ומייצרת ' + m('800') + '.', 'P'),
+        A(2, K('I', 'ייבוא') + ': מה שנכנס למשק מבחוץ. ״ירדן״ רוצה ' + m('250') + ' בקבוקי יין, ומקבלת אותם מ״יפו״.', 'I'),
+        A(3, K('E', 'ייצוא') + ': מה שיוצא מהמשק החוצה. זה התשלום על הייבוא: ' + m('250 × 0.8 = 200') + ' גבינות.', 'E'),
+        A(4, K('C', 'צריכה') + ': מה שנשאר למשק בסוף, אחרי הסחר.', 'C'),
+        rv(h('div.slbig.sla', { style: fv('N'), html: K('P', 'ייצור') + ' + ' + K('I', 'ייבוא') + ' − ' + K('E', 'ייצוא') + ' = ' + K('C', 'צריכה') }), 5)
+      ], [
+        h('div.sld', { html: '<b>הדוגמה:</b> משק ״ירדן״ מייצר ' + m('800') + ' גבינות. הוא רוצה ' + m('250') + ' בקבוקי יין. מחיר בקבוק יין: ' + m('0.8') + ' גבינה.' }),
+        T.el, cap('קוראים כל עמודה מלמעלה למטה, כמו חשבון.'),
+        N(6, '<b>בדיקה.</b> גבינות: ' + m('800 + 0 − 200 = 600') + '. יין: ' + m('0 + 250 − 0 = 250') + '. הכלל נכון בכל עמודה, בכל משק, בכל שאלה.')
+      ]));
+      live(ctx, 6, k => T.set(k));
+    }
+  });
+
+  /* ---------- tr2: the order of work, seven rules ---------- */
+  S7({
+    id: 'tr2', kick: 'תחנה 1: כללי טבלת הסחר', kc: 't', title: 'סדר העבודה בטבלת הסחר: שבעה כללים, תמיד באותו סדר', steps: 8,
+    build(root, ctx) {
+      root.appendChild(h('div.sld', { html: '<b>הדוגמה:</b> <b class="hc">״ירדן״</b>: ' + m('800') + ' גבינות או ' + m('400') + ' בקבוקי יין. <b class="zc">״יפו״</b>: ' + m('300') + ' גבינות או ' + m('600') + ' בקבוקים. מחיר בקבוק: ' + m('0.8') + ' גבינה. ״ירדן״ רוצה ' + m('250') + ' בקבוקים.' }));
+      root.appendChild(rules(['הכלל', 'מה עושים', 'למה', 'ב״ירדן״ וב״יפו״'], [
+        ['N', 'יתרון יחסי', 'מחשבים לכל משק כמה עולה כל מוצר (עלות שולית). כל משק מתמחה במוצר שעולה לו פחות.', 'מי שמוותר על פחות, מייצר בזול.', 'גבינה: ״ירדן״ ' + m('400 / 800 = 0.5') + ', ״יפו״ ' + m('600 / 300 = 2') + '. ״ירדן״ בגבינות, ״יפו״ ביין.'],
+        ['P', 'ייצור', 'כל משק מייצר רק את המוצר שלו, בכמות המרבית.', 'התמחות מלאה.', '״ירדן״ ' + m('(800, 0)') + '. ״יפו״ ' + m('(0, 600)') + '.'],
+        ['I', 'ייבוא', 'מעתיקים מהנתון שבשאלה.', 'זה המספר שהשאלה נותנת על הסחר.', '״ירדן״ רוצה ' + m('250') + ' בקבוקים: ייבוא יין ' + m('250') + '.'],
+        ['E', 'ייצוא', 'ייבוא כפול המחיר של יחידה מיובאת.', 'על כל יחידה שנכנסת משלמים במוצר שהמשק מייצר.', m('250 × 0.8 = 200') + ' גבינות.'],
+        ['G', 'הצלבה', 'הייצוא של משק אחד הוא הייבוא של המשק השני.', 'זו אותה עסקה, משני הצדדים.', '״יפו״: ייצוא ' + m('250') + ' בקבוקים, ייבוא ' + m('200') + ' גבינות.'],
+        ['C', 'צריכה', 'בכל עמודה: ייצור + ייבוא − ייצוא.', 'מה שיש למשק בסוף.', '״ירדן״ ' + m('(600, 250)') + '. ״יפו״ ' + m('(200, 350)') + '.'],
+        ['G', 'רווח מהסחר', 'משווים את הצריכה למה שהמשק היה מייצר לבד, באותה כמות של המוצר השני.', 'כך רואים מה הסחר הוסיף.', '״ירדן״ לבד, עם ' + m('600') + ' גבינות: ' + m('400 − 0.5 × 600 = 100') + ' בקבוקים. עם סחר: ' + m('250') + '. רווח: ' + m('150') + '.']
+      ]));
+      root.appendChild(h('div', { style: 'margin-top:6px' }, N(8, '<b>לא מדלגים על שורה:</b> כל כלל נשען על הכלל שמעליו. ההמחשה המלאה של אותה דוגמה, תא אחר תא, נמצאת בסוף המצגת. ')));
+      const n = root.querySelector('.sln'); if (n) n.appendChild(go(ctx, 'r2', 'להמחשה: טבלת הסחר, תא אחר תא'));
+    }
+  });
+
+  /* ---------- the ordered list of self-study illustrations and extra examples (used twice: tr3 and the opening of the appendix) ---------- */
+  function selfList(ctx) {
+    const L = [
+      ['h', 'טבלת הייבוא והייצוא'],
+      ['E', 'המחשה 1', '״ירדן״ ו״יפו״: ארבע בדיקות לפני הטבלה', 'עלות שולית, יתרון יחסי, האם המחיר בטווח, נקודת הייצור ועקומת הצריכה. 9 לחיצות, עם גרף לכל משק.', 'r1'],
+      ['E', 'המחשה 2', 'טבלת הסחר, תא אחר תא', 'אותה דוגמה. כל תא בצבע של השלב שלו, וחיצים מראים מה עובר ממשק למשק. 12 לחיצות.', 'r2'],
+      ['E', 'המחשה 3', 'גיליון חי: ״ירדן״ רוצה 300 בקבוקים', 'הנתון משתנה, ואתם ממלאים את כל הטבלה לבד. משוב על כל תא.', 'r3'],
+      ['I', 'דוגמה נוספת', '״שורק״ ו״נטופה״, בהקלדה', 'שני משקים חדשים, לפי סדר הכללים. מקלידים תשובה ומקבלים הסבר לכל טעות נפוצה.', 'tx1'],
+      ['P', 'לאט לאט', 'טבלת הסחר מההתחלה, 20 שקפים', 'למי שארבע המילים עדיין לא ברורות: סיפור מהבית, משק אחד, ואז שני משקים.', 'sl0'],
+      ['h', 'עקומת התמורה המשותפת'],
+      ['C', 'דוגמה נוספת', '״חרמון״ ו״מצדה״, מנתוני עובדים', 'קודם מחשבים את הקצוות ממספר העובדים, ואז בונים את העקומה המשותפת.', 'x3'],
+      ['C', 'דוגמה נוספת', '״כנען״ ו״בשן״, בהקלדה', 'ארבעת הצעדים על שני משקים חדשים, והגרף נבנה עם התשובות שלכם.', 'jx1'],
+      ['C', 'תרגול', '״אגם״ ו״הר״: ארבע שאלות אמריקאיות', 'קצה, נקודת שבר, עלות שולית ומשוואת קטע, עם הסבר לכל תשובה.', 'j3']];
+    const box = h('div.g7st'); let n = 0;
+    L.forEach(r => {
+      if (r[0] === 'h') { box.appendChild(h('h4', r[1])); return; }
+      n++; box.appendChild(h('div.it', { style: fv(r[0]) }, h('span.n', String(n)), h('div', { html: '<b class="t">' + r[1] + ' · ' + r[2] + '.</b> ' + r[3] }), go(ctx, r[4], 'לשקף')));
+    });
+    return box;
+  }
+  S7({
+    id: 'tr3', kick: 'תחנה 1: לעיון עצמי', kc: 'y', title: 'ההמחשות שלא נעבור עליהן בכיתה: מה יש, ובאיזה סדר', steps: 0,
+    build(root, ctx) {
+      root.appendChild(h('div.sld', { html: '<b>כל ההמחשות נמצאות בסוף המצגת, בסדר הזה.</b> כל אחת עומדת בפני עצמה: מתקדמים בלחיצות, וכל שלב מוסבר במקומו. מומלץ לעבור עליהן לפי הסדר, לפני המטלה.' }));
+      root.appendChild(selfList(ctx));
+    }
+  });
+  S7({
+    id: 'apx', kick: 'סוף השיעור · נספחים', kc: 'y', title: 'מכאן: המחשות ודוגמאות נוספות, לעיון עצמי', steps: 0,
+    build(root, ctx) {
+      root.appendChild(h('div.sld', { html: '<b>השקפים הבאים אינם חלק מהשיעור בכיתה.</b> הם מיועדים למעבר עצמי, לחיצה אחר לחיצה, בסדר הזה.' }));
+      root.appendChild(selfList(ctx));
+    }
+  });
+})();
+
+/* ===== lesson 7, gradual layer, part 2: the joint production possibility curve. One general slide (jg0), then ״ירדן״ and ״יפו״
+   step by step (jg1 to jg5), then what follows from the curve (jg6). At the end of the deck: two typed examples (tx1 trade table, jx1 joint curve). ===== */
+(function () {
+  const { Q, A, N, K, two, live, chart, ask, askChain, tbl, fv } = SLW, { S7, go, cap, ln, JC, HC, ZC } = G7;
+  const KICK = 'תחנה 2: עקומה משותפת';
+  const DATA = () => h('div.sld', { html: '<b>הנתונים:</b> <b class="hc">״ירדן״</b>: ' + m('800') + ' גבינות או ' + m('400') + ' בקבוקי יין. <b class="zc">״יפו״</b>: ' + m('300') + ' גבינות או ' + m('600') + ' בקבוקים. העלויות השוליות קבועות.' });
+  const mkCh = () => chart({ xmax: 1250, ymax: 1150, xl: 'גבינות (x)', yl: 'יין (y)', aria: 'עקומת התמורה המשותפת של ירדן ויפו' });
+  /* the two economies alone, drawn faintly, and the pieces of the joint curve */
+  const alone = ch => [ln(ch, [0, 400], [800, 0], HC, 2.4, '7 5'), ln(ch, [0, 600], [300, 0], ZC, 2.4, '7 5'), ch.txt(520, 150, 'ירדן', 'vi', 14, -8), ch.txt(150, 300, 'יפו', 'am', 26, -6)];
+  const ptA = ch => [ch.dot(0, 1000, '#a16207'), ch.ty(1000), ch.txt(0, 1000, 'A', 'ax', 20, -8)];
+  const ptB = ch => [ch.dot(1100, 0, '#a16207'), ch.tx(1100), ch.txt(1100, 0, 'B', 'ax', 12, -14)];
+  const ptG = ch => [ch.line([800, 0], [800, 600], 'gl'), ch.line([0, 600], [800, 600], 'gl'), ch.tx(800), ch.ty(600), ch.dot(800, 600, JC, 9), ch.txt(800, 600, 'G (800, 600)', 'gn big', 66, -10)];
+  const seg1 = ch => [ln(ch, [0, 1000], [800, 600], JC, 5.5), ch.txt(400, 800, '0.5', 'vi big', 8, -12)];
+  const seg2 = ch => [ln(ch, [800, 600], [1100, 0], JC, 5.5), ch.txt(950, 300, '2', 'am big', 20, -2)];
+
+  /* ---------- jg0: the idea on one slide ---------- */
+  S7({
+    id: 'jg0', kick: KICK, kc: 'y', title: 'עקומת התמורה המשותפת: הרעיון בשקף אחד', steps: 5,
+    build(root, ctx) {
+      const ch = chart({ xmax: 100, ymax: 100, xl: 'מוצר x', yl: 'מוצר y', aria: 'עקומת תמורה משותפת, באופן כללי' });
+      const rule = rv(h('div.sla.f', { style: fv('C'), html: '<b>ארבעה צעדים, תמיד באותו סדר:</b><br><b>1. הקצוות:</b> מחברים את ה-Ymax של שני המשקים, ואת ה-Xmax.<br><b>2. מי ראשון:</b> המשק שבו העלות השולית של x נמוכה יותר.<br><b>3. נקודת השבר G:</b> כל ה-x של המשק הזול, וכל ה-y של המשק השני.<br><b>4. משוואה לכל קטע:</b> השיפוע הוא העלות השולית של המשק שמייצר באותו קטע.' }), 4);
+      root.appendChild(two([
+        Q('שני משקים סוחרים זה עם זה בחופשיות, או מתאחדים למדינה אחת. מה הם יכולים לייצר יחד?'),
+        A(1, '<b>עקומת התמורה המשותפת</b> מראה את כל הצירופים של שני המוצרים ששני המשקים יכולים לייצר יחד, כשכל המשאבים של שניהם עובדים.', 'C'),
+        A(2, '<b>הרעיון:</b> כל יחידה מיוצרת במשק שבו היא עולה הכי פחות. לכן המשק שבו x זול מייצר אותו ראשון.', 'P'),
+        A(3, '<b>התוצאה:</b> עקומה עם שבר. עד נקודת השבר G רק המשק הזול מייצר x. אחריה מצטרף המשק היקר, והשיפוע גדל.', 'E'),
+        N(5, '<b>הקשר לסחר:</b> ב-G כל משק מייצר רק את המוצר שיש לו בו יתרון יחסי. זו נקודת הייצור של שני המשקים כשהם סוחרים.')
+      ], [ch.el, rule]));
+      live(ctx, 5, k => ch.draw([
+        k >= 1 && ch.dot(0, 88, '#a16207'), k >= 1 && ch.txt(0, 88, 'A', 'ax', 18, -8), k >= 1 && ch.txt(0, 88, 'כולם מייצרים רק y', 'gd', 104, -10),
+        k >= 1 && ch.dot(80, 0, '#a16207'), k >= 1 && ch.txt(80, 0, 'B', 'ax', 14, -12), k >= 1 && ch.txt(80, 0, 'כולם מייצרים רק x', 'gd', 40, 24),
+        k >= 2 && ln(ch, [0, 88], [50, 62], JC, 5.5), k >= 2 && ch.txt(25, 75, 'קודם: המשק שבו x זול', 'gn', -6, 34),
+        k >= 3 && ln(ch, [50, 62], [80, 0], JC, 5.5), k >= 3 && ch.dot(50, 62, JC, 9), k >= 3 && ch.txt(50, 62, 'G', 'ax', 16, -10), k >= 3 && ch.txt(50, 62, 'נקודת השבר', 'gn', 72, -10),
+        k >= 3 && ch.txt(65, 31, 'אחר כך: המשק שבו x יקר', 'rd', -104, 10)
+      ]));
+    }
+  });
+
+  /* ---------- jg1: what a cheese costs in each economy ---------- */
+  S7({
+    id: 'jg1', kick: KICK + ' · צעד אחר צעד', kc: 'y', title: 'לפני שבונים: כמה עולה גבינה אחת בכל משק?', steps: 4,
+    build(root, ctx) {
+      const ch = mkCh();
+      const c1 = h('td', '?'), c2 = h('td', '?');
+      const T = h('table.slcv', h('thead', h('tr', h('th', 'משק'), h('th', 'גבינות, לכל היותר'), h('th', 'יין, לכל היותר'), h('th', 'עלות של גבינה אחת'))),
+        h('tbody', h('tr', h('td', { html: '<b class="hc">ירדן</b>' }), h('td', { html: m('800') }), h('td', { html: m('400') }), c1), h('tr', h('td', { html: '<b class="zc">יפו</b>' }), h('td', { html: m('300') }), h('td', { html: m('600') }), c2)));
+      root.appendChild(two([
+        Q('העלות של גבינה נמדדת בבקבוקי היין שמוותרים עליהם כדי לייצר אותה.'),
+        T,
+        A(1, '<b class="hc">״ירדן״:</b> כדי לייצר ' + m('800') + ' גבינות מוותרים על ' + m('400') + ' בקבוקים. גבינה אחת עולה ' + m('400 / 800 = 0.5') + ' בקבוק.', 'N'),
+        A(2, '<b class="zc">״יפו״:</b> כדי לייצר ' + m('300') + ' גבינות מוותרים על ' + m('600') + ' בקבוקים. גבינה אחת עולה ' + m('600 / 300 = 2') + ' בקבוקים.', 'N'),
+        A(3, '<b>גבינה זולה יותר ב״ירדן״</b> (' + m('0.5 < 2') + '). כשהמשק המשותף ירצה גבינות, ״ירדן״ תייצר אותן ראשונה.', 'C'),
+        N(4, 'זה אותו חישוב של יתרון יחסי מטבלת הסחר: כלל 1.')
+      ], [ch.el, cap('כל משק לבד: קו העקומה שלו. קו תלול יותר פירושו גבינה יקרה יותר.')]));
+      live(ctx, 4, k => {
+        c1.innerHTML = k >= 1 ? m('400 / 800 = 0.5') : '?'; c2.innerHTML = k >= 2 ? m('600 / 300 = 2') : '?';
+        c1.className = k >= 1 ? '' : 'q'; c2.className = k >= 2 ? '' : 'q';
+        ch.draw([ln(ch, [0, 400], [800, 0], HC, 4.5), ln(ch, [0, 600], [300, 0], ZC, 4.5), ch.ty(400), ch.tx(800), ch.ty(600), ch.tx(300),
+          ch.txt(520, 150, 'ירדן', 'vi big', 16, -10), ch.txt(150, 300, 'יפו', 'am big', 28, -6),
+          k >= 1 && ch.txt(520, 150, 'שיפוע 0.5', 'vi', 44, 16), k >= 2 && ch.txt(150, 300, 'שיפוע 2', 'am', 52, 18)]);
+      });
+    }
+  });
+
+  /* ---------- jg2: the two ends ---------- */
+  S7({
+    id: 'jg2', kick: KICK + ' · צעד 1 מתוך 4', kc: 'y', title: 'צעד 1: שני הקצוות. מחברים את שני המשקים', steps: 4,
+    build(root, ctx) {
+      const ch = mkCh();
+      root.appendChild(two([
+        DATA(),
+        Q('מה המשק המשותף מייצר אם כולם מייצרים רק יין? ואם כולם מייצרים רק גבינות?'),
+        A(1, '<b>נקודה A, רק יין:</b> ' + m('400 + 600 = 1,000') + ' בקבוקים, ואפס גבינות. ' + m('A (0, 1,000)') + '.', 'P'),
+        A(2, '<b>נקודה B, רק גבינות:</b> ' + m('800 + 300 = 1,100') + ' גבינות, ואפס יין. ' + m('B (1,100, 0)') + '.', 'P'),
+        A(3, '<b>האם מחברים את A ו-B בקו ישר? לא.</b> בדרך מ-A ל-B מתחלף המשק שמייצר גבינות, והעלות של גבינה משתנה מ-' + m('0.5') + ' ל-' + m('2') + '.', 'E'),
+        N(4, 'לכן צריך נקודה שלישית: הנקודה שבה המשק הזול סיים לעבור לגבינות.')
+      ], [ch.el]));
+      live(ctx, 4, k => ch.draw([...alone(ch), ...(k >= 1 ? ptA(ch) : []), ...(k >= 2 ? ptB(ch) : []),
+        k >= 3 && ch.line([0, 1000], [1100, 0], 'gl'), k >= 3 && ch.txt(550, 500, '✕ לא קו ישר', 'rd big', 70, -6)]));
+    }
+  });
+
+  /* ---------- jg3: who moves first, and the break point ---------- */
+  S7({
+    id: 'jg3', kick: KICK + ' · צעדים 2 ו-3 מתוך 4', kc: 'y', title: 'צעדים 2 ו-3: מי עוברת ראשונה, ואיפה העקומה נשברת', steps: 5,
+    build(root, ctx) {
+      const ch = mkCh();
+      root.appendChild(two([
+        Q('מתחילים ב-A: כולם מייצרים יין. המשק המשותף רוצה גבינות. מי תייצר אותן?'),
+        A(1, '<b class="hc">״ירדן״</b>, כי אצלה גבינה עולה רק ' + m('0.5') + ' בקבוק. <b class="zc">״יפו״</b> ממשיכה לייצר יין.', 'C'),
+        A(2, '״ירדן״ יכולה לייצר עד ' + m('800') + ' גבינות. על כל אחת מוותרים על ' + m('0.5') + ' בקבוק: ' + m('800 × 0.5 = 400') + ' בקבוקים. זה כל היין של ״ירדן״.', 'N'),
+        A(3, '<b>כמה יין נשאר?</b> ' + m('1,000 − 400 = 600') + '. זה היין של ״יפו״, שעדיין לא זזה.', 'N'),
+        A(4, '<b>נקודת השבר:</b> ' + m('G (800, 600)') + '. כל הגבינות של ״ירדן״, וכל היין של ״יפו״.', 'P'),
+        N(5, '<b>הדרך הקצרה ל-G:</b> ה-Xmax של המשק הזול, וה-Ymax של המשק השני.')
+      ], [ch.el, cap('הקו הירוק: העקומה המשותפת. השיפוע שלו בקטע הזה הוא העלות של ״ירדן״.')]));
+      live(ctx, 5, k => ch.draw([...alone(ch), ...ptA(ch), ...ptB(ch), ...(k >= 2 ? seg1(ch) : []), ...(k >= 4 ? ptG(ch) : [])]));
+    }
+  });
+
+  /* ---------- jg4: the second segment ---------- */
+  S7({
+    id: 'jg4', kick: KICK + ' · צעד 3 מתוך 4', kc: 'y', title: 'ממשיכים מ-G: עכשיו עוברת ״יפו״', steps: 4,
+    build(root, ctx) {
+      const ch = mkCh();
+      root.appendChild(two([
+        Q('ב-G ״ירדן״ כבר מייצרת רק גבינות. רוצים עוד גבינות. מי נשארה?'),
+        A(1, '<b class="zc">״יפו״.</b> אצלה גבינה עולה ' + m('2') + ' בקבוקים: פי ארבעה מהעלות ב״ירדן״.', 'E'),
+        A(2, '״יפו״ יכולה לייצר ' + m('300') + ' גבינות, ומוותרת על ' + m('300 × 2 = 600') + ' בקבוקים. מגיעים ל-' + m('B (1,100, 0)') + '.', 'N'),
+        A(3, '<b>העלות השולית של גבינה במשק המשותף:</b> ' + m('0.5') + ' בקבוק עד הגבינה ה-' + m('800') + ', ו-' + m('2') + ' בקבוקים אחריה. השיפוע של כל קטע הוא העלות של המשק שמייצר בו.', 'C'),
+        rv(qc(ctx, 'מהי העלות השולית של הגבינה ה-900 במשק המשותף?', [
+          { t: m('2') + ' בקבוקים', ok: true, why: 'הגבינה ה-900 נמצאת אחרי G, בקטע שבו ״יפו״ מייצרת.' },
+          { t: m('0.5') + ' בקבוק', why: '0.5 נכון רק עד הגבינה ה-800. אחרי G מייצרת ״יפו״.' },
+          { t: m('1.25') + ' בקבוקים', why: 'זה ממוצע של שני השיפועים. העלות השולית היא השיפוע של הקטע שבו נמצאים.' }]), 4)
+      ], [ch.el]));
+      live(ctx, 4, k => ch.draw([...alone(ch), ...ptA(ch), ...ptB(ch), ...seg1(ch), ...(k >= 2 ? seg2(ch) : []), ...ptG(ch)]));
+    }
+  });
+
+  /* ---------- jg5: an equation for each segment ---------- */
+  S7({
+    id: 'jg5', kick: KICK + ' · צעד 4 מתוך 4', kc: 'y', title: 'צעד 4: משוואה לכל קטע, ואיך משתמשים בה', steps: 5,
+    build(root, ctx) {
+      const ch = mkCh();
+      root.appendChild(two([
+        Q('כדי לדעת כמה יין אפשר לייצר עם כמות נתונה של גבינות, כותבים משוואה לכל קטע.'),
+        A(1, '<b>קטע 1, מ-A עד G</b> (עד ' + m('800') + ' גבינות): מתחילים בגובה ' + m('1,000') + ' ויורדים ' + m('0.5') + ' על כל גבינה. ' + m('y = 1,000 − 0.5x') + '.', 'C'),
+        A(2, '<b>קטע 2, מ-G עד B:</b> השיפוע ' + m('2') + ', והקטע מגיע לאפס ב-' + m('x = 1,100') + '. לכן ' + m('b = 2 × 1,100 = 2,200') + ', כלומר ' + m('y = 2,200 − 2x') + '.', 'C'),
+        A(3, '<b>בדיקה ב-G:</b> שתי המשוואות חייבות לתת ' + m('600') + '. ' + m('1,000 − 0.5 × 800 = 600') + ', וגם ' + m('2,200 − 2 × 800 = 600') + '.', 'P'),
+        A(4, '<b>שימוש:</b> קודם בודקים באיזה קטע נמצאת הכמות, ורק אז מציבים. ' + m('500') + ' גבינות נמצאות בקטע 1: ' + m('1,000 − 0.5 × 500 = 750') + ' בקבוקים.', 'N'),
+        rv(ask(ctx, { q: 'עכשיו אתם: במשק המשותף מייצרים ' + m('1,000') + ' גבינות. כמה בקבוקי יין אפשר לייצר?', unit: 'בקבוקים', ans: 200,
+          ok: '1,000 גבינות נמצאות אחרי G, בקטע 2: 2,200 − 2 × 1,000 = 200.',
+          wrong: { 500: 'הצבתם בקטע 1. הוא נגמר ב-800 גבינות, ו-1,000 גבינות נמצאות בקטע 2.', 400: 'זה היין של ״ירדן״ לבדה. במשק המשותף מציבים במשוואת הקטע.' },
+          hint: 'בדקו באיזה קטע נמצאות 1,000 גבינות, והציבו במשוואה שלו.' }), 5)
+      ], [ch.el, cap('קטע 1: עד 800 גבינות. קטע 2: מ-800 עד 1,100 גבינות.')]));
+      live(ctx, 5, k => ch.draw([...ptA(ch), ...ptB(ch), ...seg1(ch), ...seg2(ch), ...ptG(ch),
+        k >= 1 && ch.txt(330, 835, 'y = 1,000 − 0.5x', 'gn', 96, -34), k >= 2 && ch.txt(950, 300, 'y = 2,200 − 2x', 'gn', 92, -30),
+        k >= 4 && ch.line([500, 0], [500, 750], 'gl'), k >= 4 && ch.line([0, 750], [500, 750], 'gl'), k >= 4 && ch.dot(500, 750, '#1d4ed8', 7), k >= 4 && ch.tx(500), k >= 4 && ch.ty(750)]));
+    }
+  });
+
+  /* ---------- jg6: what follows from the joint curve ---------- */
+  S7({
+    id: 'jg6', kick: KICK + ' · ההשלכות', kc: 'y', title: 'מה נובע מהעקומה המשותפת? ארבע מסקנות', steps: 5,
+    build(root, ctx) {
+      const ch = mkCh();
+      const more = rv(h('div.sln', { html: '<b>דוגמאות נוספות, לעיון עצמי, בסוף המצגת:</b> ' }), 5);
+      [['x3', '״חרמון״ ו״מצדה״, מנתוני עובדים'], ['jx1', '״כנען״ ו״בשן״, בהקלדה'], ['j3', 'ארבע שאלות על ״אגם״ ו״הר״']].forEach(([id, t]) => { more.appendChild(go(ctx, id, t)); more.appendChild(document.createTextNode(' ')); });
+      root.appendChild(two([
+        A(1, '<b>1. העקומה קעורה.</b> העלות השולית של גבינה עולה, מ-' + m('0.5') + ' ל-' + m('2') + ', כי קודם משתמשים במשק הזול.', 'C'),
+        A(2, '<b>2. G היא נקודת ההתמחות.</b> כשהמשקים סוחרים, ״ירדן״ מייצרת ' + m('(800, 0)') + ' ו״יפו״ ' + m('(0, 600)') + '. יחד: ' + m('(800, 600)') + ', בדיוק G.', 'P'),
+        A(3, '<b>3. מחיר הסחר נמצא בין שני השיפועים.</b> גבינה תימכר במחיר שבין ' + m('0.5') + ' ל-' + m('2') + ' בקבוקים. בדוגמה שלנו: ' + m('1.25') + '. בטווח הזה שני המשקים מרוויחים.', 'I'),
+        A(4, '<b>4. בלי סחר נמצאים מתחת לעקומה.</b> כל משק לבדו, עם אותן ' + m('800') + ' גבינות בסך הכול: ' + m('100 + 200 = 300') + ' בקבוקים. עם התמחות: ' + m('600') + '. ההפרש, ' + m('300') + ', הוא הרווח מהסחר: ' + m('150') + ' לכל משק.', 'E'),
+        more
+      ], [ch.el, cap('הנקודה האפורה: שני המשקים בלי סחר. החץ: מה שההתמחות מוסיפה.')]));
+      live(ctx, 5, k => ch.draw([...ptA(ch), ...ptB(ch), ...seg1(ch), ...seg2(ch), ...ptG(ch),
+        k >= 4 && ch.arrow([800, 320], [800, 565], 'b'), k >= 4 && ch.dot(800, 300, '#64748b', 8), k >= 4 && ch.txt(800, 300, 'בלי סחר', '', -52, 0), k >= 4 && ch.txt(800, 300, '(800, 300)', '', -56, 18), k >= 4 && ch.txt(800, 450, '+300', 'bl big', -34, 6)]));
+    }
+  });
+
+  /* ---------- jx1 (end of the deck): the joint curve of two new economies, typed ---------- */
+  S7({
+    id: 'jx1', kick: 'דוגמה נוספת · עקומה משותפת', kc: 'y', title: '״כנען״ ו״בשן״: בונים עקומה משותפת, בהקלדה', steps: 0, back: 'לעיון עצמי',
+    build(root, ctx) {
+      const ch = chart({ xmax: 1150, ymax: 1700, xl: 'תיקים (x)', yl: 'נעליים (y)', aria: 'העקומה המשותפת של כנען ובשן' });
+      let st = 0;
+      const draw = () => ch.draw([
+        st >= 1 && ch.dot(0, 1500, '#a16207'), st >= 1 && ch.ty(1500), st >= 1 && ch.txt(0, 1500, 'A', 'ax', 20, -8),
+        st >= 2 && ch.dot(1000, 0, '#a16207'), st >= 2 && ch.tx(1000), st >= 2 && ch.txt(1000, 0, 'B', 'ax', 12, -14),
+        st >= 5 && ln(ch, [0, 1500], [600, 1200], JC, 5.5), st >= 5 && ln(ch, [600, 1200], [1000, 0], JC, 5.5), st >= 5 && ch.txt(300, 1350, '0.5', 'gn big', 8, -12), st >= 5 && ch.txt(800, 600, '3', 'gn big', 22, 0),
+        st >= 4 && ch.line([600, 0], [600, 1200], 'gl'), st >= 4 && ch.tx(600), st >= 5 && ch.line([0, 1200], [600, 1200], 'gl'), st >= 5 && ch.ty(1200), st >= 5 && ch.dot(600, 1200, JC, 9), st >= 5 && ch.txt(600, 1200, 'G (600, 1,200)', 'gn big', 76, -10),
+        st >= 6 && ch.line([800, 0], [800, 600], 'gl'), st >= 6 && ch.line([0, 600], [800, 600], 'gl'), st >= 6 && ch.dot(800, 600, '#1d4ed8', 7), st >= 6 && ch.tx(800), st >= 6 && ch.ty(600)]);
+      const up = n => () => { st = Math.max(st, n); draw(); };
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> צעד 1: כמה זוגות נעליים מייצר המשק המשותף, אם כולם מייצרים נעליים?', unit: 'זוגות', ans: 1500, ok: 'מחברים: 1,200 + 300 = 1,500. זו הנקודה A.', wrong: { 1200: 'זה רק ״כנען״. במשק המשותף מחברים את שני המשקים.', 300: 'זה רק ״בשן״. מחברים את שני המשקים.' }, hint: 'מחברים את הנעליים של שני המשקים.', onOk: up(1) }),
+        ask(ctx, { q: '<b>ב.</b> וכמה תיקים, אם כולם מייצרים תיקים?', unit: 'תיקים', ans: 1000, ok: '400 + 600 = 1,000. זו הנקודה B.', wrong: { 600: 'זה רק ״בשן״. מחברים את שני המשקים.', 400: 'זה רק ״כנען״. מחברים את שני המשקים.' }, hint: 'מחברים את התיקים של שני המשקים.', onOk: up(2) }),
+        ask(ctx, { q: '<b>ג.</b> צעד 2: כמה זוגות נעליים עולה תיק אחד ב״בשן״?', unit: 'זוגות', ans: 0.5, ok: '300 / 600 = 0.5. ב״כנען״: 1,200 / 400 = 3. תיק זול ב״בשן״, ולכן היא עוברת ראשונה לתיקים.', wrong: { 2: 'הפכתם את החילוק. מחלקים את הנעליים בתיקים: 300 / 600.', 3: 'זו העלות ב״כנען״. השאלה על ״בשן״.' }, hint: 'מחלקים את הנעליים של ״בשן״ בתיקים שלה.', onOk: up(3) }),
+        ask(ctx, { q: '<b>ד.</b> צעד 3: כמה תיקים מייצרים בנקודת השבר G?', unit: 'תיקים', ans: 600, ok: 'ב-G המשק הזול, ״בשן״, מייצר את כל התיקים שלו: 600.', wrong: { 400: 'אלה התיקים של ״כנען״, שבה תיק יקר. ראשונה עוברת ״בשן״.', 1000: 'זו הנקודה B, שבה שני המשקים מייצרים תיקים. ב-G רק ״בשן״.' }, hint: 'ה-Xmax של המשק הזול.', onOk: up(4) }),
+        ask(ctx, { q: '<b>ה.</b> וכמה זוגות נעליים ב-G?', unit: 'זוגות', ans: 1200, ok: 'נשארו הנעליים של ״כנען״: 1,500 − 300 = 1,200. הנקודה G היא (600, 1,200).', wrong: { 300: 'ב-G ״בשן״ כבר לא מייצרת נעליים. נשארו הנעליים של ״כנען״.', 1500: 'מ-1,500 מפחיתים את הנעליים ש״בשן״ ויתרה עליהן.' }, hint: 'ה-Ymax של המשק השני, ״כנען״.', onOk: up(5) }),
+        ask(ctx, { q: '<b>ו.</b> צעד 4: המשק המשותף מייצר ' + m('800') + ' תיקים. כמה זוגות נעליים?', unit: 'זוגות', ans: 600, ok: '800 תיקים נמצאים אחרי G, בקטע 2. שיפוע 3, אפס ב-1,000 תיקים: y = 3,000 − 3x. 3,000 − 3 × 800 = 600.', wrong: { 1100: 'הצבתם בקטע 1. הוא נגמר ב-600 תיקים, ו-800 תיקים נמצאים בקטע 2.' }, hint: 'קטע 2: שיפוע 3, ומגיע לאפס ב-1,000 תיקים. כלומר y = 3,000 − 3x.', onOk: up(6) })]);
+      root.appendChild(two([
+        h('div.sld', { html: '<b>הנתונים:</b> ״כנען״: ' + m('400') + ' תיקים או ' + m('1,200') + ' זוגות נעליים. ״בשן״: ' + m('600') + ' תיקים או ' + m('300') + ' זוגות נעליים. העלויות השוליות קבועות. <b>בונים את העקומה המשותפת, לפי ארבעת הצעדים.</b>' }),
+        ...qs
+      ], [ch.el, cap('הגרף נבנה עם התשובות שלכם.')]));
+      draw();
+    }
+  });
+
+  /* ---------- tx1 (end of the deck): a trade table of two new economies, typed, in the order of the rules ---------- */
+  S7({
+    id: 'tx1', kick: 'דוגמה נוספת · טבלת הסחר', kc: 'y', title: '״שורק״ ו״נטופה״: טבלת הסחר לפי סדר הכללים, בהקלדה', steps: 0, back: 'לעיון עצמי',
+    build(root, ctx) {
+      const T = tbl({ cols: [['🍞', 'לחם'], ['🍯', 'דבש']], groups: [{ name: '״שורק״', cls: 'hcb', v: { P: [900, 0], I: [0, 200], E: [300, 0], C: [600, 200] } }, { name: '״נטופה״', cls: 'zcb', v: { P: [0, 800], I: [300, 0], E: [0, 200], C: [300, 600] } }],
+        cells: { '0P0': 1, '0P1': 1, '1P0': 1, '1P1': 1, '0I0': 2, '0I1': 2, '0E0': 2, '0E1': 2, '0C0': 3, '0C1': 3, '1I0': 4, '1I1': 4, '1E0': 4, '1E1': 4, '1C0': 5, '1C1': 5 } });
+      let st = 0; const up = n => () => { st = Math.max(st, n); T.set(st); };
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> כלל 1: כמה צנצנות דבש עולה כיכר לחם אחת ב״שורק״?', unit: 'צנצנות', ans: 0.5, ok: '450 / 900 = 0.5. ב״נטופה״: 800 / 400 = 2. לחם זול ב״שורק״: היא מתמחה בלחם (900), ו״נטופה״ בדבש (800).', wrong: { 2: 'הפכתם את החילוק. מחלקים את הדבש בלחם: 450 / 900.' }, hint: 'מחלקים את הדבש של ״שורק״ בלחם שלה.', onOk: up(1) }),
+        ask(ctx, { q: '<b>ב.</b> כללים 3 ו-4: כמה כיכרות לחם מייצאת ״שורק״ תמורת ' + m('200') + ' צנצנות?', unit: 'כיכרות', ans: 300, ok: 'ייבוא כפול מחיר: 200 × 1.5 = 300.', wrong: { 200: 'זה הייבוא. הייצוא הוא התשלום עליו: ייבוא כפול מחיר.', 133.33: 'חילקתם במחיר. צנצנת עולה 1.5 כיכרות, ולכן כופלים.', 133: 'חילקתם במחיר. צנצנת עולה 1.5 כיכרות, ולכן כופלים.' }, hint: 'כל צנצנת עולה 1.5 כיכרות.', onOk: up(2) }),
+        ask(ctx, { q: '<b>ג.</b> כלל 6: כמה כיכרות לחם צורכת ״שורק״?', unit: 'כיכרות', ans: 600, ok: 'ייצור + ייבוא − ייצוא: 900 + 0 − 300 = 600. ובדבש: 0 + 200 − 0 = 200.', wrong: { 1200: 'את הייצוא מפחיתים, לא מוסיפים.', 900: 'זה הייצור. מפחיתים ממנו את מה שיצא החוצה.' }, hint: 'ייצור + ייבוא − ייצוא, בעמודת הלחם.', onOk: up(3) }),
+        ask(ctx, { q: '<b>ד.</b> כלל 5: כמה כיכרות לחם מייבאת ״נטופה״?', unit: 'כיכרות', ans: 300, ok: 'הייצוא של ״שורק״ הוא הייבוא של ״נטופה״: 300 כיכרות. והייצוא של ״נטופה״: 200 צנצנות.', wrong: { 200: '200 הן הצנצנות ש״נטופה״ מייצאת. הלחם שהיא מייבאת הוא מה ש״שורק״ מייצאת.' }, hint: 'הצלבה: מה שיוצא מ״שורק״ נכנס ל״נטופה״.', onOk: up(4) }),
+        ask(ctx, { q: '<b>ה.</b> כלל 6: כמה צנצנות דבש צורכת ״נטופה״?', unit: 'צנצנות', ans: 600, ok: '800 + 0 − 200 = 600. ובלחם: 0 + 300 − 0 = 300.', wrong: { 800: 'זה הייצור. מפחיתים את הייצוא.', 1000: 'את הייצוא מפחיתים, לא מוסיפים.' }, hint: 'ייצור + ייבוא − ייצוא, בעמודת הדבש.', onOk: up(5) }),
+        ask(ctx, { q: '<b>ו.</b> כלל 7: בכמה צנצנות גדלה צריכת הדבש של ״שורק״ בזכות הסחר?', unit: 'צנצנות', ans: 50, ok: 'לבדה, עם 600 כיכרות: 450 − 0.5 × 600 = 150 צנצנות. עם סחר: 200. הרווח: 200 − 150 = 50.', wrong: { 200: '200 היא הצריכה עם סחר. מפחיתים ממנה את מה ש״שורק״ הייתה מייצרת לבדה עם 600 כיכרות.', 150: '150 הוא מה שהייתה מייצרת לבדה. הרווח הוא ההפרש מ-200.' }, hint: 'לבדה, עם 600 כיכרות: 450 − 0.5 × 600. משווים ל-200.', onOk: up(6) })]);
+      root.appendChild(two([
+        h('div.sld', { html: '<b>הנתונים:</b> ״שורק״: ' + m('900') + ' כיכרות לחם או ' + m('450') + ' צנצנות דבש. ״נטופה״: ' + m('400') + ' כיכרות או ' + m('800') + ' צנצנות. מחיר צנצנת דבש: ' + m('1.5') + ' כיכרות. <b>״שורק״ רוצה ' + m('200') + ' צנצנות דבש.</b>' }),
+        ...qs
+      ], [T.el, cap('הטבלה מתמלאת עם התשובות שלכם. קוראים כל עמודה מלמעלה למטה.')], true));
+      T.set(ctx.static ? 6 : 0);
+    }
+  });
+})();
+
+/* ===== lesson 7, gradual layer, part 3: efficient allocation from zero (the main part of the lesson).
+   ag0 the question and the four stages; ag1 total product of one plot; ag2 where marginal product comes from; ag3 the second plot type, typed;
+   ag4 a tiny farm (one plot of each type, three workers), seated one by one; ag5 the same tiny farm: what a worker is worth, what a plot is worth.
+   Then the existing a2 to a4 (״עין גדי״ at full size), arul (summary of rules), ax1 and ax2 (typed practice, חוות ״אלה״). ===== */
+(function () {
+  const { Q, A, N, K, two, live, ask, askChain, fv } = SLW, { S7, go, cap, rules, seats, tpBars } = G7;
+  const KICK = 'תחנה 3: הקצאה יעילה';
+  const TA = E7.TA.slice(0, 4), TB = E7.TB.slice(0, 4), MA = E7.MA.slice(0, 4), MB = E7.MB.slice(0, 4);   /* 18 32 42 48 | 24 36 44 48 | 18 14 10 6 | 24 12 8 4 */
+
+  /* ---------- ag0: what is being asked, and the four stages ---------- */
+  S7({
+    id: 'ag0', kick: KICK + ' · נושא חדש', title: 'הקצאה יעילה: מה בעצם שואלים?', steps: 8,
+    build(root, ctx) {
+      const ST = [['P', 'טבלת תפוקה שולית', 'כמה מוסיף כל עובד נוסף בחלקה.', 'ag1'], ['I', 'הקצאה', 'מושיבים את העובדים מהתוספת הגבוהה לנמוכה, ומחשבים את סך התפוקה.', 'ag4'], ['C', 'התפוקה השולית של עובד', 'מה מוסיף העובד האחרון.', 'a3'], ['E', 'התפוקה השולית של חלקה', 'מה מפסידים אם חלקה אחת נעלמת.', 'a4']];
+      const box = h('div.g7st', h('h4', 'ארבעה שלבים, תמיד באותו סדר'));
+      ST.forEach((s, i) => box.appendChild(rv(h('div.it', { style: fv(s[0]) }, h('span.n', String(i + 1)), h('div', { html: '<b class="t">' + s[1] + ':</b> ' + s[2] }), go(ctx, s[3], 'לשקף')), 5 + i)));
+      root.appendChild(two([
+        Q('למשק יש חלקות ויש עובדים. איך מחלקים את העובדים בין החלקות, כדי לקבל את התפוקה הגדולה ביותר?'),
+        A(1, '<b>לנושא הזה לא צריך ידע משיעורים קודמים.</b> החשבון הוא חיסור, כפל וחיבור. מה שלומדים הוא הסדר.', 'G'),
+        A(2, '<b>גורם ייצור:</b> מה שמשתמשים בו כדי לייצר. כאן יש שניים: עובדים וחלקות.', 'P'),
+        A(3, '<b>הקצאה:</b> ההחלטה איזה עובד עובד באיזו חלקה.', 'I'),
+        A(4, '<b>יעילה:</b> מכל ההקצאות האפשריות, זו שנותנת את התפוקה הגדולה ביותר.', 'C')
+      ], [box, N(8, '<b>הדוגמה שתלווה אותנו:</b> משק ״עין גדי״ מגדל תמרים. נתחיל מחלקה אחת, נמשיך למשק קטן, ורק אז נעבור למשק כולו.')]));
+    }
+  });
+
+  /* ---------- ag1: one plot, total product ---------- */
+  S7({
+    id: 'ag1', kick: KICK + ' · שלב 1', title: 'מתחילים מחלקה אחת: מה נתון? סך התפוקה', steps: 4,
+    build(root, ctx) {
+      const bars = h('div.slchw');
+      const rows = TA.map((v, i) => h('tr', h('td', { html: m(String(i + 1)) }), h('td', { html: m(String(v)) })));
+      const T = h('table.slcv', h('thead', h('tr', h('th', 'עובדים בחלקה'), h('th', 'סך התפוקה (TP), בארגזים'))), h('tbody', rows));
+      root.appendChild(two([
+        Q('ב״עין גדי״ מגדלים תמרים. הטבלה אומרת כמה ארגזים יוצאים מחלקה אחת מסוג א, לפי מספר העובדים בה.'),
+        T,
+        A(1, '<b>סך התפוקה (TP):</b> כמה ארגזים מייצרת החלקה כולה, עם כל העובדים שבה יחד.', 'P'),
+        A(2, '<b>איך קוראים שורה:</b> כשבחלקה עובדים ' + m('2') + ' עובדים, יוצאים ממנה ' + m('32') + ' ארגזים. לא ' + m('32') + ' לכל עובד: ' + m('32') + ' לשניהם יחד.', 'N'),
+        A(3, '<b>שימו לב:</b> עובד אחד מייצר ' + m('18') + '. שני עובדים לא מייצרים ' + m('36') + ', אלא ' + m('32') + '. החלקה לא גדלה כשמוסיפים עובד.', 'E')
+      ], [bars, cap('כל עמודה: כל הארגזים שיוצאים מהחלקה, עם מספר העובדים הזה.'),
+        rv(qc(ctx, 'כמה ארגזים מייצרים 3 עובדים בחלקה א, יחד?', [
+          { t: m('42'), ok: true, why: 'השורה של 3 עובדים: סך התפוקה 42.' },
+          { t: m('14'), why: 'זה ממוצע, ' + m('42 / 3') + '. השאלה על כל החלקה: 42.' },
+          { t: m('10'), why: '10 הוא מה שהוסיף העובד השלישי. נגיע לזה בשקף הבא. סך התפוקה: 42.' }]), 4)]));
+      live(ctx, 4, k => { rows.forEach((r, i) => r.classList.toggle('hl', k === 2 && i === 1)); tpBars(bars, TA, 4); });
+    }
+  });
+
+  /* ---------- ag2: where marginal product comes from ---------- */
+  S7({
+    id: 'ag2', kick: KICK + ' · שלב 1', title: 'מאיפה מגיעה התפוקה השולית? חיסור אחד', steps: 5,
+    build(root, ctx) {
+      const bars = h('div.slchw');
+      const mp = TA.map(() => h('td.q', '?'));
+      const T = h('table.slcv', h('thead', h('tr', h('th', 'עובדים'), h('th', 'סך התפוקה (TP)'), h('th', 'כמה הוסיף העובד האחרון (MP)'))),
+        h('tbody', TA.map((v, i) => h('tr', h('td', { html: m(String(i + 1)) }), h('td', { html: m(String(v)) }), mp[i]))));
+      root.appendChild(two([
+        Q('השאלה החשובה אינה כמה מייצרים יחד, אלא כמה כל עובד נוסף מוסיף.'),
+        T,
+        A(1, '<b>העובד הראשון:</b> לפניו החלקה ריקה, ' + m('0') + ' ארגזים. איתו: ' + m('18') + '. הוא הוסיף ' + m('18 − 0 = 18') + '.', 'N'),
+        A(2, '<b>העובד השני:</b> בלעדיו ' + m('18') + ', איתו ' + m('32') + '. הוא הוסיף ' + m('32 − 18 = 14') + '. פחות מהראשון.', 'N'),
+        A(3, '<b>השלישי והרביעי:</b> ' + m('42 − 32 = 10') + ', ' + m('48 − 42 = 6') + '. כל שורה, פחות השורה שמעליה.', 'N'),
+        rv(h('div.sla.f', { style: fv('C'), html: '<b>תפוקה שולית (MP):</b> התוספת לסך התפוקה מהעובד האחרון. ' + m('MP = TP(n) − TP(n − 1)') + ': ה-TP של השורה, פחות ה-TP של השורה שמעליה.' }), 4),
+        N(5, '<b>בדיקה:</b> סכום התוספות שווה לסך התפוקה. ' + m('18 + 14 + 10 + 6 = 48') + '.')
+      ], [bars, cap('האפור: מה שכבר ייצרו קודם. הצבע: מה שהעובד האחרון הוסיף.')]));
+      live(ctx, 5, k => {
+        const n = k >= 3 ? 4 : k;
+        TA.forEach((v, i) => { const on = i < n; mp[i].className = on ? 'k' : 'q'; mp[i].style.cssText = on ? fv('C') : ''; mp[i].innerHTML = on ? m(v + ' − ' + (i ? TA[i - 1] : 0) + ' = ' + MA[i]) : '?'; });
+        tpBars(bars, TA, Math.max(n, 0), { inc: true, cap: 'סך התפוקה, והתוספת של כל עובד' });
+      });
+    }
+  });
+
+  /* ---------- ag3: the second plot type, typed, and diminishing marginal product ---------- */
+  S7({
+    id: 'ag3', kick: KICK + ' · שלב 1', title: 'עכשיו אתם: אותו חשבון בחלקה מסוג ב', steps: 2,
+    build(root, ctx) {
+      const mb = TB.map((v, i) => h('td' + (i ? '.q' : '.k'), { style: i ? '' : fv('P'), html: i ? '?' : m('24 − 0 = 24') }));
+      const sm = TB.map((v, i) => h('td' + (i ? '.q' : ''), { html: i ? '?' : m('24') }));
+      const T = h('table.slcv', h('thead', h('tr', h('th', 'עובדים בחלקה ב'), h('th', 'סך התפוקה (TP)'), h('th', 'תפוקה שולית (MP)'))),
+        h('tbody', TB.map((v, i) => h('tr', h('td', { html: m(String(i + 1)) }), h('td', { html: m(String(v)) }), mb[i]))));
+      const S = h('table.slcv', h('thead', h('tr', h('th', 'העובד בחלקה'), h('th', 'MP בחלקה א'), h('th', 'MP בחלקה ב'))),
+        h('tbody', MA.map((v, i) => h('tr', h('td', 'ה-' + (i + 1)), h('td', { html: m(String(v)) }), sm[i]))));
+      const put = i => () => { mb[i].className = 'k'; mb[i].style.cssText = fv('P'); mb[i].innerHTML = m(TB[i] + ' − ' + TB[i - 1] + ' = ' + MB[i]); sm[i].className = ''; sm[i].innerHTML = m(String(MB[i])); };
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> כמה הוסיף העובד השני בחלקה ב?', unit: 'ארגזים', ans: 12, ok: 'איתו 36, בלעדיו 24: 36 − 24 = 12.', wrong: { 36: '36 הוא סך התפוקה של שני עובדים. התפוקה השולית היא מה שהשני הוסיף.', 18: 'זה ממוצע, 36 / 2. התפוקה השולית היא ההפרש מהשורה שמעל.' }, hint: 'השורה של 2 עובדים, פחות השורה של עובד אחד.', onOk: put(1) }),
+        ask(ctx, { q: '<b>ב.</b> וכמה הוסיף העובד השלישי?', unit: 'ארגזים', ans: 8, ok: '44 − 36 = 8.', wrong: { 44: '44 הוא סך התפוקה. מפחיתים ממנו את השורה שמעל.', 20: 'הפחתתם את השורה הראשונה. מפחיתים את השורה שמעל: 36.' }, hint: 'השורה של 3 עובדים, פחות השורה של 2 עובדים.', onOk: put(2) }),
+        ask(ctx, { q: '<b>ג.</b> והעובד הרביעי?', unit: 'ארגזים', ans: 4, ok: '48 − 44 = 4.', wrong: { 48: '48 הוא סך התפוקה. מפחיתים ממנו את השורה שמעל.', 12: 'זה ממוצע, 48 / 4. מפחיתים את השורה שמעל: 44.' }, hint: 'השורה של 4 עובדים, פחות השורה של 3 עובדים.', onOk: put(3) })]);
+      root.appendChild(two([
+        Q('ב״עין גדי״ יש גם חלקות מסוג ב. אותו חשבון: כל שורה, פחות השורה שמעליה.'),
+        T, ...qs
+      ], [
+        S, cap('את שתי העמודות האלה ניקח לשלב הבא: ההקצאה.'),
+        A(1, '<b>תפוקה שולית פוחתת:</b> בכל חלקה, כל עובד נוסף מוסיף פחות מקודמו. החלקה קבועה, והעובדים מתחלקים באותה אדמה.', 'E'),
+        N(2, '<b>שימו לב להבדל:</b> בחלקה ב העובד הראשון מוסיף יותר (' + m('24') + ' מול ' + m('18') + '), אבל כבר השני מוסיף פחות (' + m('12') + ' מול ' + m('14') + '). לכן אי אפשר לומר ״חלקה ב טובה יותר״: תלוי באיזה מקום.')
+      ], true));
+    }
+  });
+
+  /* ---------- ag4: a tiny farm, seated one by one ---------- */
+  const PL = [{ name: 'חלקה א', cls: 'ta', mp: MA }, { name: 'חלקה ב', cls: 'tb', mp: MB }];
+  S7({
+    id: 'ag4', kick: KICK + ' · שלב 2', title: 'משק קטן: שתי חלקות ושלושה עובדים. איפה כל אחד?', steps: 6,
+    build(root, ctx) {
+      const G = seats(PL, 4), tot = rv(h('div.g7tot', { html: 'סך התפוקה: ' + m('24 + 18 + 14 = 56') + ' ארגזים' }), 4);
+      const C = rv(h('table.slcv', h('thead', h('tr', h('th', 'הקצאה אחרת'), h('th', 'החשבון'), h('th', 'ארגזים'))), h('tbody',
+        h('tr', h('td', 'שלושתם בחלקה ב'), h('td', { html: m('24 + 12 + 8') }), h('td', { html: m('44') })),
+        h('tr', h('td', 'שניים בחלקה ב, אחד בחלקה א'), h('td', { html: m('24 + 12 + 18') }), h('td', { html: m('54') })),
+        h('tr.best', h('td', 'לפי הכלל: אחד בחלקה ב, שניים בחלקה א'), h('td', { html: m('24 + 18 + 14') }), h('td', { html: '<b>' + m('56') + '</b>' })))), 5);
+      root.appendChild(two([
+        h('div.sld', { html: '<b>המשק הקטן:</b> חלקה אחת מסוג א, חלקה אחת מסוג ב, ו-' + m('3') + ' עובדים. המספרים: התפוקה השולית שחישבנו.' }),
+        Q('בכל מקום כתוב כמה יוסיף העובד שיעבוד בו. מושיבים עובד אחד בכל פעם, ושואלים: איפה הוא יוסיף הכי הרבה?'),
+        A(1, '<b>עובד 1:</b> המספר הגבוה ביותר הוא ' + m('24') + ', המקום הראשון בחלקה ב. שם הוא עובד.', 'P'),
+        A(2, '<b>עובד 2:</b> ' + m('24') + ' כבר תפוס. הגבוה ביותר שנשאר: ' + m('18') + ', המקום הראשון בחלקה א.', 'I'),
+        A(3, '<b>עובד 3:</b> פנויים עכשיו ' + m('14') + ' (מקום 2 בחלקה א) ו-' + m('12') + ' (מקום 2 בחלקה ב). ' + m('14') + ' גבוה יותר.', 'C'),
+        rv(h('div.sla.f', { style: fv('C'), html: '<b>כלל ההקצאה:</b> כל עובד הולך למקום הפנוי שבו התפוקה השולית הכי גבוהה. אין הקצאה שנותנת יותר.' }), 6)
+      ], [G.el, cap('מקום נפתח רק אחרי שהמקום שמעליו נתפס: אין עובד שני בלי עובד ראשון.'), tot, C], true));
+      live(ctx, 6, (k, anim) => {
+        const L = [];
+        if (k >= 1) L.push([1, 0, 'on' + (anim && k === 1 ? ' now' : ''), 'עובד 1']);
+        if (k >= 2) L.push([0, 0, 'on' + (anim && k === 2 ? ' now' : ''), 'עובד 2']);
+        if (k >= 3) L.push([0, 1, 'on' + (anim && k === 3 ? ' now' : ''), 'עובד 3']);
+        if (k === 2) { L.push([0, 1, 'cand', 'פנוי']); L.push([1, 1, 'cand', 'פנוי']); }
+        if (k === 1) { L.push([0, 0, 'cand', 'פנוי']); L.push([1, 1, 'cand', 'פנוי']); }
+        if (k === 0) { L.push([0, 0, 'cand', 'פנוי']); L.push([1, 0, 'cand', 'פנוי']); }
+        G.set(L);
+      });
+    }
+  });
+
+  /* ---------- ag5: the same tiny farm: the marginal product of a worker and of a plot ---------- */
+  S7({
+    id: 'ag5', kick: KICK + ' · שלבים 3 ו-4', title: 'באותו משק קטן: כמה שווה עובד, וכמה שווה חלקה?', steps: 6,
+    build(root, ctx) {
+      const G = seats(PL, 4);
+      const tot = h('div.g7tot');
+      root.appendChild(two([
+        Q('אחרי ההקצאה אפשר לשאול שתי שאלות: מה מוסיף עובד אחד, ומה מוסיפה חלקה אחת.'),
+        A(1, '<b>התפוקה השולית של עובד:</b> מה שמוסיף העובד האחרון שהושבנו. העובד השלישי הוסיף ' + m('14') + '.', 'C'),
+        A(2, '<b>אם עובד אחד עוזב,</b> מוותרים על המקום החלש ביותר שנתפס. התפוקה יורדת ב-' + m('14') + ': ' + m('56 − 14 = 42') + '.', 'N'),
+        A(3, '<b>התפוקה השולית של חלקה:</b> מדמיינים שחלקה ב נעלמת. מפסידים את מה שיוצר בה: ' + m('24') + ' ארגזים.', 'E'),
+        A(4, '<b>העובד שלה לא נעלם.</b> הוא עובר למקום הפנוי הטוב ביותר: מקום 3 בחלקה א. שם הוא מוסיף ' + m('10') + '.', 'I'),
+        A(5, '<b>החשבון:</b> ' + m('−24 + 10 = −14') + '. בלי חלקה ב התפוקה יורדת ב-' + m('14') + '. התפוקה השולית של חלקה ב: ' + m('14') + ' ארגזים.', 'P'),
+        N(6, '<b>אלה כל הרעיונות של הנושא.</b> מכאן רק מגדילים את המשק: ' + m('10') + ' חלקות מכל סוג ו-' + m('45') + ' עובדים. אותם ארבעה שלבים.')
+      ], [G.el, tot], true));
+      live(ctx, 6, k => {
+        const base = [[1, 0, 'on', 'עובד 1'], [0, 0, 'on', 'עובד 2'], [0, 1, 'on', 'עובד 3']];
+        if (k === 1) base[2][2] = 'on last';
+        if (k === 2) base[2] = [0, 1, 'gone', 'עוזב'];
+        if (k >= 3) { base[0] = [1, 0, 'gone', 'נעלמת']; }
+        if (k >= 4) base.push([0, 2, 'mv', 'עובד 1 עבר לכאן']);
+        G.set(base, k >= 3 ? 1 : -1);
+        tot.innerHTML = k === 2 ? 'אחרי שעובד עזב: ' + m('56 − 14 = 42') : k === 3 ? 'בלי חלקה ב: ' + m('56 − 24 = 32') : k >= 4 ? 'בלי חלקה ב, אחרי המעבר: ' + m('32 + 10 = 42') : 'סך התפוקה: ' + m('24 + 18 + 14 = 56');
+      });
+    }
+  });
+
+  /* ---------- arul: the summary of rules ---------- */
+  S7({
+    id: 'arul', kick: KICK + ' · סיכום כללים', kc: 'y', title: 'סיכום כללים: הקצאה יעילה בארבעה שלבים', steps: 5,
+    build(root, ctx) {
+      root.appendChild(h('div.sld', { html: '<b>״עין גדי״:</b> ' + m('10') + ' חלקות מסוג א ו-' + m('10') + ' מסוג ב, ' + m('45') + ' עובדים. סך התפוקה של חלקה א: ' + m('18, 32, 42, 48') + '. של חלקה ב: ' + m('24, 36, 44, 48') + '.' }));
+      root.appendChild(rules(['השלב', 'מה עושים', 'מאיפה זה מגיע', 'בדיקה עצמית', 'ב״עין גדי״'], [
+        ['P', 'טבלת MP', 'לכל סוג חלקה: ה-TP של השורה, פחות ה-TP של השורה שמעליה.', 'התוספת של העובד האחרון.', 'סכום ה-MP עד שורה שווה ל-TP שלה.', 'א: ' + m('18, 14, 10, 6') + '. ב: ' + m('24, 12, 8, 4') + '.'],
+        ['I', 'הקצאה וסך התפוקה', 'מסדרים את ה-MP מהגבוה לנמוך. בכל שורה נכנסים: הנמוך מבין מספר החלקות מהסוג והעובדים שנשארו. תפוקה = כמות × MP.', 'כל עובד במקום הפנוי הטוב ביותר.', 'סך העובדים בטבלה שווה למספר העובדים במשק.', m('240 + 180 + 140 + 120 + 50 = 730') + '.'],
+        ['C', 'MP של עובד', 'ה-MP בשורה האחרונה של טבלת ההקצאה.', 'העובד האחרון יושב במקום החלש ביותר שנתפס.', 'זו גם הירידה בתפוקה אם עובד אחד עוזב.', m('10') + ' ארגזים.'],
+        ['E', 'MP של חלקה', 'מפחיתים את ה-TP של החלקה, ומוסיפים את מה שהעובדים שלה מייצרים במקומות הפנויים הטובים ביותר. התשובה בערך מוחלט.', 'בלי החלקה, העובדים שלה עוברים לעבוד במקום אחר.', 'בודקים שיש מספיק מקומות פנויים לכל העובדים שעברו.', 'חלקה ב: ' + m('−36 + 2 × 10 = −16') + ', כלומר ' + m('16') + '.']
+      ]));
+      root.appendChild(h('div', { style: 'margin-top:6px' }, N(5, '<b>שלוש טעויות נפוצות:</b> לחלק את סך התפוקה במספר העובדים (זה ממוצע, לא שולי). לשכוח את ״הנמוך מבין״ בשורה האחרונה של ההקצאה. לשכוח שהעובדים של החלקה שנעלמה ממשיכים לעבוד.')));
+    }
+  });
+
+  /* ---------- ax1, ax2: typed practice on a new farm ---------- */
+  const XA = [20, 36, 48, 56], XB = [30, 44, 54, 60];
+  const xData = () => h('div.sld', { html: '<b>חוות ״אלה״:</b> ' + m('5') + ' חלקות מסוג א ו-' + m('5') + ' מסוג ב, ' + m('22') + ' עובדים. סך התפוקה של חלקה א, לפי מספר העובדים: ' + m('20, 36, 48, 56') + '. של חלקה ב: ' + m('30, 44, 54, 60') + '.' });
+  const ROWS = [['1 עד 5', '5', 'ב', '1', '30', '5 × 30 = 150'], ['6 עד 10', '5', 'א', '1', '20', '5 × 20 = 100'], ['11 עד 15', '5', 'א', '2', '16', '5 × 16 = 80'], ['16 עד 20', '5', 'ב', '2', '14', '5 × 14 = 70'], ['21 עד 22', '2', 'א', '3', '12', '2 × 12 = 24']];
+  function allocT() {
+    const trs = ROWS.map(r => h('tr', r.map((c, j) => h('td', { html: j === 0 || j === 2 ? c : m(c) }))));
+    const sum = h('tr.best', h('td', 'סך הכול'), h('td', { html: m('22') }), h('td', ''), h('td', ''), h('td', ''), h('td', { html: '<b>' + m('424') + '</b>' }));
+    const T = h('table.slcv', h('thead', h('tr', ['עובדים', 'כמה', 'חלקה', 'מקום', 'MP', 'תפוקה'].map(t => h('th', t)))), h('tbody', trs, sum));
+    return { T, show(n, total) { trs.forEach((t, i) => { t.style.visibility = i < n ? '' : 'hidden'; }); sum.style.visibility = total ? '' : 'hidden'; } };
+  }
+  S7({
+    id: 'ax1', kick: KICK + ' · תרגול בהקלדה', kc: 'y', title: 'עכשיו אתם: חוות ״אלה״, שלבים 1 ו-2', steps: 0,
+    build(root, ctx) {
+      const AT = allocT(), mpn = h('div.sln', { style: 'visibility:hidden', html: '<b>טבלת MP:</b> חלקה א ' + m('20, 16, 12, 8') + '. חלקה ב ' + m('30, 14, 10, 6') + '.' });
+      let st = 0; const up = n => () => { st = Math.max(st, n); mpn.style.visibility = st >= 1 ? '' : 'hidden'; AT.show([0, 0, 1, 4, 5, 5][st], st >= 5); };
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> שלב 1: מהי התפוקה השולית של העובד השני בחלקה ב?', unit: 'ארגזים', ans: 14, ok: '44 − 30 = 14. באותה דרך מחשבים את כל הטבלה.', wrong: { 44: '44 הוא סך התפוקה של שני עובדים. התפוקה השולית היא מה שהשני הוסיף.', 22: 'זה ממוצע, 44 / 2. התפוקה השולית היא ההפרש מהשורה שמעל.' }, hint: 'ה-TP של 2 עובדים, פחות ה-TP של עובד אחד.', onOk: up(1) }),
+        ask(ctx, { q: '<b>ב.</b> שלב 2: המקום הטוב ביותר הוא מקום 1 בחלקה ב (' + m('30') + '). כמה עובדים נכנסים אליו?', unit: 'עובדים', ans: 5, ok: 'הנמוך מבין 5 חלקות מסוג ב ו-22 עובדים: 5. התפוקה שלהם: 5 × 30 = 150.', wrong: { 22: 'יש רק 5 חלקות מסוג ב, ולכן רק 5 מקומות כאלה.', 10: 'יש 5 חלקות מכל סוג, ולכן 5 מקומות ראשונים בחלקות ב.', 1: 'יש 5 חלקות מסוג ב, ובכל אחת מהן מקום ראשון.' }, hint: 'הנמוך מבין מספר החלקות מסוג ב ומספר העובדים.', onOk: up(2) }),
+        ask(ctx, { q: '<b>ג.</b> אחרי ' + m('30') + ' ו-' + m('20') + ': מהי התפוקה השולית של הקבוצה השלישית, עובדים 11 עד 15?', unit: 'ארגזים', ans: 16, ok: 'הגבוה שנשאר: 16, מקום 2 בחלקה א. אחריו 14, מקום 2 בחלקה ב.', wrong: { 14: '16 (מקום 2 בחלקה א) גבוה מ-14 (מקום 2 בחלקה ב). קודם הגבוה.', 20: 'המקומות של 20 כבר נתפסו על ידי עובדים 6 עד 10.' }, hint: 'מבין המקומות שעוד פנויים: 16 או 14?', onOk: up(3) }),
+        ask(ctx, { q: '<b>ד.</b> כמה עובדים נכנסים לקבוצה האחרונה, מקום 3 בחלקה א (' + m('12') + ')?', unit: 'עובדים', ans: 2, ok: 'הושבנו 20, ונשארו 22 − 20 = 2. הנמוך מבין 5 מקומות ו-2 עובדים.', wrong: { 5: 'יש 5 מקומות כאלה, אבל נשארו רק 22 − 20 = 2 עובדים. הנמוך מבין השניים.' }, hint: 'כמה עובדים נשארו אחרי ארבע הקבוצות הראשונות?', onOk: up(4) }),
+        ask(ctx, { q: '<b>ה.</b> מהי התפוקה הכוללת של החווה?', unit: 'ארגזים', ans: 424, ok: '150 + 100 + 80 + 70 + 24 = 424.', wrong: { 400: 'שכחתם את הקבוצה האחרונה: 2 × 12 = 24.', 460: 'בקבוצה האחרונה רק 2 עובדים: 2 × 12 = 24, ולא 5 × 12.' }, hint: 'מחברים את עמודת התפוקה: 150 + 100 + 80 + 70 + 24.', onOk: up(5) })]);
+      root.appendChild(two([xData(), ...qs], [mpn, AT.T, cap('טבלת ההקצאה מתמלאת עם התשובות שלכם.')], true));
+      up(ctx.static ? 5 : 0)();
+    }
+  });
+  S7({
+    id: 'ax2', kick: KICK + ' · תרגול בהקלדה', kc: 'y', title: 'חוות ״אלה״, שלבים 3 ו-4: עובד אחד, חלקה אחת', steps: 0,
+    build(root, ctx) {
+      const AT = allocT(); AT.show(5, true);
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> שלב 3: מהי התפוקה השולית של עובד בחוות ״אלה״?', unit: 'ארגזים', ans: 12, ok: 'ה-MP בשורה האחרונה של טבלת ההקצאה: 12.', wrong: { 6: '6 הוא המקום הרביעי בחלקה ב, אבל אף עובד לא יושב בו. מסתכלים על העובד האחרון שהושב.', 19.27: 'זה ממוצע, 424 / 22. שולי פירושו מה שמוסיף העובד האחרון.', 19: 'זה ממוצע, 424 / 22. שולי פירושו מה שמוסיף העובד האחרון.' }, hint: 'ה-MP של העובד האחרון בטבלת ההקצאה.' }),
+        ask(ctx, { q: '<b>ב.</b> עובד אחד עוזב את החווה. מה תהיה התפוקה הכוללת?', unit: 'ארגזים', ans: 412, ok: 'עוזב מי שמוסיף הכי פחות: 424 − 12 = 412.', wrong: { 394: 'לא העובד הראשון עוזב, אלא האחרון: מוותרים על המקום החלש ביותר, 12.' }, hint: 'התפוקה יורדת בתפוקה השולית של עובד.' }),
+        ask(ctx, { q: '<b>ג.</b> שלב 4: חלקה ב אחת נעלמת. כמה ארגזים יוצרו בה?', unit: 'ארגזים', ans: 44, ok: 'בכל חלקה ב עובדים 2 עובדים, וסך התפוקה שלהם 44.', wrong: { 30: 'בחלקה ב עובדים 2 עובדים. מפסידים את סך התפוקה של שניהם: 44.', 14: '14 הוא רק התוספת של העובד השני. מפסידים את כל מה שהחלקה ייצרה.' }, hint: 'כמה עובדים יש בכל חלקה ב אחרי ההקצאה, ומה ה-TP שלהם?' }),
+        ask(ctx, { q: '<b>ד.</b> שני העובדים שלה עוברים למקום הפנוי הטוב ביותר. כמה ארגזים הם מוסיפים שם, יחד?', unit: 'ארגזים', ans: 24, ok: 'המקום הפנוי הטוב ביותר: מקום 3 בחלקה א, 12. נשארו בו 3 מקומות פנויים. 2 × 12 = 24.', wrong: { 12: 'זה עובד אחד. עוברים שני עובדים.', 20: 'מקום 3 בחלקה ב נותן 10, אבל מקום 3 בחלקה א נותן 12, ועדיין יש בו מקומות פנויים.' }, hint: 'מקום 3 בחלקה א פנוי בשלוש חלקות, ומוסיף 12 לכל עובד.' }),
+        ask(ctx, { q: '<b>ה.</b> מהי התפוקה השולית של חלקה ב?', unit: 'ארגזים', ans: 20, ok: 'ההפסד פחות מה שחזר: −44 + 24 = −20. בערך מוחלט: 20 ארגזים.', wrong: { 44: 'שכחתם שהעובדים של החלקה ממשיכים לעבוד במקום אחר.', 68: 'מה שהעובדים מייצרים במקום החדש מקטין את ההפסד, ולא מגדיל אותו.' }, hint: 'ההפסד מהחלקה, פחות מה שהעובדים שלה מייצרים במקום החדש.' })]);
+      root.appendChild(two([xData(), ...qs], [AT.T, h('div.sln', { html: '<b>אחרי ההקצאה:</b> בכל חלקה ב עובדים ' + m('2') + ' עובדים. בשתי חלקות א עובדים ' + m('3') + ', ובשלוש חלקות א עובדים ' + m('2') + ' (ולכן יש בהן מקום 3 פנוי).' })], true));
+    }
+  });
+})();
+
+/* ===== lesson 7: the summary of rules (08.12.2026). One card per rule set, in the order of the lesson; every card links to the slide that explains it. ===== */
+(function () {
+  const { S7, go, card } = G7;
+  const st = document.createElement('style');
+  st.textContent = `
+  .g7sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .g7sum .sla{font-size:15.5px;line-height:1.42;padding:7px 11px;display:flex;flex-direction:column}
+  .g7sum .sla h4{margin:0 0 2px;font-size:17px;color:var(--fc)}
+  .g7sum .sla .ex{margin-top:4px;padding-top:4px;border-top:1.5px dashed var(--fc);font-weight:600}
+  .g7sum .g7chips{margin-top:auto;padding-top:5px}
+  `;
+  document.head.appendChild(st);
+  S7({
+    id: 'sum7', kick: 'סיכום', kc: 't', title: 'סיכום שיעור 7: כל הכללים בשקף אחד', steps: 8,
+    build(root, ctx) {
+      const C = [
+        ['P', 'טבלת הסחר: שבעה כללים', 'יתרון יחסי. ייצור: רק המוצר של המשק. ייבוא: מהנתון. ייצוא = ייבוא × מחיר. הצלבה בין המשקים. צריכה = ייצור + ייבוא − ייצוא. רווח מהסחר.', '״ירדן״: ' + m('250 × 0.8 = 200') + ' גבינות. צריכה: ' + m('(600, 250)') + '.', 'tr2', 'לשבעת הכללים'],
+        ['C', 'עקומה משותפת: ארבעה צעדים', 'קצוות: מחברים. מי ראשון: המשק שבו המוצר זול. נקודת השבר G: כל ה-x של הזול, כל ה-y של השני. משוואה לכל קטע.', m('A (0, 1,000)') + ', ' + m('G (800, 600)') + ', ' + m('B (1,100, 0)') + '.', 'jg0', 'להסבר הכללי'],
+        ['G', 'מה נובע מהעקומה המשותפת', 'העקומה קעורה, כי העלות השולית עולה. G היא נקודת ההתמחות. מחיר הסחר נמצא בין שתי העלויות.', m('0.5 < 1.25 < 2') + '. הרווח מהסחר: ' + m('300') + ' בקבוקים.', 'jg6', 'לארבע המסקנות'],
+        ['I', 'שלב 1: תפוקה שולית (MP)', 'כמה מוסיף העובד האחרון: ה-TP עם העובד, פחות ה-TP בלי העובד. התפוקה השולית פוחתת.', 'חלקה א: ' + m('32 − 18 = 14') + '. כל הטור: ' + m('18, 14, 10, 6') + '.', 'ag2', 'לחישוב ה-MP'],
+        ['I', 'שלב 2: הקצאה יעילה', 'כל עובד למקום הפנוי שבו ה-MP הגבוה ביותר. כמה נכנסים בכל שורה: הנמוך מבין מספר החלקות והעובדים שנשארו.', '״עין גדי״, ' + m('45') + ' עובדים: ' + m('730') + ' ארגזים.', 'a2', 'לטבלת ההקצאה'],
+        ['C', 'שלב 3: MP של עובד', 'ה-MP בשורה האחרונה של טבלת ההקצאה. זו הירידה בתפוקה אם עובד אחד עוזב.', '״עין גדי״: ' + m('10') + ' ארגזים.', 'a3', 'ל-MP של עובד'],
+        ['E', 'שלב 4: MP של חלקה', 'מפחיתים את ה-TP של החלקה, ומוסיפים את מה שהעובדים שלה מייצרים במקומות הפנויים הטובים ביותר. בערך מוחלט.', 'חלקה ב: ' + m('−36 + 2 × 10 = −16') + ', כלומר ' + m('16') + '.', 'a4', 'ל-MP של חלקה'],
+        ['N', 'שכר ורווח', 'שכר = MP של העובד האחרון × מחיר. רווח של בעל חלקה: הכנסות פחות שכר. מעסיקים עובד כל עוד הוא מכניס לפחות את שכרו.', m('10 × 5 = 50') + ' ש״ח. חלקה ב: ' + m('180 − 100 = 80') + ' ש״ח.', 'w1', 'לשכר']];
+      const g = h('div.g7sum');
+      C.forEach((c, i) => {
+        const el = card(c[0], c[1], c[2] + '<div class="ex">' + c[3] + '</div>', [go(ctx, c[4], c[5])]);
+        g.appendChild(rv(el, i + 1));
+      });
+      root.appendChild(g);
+    }
+  });
+})();
+
+/* ===== lesson 7: the final order of the deck (08.12.2026). The lesson itself first; then the self-study part:
+   the three trade-table illustrations (r1 to r3), the typed examples, the joint curve from workers, the practice questions; then the slow lane.
+   a1 (replaced by ag1 to ag3) and j1 (replaced by jg1 to jg5) leave the deck. ===== */
+(function () {
+  const ORDER = ['cover7', 'op7', 'map7', 'tr1', 'tr2', 'tr3', 'jg0', 'jg1', 'jg2', 'jg3', 'jg4', 'jg5', 'jg6',
+    'ag0', 'ag1', 'ag2', 'ag3', 'ag4', 'ag5', 'a2', 'a3', 'a4', 'arul', 'ax1', 'ax2', 'a5',
+    'w1', 'w2', 'w3', 'v1', 'v2', 'v3', 'q7a', 'q7b', 'sum7', 'mcq7', 'end7',
+    'apx', 'r1', 'r2', 'r3', 'tx1', 'x3', 'jx1', 'j3'];
+  const S = Deck.slides, slow = S.filter(s => /^sl\d+$/.test(s.id)).map(s => s.id), ALL = ORDER.concat(slow);
+  for (let i = S.length - 1; i >= 0; i--) if (!ALL.includes(S[i].id)) S.splice(i, 1);
+  S.sort((a, b) => ALL.indexOf(a.id) - ALL.indexOf(b.id));
+  const K = { r1: 'לעיון עצמי · המחשה 1 מתוך 3', r2: 'לעיון עצמי · המחשה 2 מתוך 3', r3: 'לעיון עצמי · המחשה 3 מתוך 3', x3: 'דוגמה נוספת · עקומה משותפת, מנתוני עובדים', j3: 'תרגול · עקומה משותפת',
+    a2: 'תחנה 3: הקצאה יעילה · שלב 2, המשק כולו', a3: 'תחנה 3: הקצאה יעילה · שלב 3, המשק כולו', a4: 'תחנה 3: הקצאה יעילה · שלב 4, המשק כולו' };
+  S.forEach(s => { if (K[s.id]) s.kick = K[s.id]; });
+  /* older slides that left part of the screen empty get the same autofit: their content moves into a box that grows to the screen */
+  ['map7', 'w2', 'v2'].forEach(id => {
+    const d = S.find(x => x.id === id); if (!d || d.__fit7) return; d.__fit7 = true; const b = d.build;
+    d.build = function (root, ctx) {
+      b.call(this, root, ctx); if (ctx.static) return;
+      Promise.resolve().then(() => {
+        const box = h('div.slz'); [...root.childNodes].forEach(n => { if (!(n.classList && n.classList.contains('sh'))) box.appendChild(n); }); root.appendChild(box);
+        const f = () => { if (box.isConnected) G7.fit(box); }; requestAnimationFrame(f); setTimeout(f, 250);
+        const later = () => setTimeout(f, 40); box.addEventListener('click', later); addEventListener('resize', f);
+      });
+    };
+  });
+  if (GLOSS.mp7) GLOSS.mp7.slide = 'ag2';
+  if (GLOSS.joint7) GLOSS.joint7.slide = 'jg0';
+  Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !ALL.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
 })();
 
 /* ===== lesson 6: charts first. The chart column is wider and the charts taller; the practice question moves to the text column,
