@@ -3279,7 +3279,7 @@ slide({
   build(root, ctx) {
     ctx.container.classList.add('cv');
     const pg = ctx.container.parentElement; if (pg && pg.classList.contains('pslide')) pg.classList.add('cv');
-    const chips = ['📋 כללי טבלת הסחר', '🤝 עקומה משותפת', '👷 תפוקה שולית', '🧩 הקצאת עובדים', '🌾 תפוקה שולית של שדה', '💰 שכר = ערך התפוקה השולית', '⚖️ שכר מינימום'];
+    const chips = ['📋 כללי טבלת הסחר', '🤝 עקומה משותפת', '👷 תפוקה שולית', '🧩 הקצאת עובדים', '🌾 תפוקה שולית של שדה', '✍️ התרגיל מהכיתה: מרגלים'];
     root.appendChild(h('div.cvw', h('div.orb.o1'), h('div.orb.o2'), h('div.orb.o3'),
       h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 7 · 08.12.2026' }),
       h('h1', 'מסחר להקצאה יעילה', h('span.ac', 'כל עובד במקום שבו הוא תורם הכי הרבה')),
@@ -3299,7 +3299,7 @@ slide({
       ['#be185d', 100, 'כללי טבלת הייבוא והייצוא', 'ארבע מילים, כלל אחד לכל עמודה, ושבעה כללים בסדר קבוע. ההמחשות המלאות נמצאות בסוף המצגת, לעיון עצמי.', 'tr1'],
       ['#0f766e', 92, 'עקומת התמורה המשותפת', 'שני משקים כיחידה אחת: שקף של הסבר כללי, בנייה צעד אחר צעד, ומה נובע מהעקומה.', 'jg0'],
       ['#7c3aed', 84, 'הקצאה יעילה: עיקר השיעור', 'מההתחלה: סך תפוקה, תפוקה שולית, הקצאת עובדים לחלקות, תפוקה שולית של עובד ושל חלקה, וסיכום כללים.', 'ag0'],
-      ['#b45309', 76, 'שכר ורווח', 'שכר = ערך התפוקה השולית של העובד האחרון. רווח של בעל חלקה, שכר מינימום, ושני מוצרים עם מחירים.', 'w1']];
+      ['#b45309', 76, 'שכר ורווח: בשיעור 8', 'הגענו עד שקף 26 ועוד התרגיל מהכיתה. השכר, הרווח ושכר המינימום עברו למצגת של שיעור 8, ב-15.12.2026.', 'end7']];
     root.appendChild(h('p.lead7', { html: 'כל תחנה נשענת על הקודמת. לחצו על ״לתחנה״ כדי לעבור אליה. בסוף המצגת: המחשות לעיון עצמי, דוגמאות נוספות בהקלדה, ונספח ״לאט לאט״.' }));
     const f = h('div.fun7');
     S.forEach((s, i) => f.appendChild(rv(h('div.st7', { style: 'background:' + s[0] + ';width:' + s[1] + '%' }, h('div.nb', String(i + 1)), h('div', h('b', s[2]), h('span.d', s[3])), go(s[4], 'לתחנה')), i + 1)));
@@ -4235,7 +4235,7 @@ sheet7({ id: 'v3', kick: 'עכשיו אתם', title: 'בגיליון: ״צוקי
 });
 
 /* ---- lesson 7 multiple-choice set (generated from the booklet source) ---- */
-const SUB7 = {"due": "22.12.2026", "story1": "משק ״זוהר״ יכול לייצר בשנה 600 חולצות (x) או 300 מכנסיים (y). משק ״שקמה״ יכול לייצר בשנה 200 חולצות או 400 מכנסיים. בשני המשקים העלויות השוליות קבועות.", "story2": "בחוות ״גינוסר״ מגדלים בננות. יש בחווה 4 חלקות מסוג א, 6 חלקות מסוג ב, ו-28 עובדים. כל העובדים זהים, והחווה מקצה אותם כך שהתפוקה הכוללת תהיה הגדולה ביותר. בטבלה: התפוקה הכוללת של <b>חלקה אחת</b> (TP), בארגזים ביום, לפי מספר העובדים בה.<table class=\"tb\"><thead><tr><th>עובדים בחלקה</th><th><span class=\"m\">1</span></th><th><span class=\"m\">2</span></th><th><span class=\"m\">3</span></th><th><span class=\"m\">4</span></th><th><span class=\"m\">5</span></th></tr></thead><tbody><tr><td>TP של חלקה א</td><td><span class=\"m\">30</span></td><td><span class=\"m\">54</span></td><td><span class=\"m\">72</span></td><td><span class=\"m\">84</span></td><td><span class=\"m\">90</span></td></tr><tr><td>TP של חלקה ב</td><td><span class=\"m\">20</span></td><td><span class=\"m\">36</span></td><td><span class=\"m\">47</span></td><td><span class=\"m\">56</span></td><td><span class=\"m\">60</span></td></tr></tbody></table>", "note": "שאלות 7.17 ו-7.18 עוסקות בעקומת התמורה המשותפת של ״זוהר״ ו״שקמה״. שאלות 7.19 עד 7.26 עוסקות בחוות ״גינוסר״.", "q": [{"id": "7.17", "stem": "״זוהר״ ו״שקמה״ מתאחדות למשק אחד. היכן נשברת עקומת התמורה המשותפת?", "opts": ["<span class=\"m\">(200, 300)</span>", "<span class=\"m\">(600, 400)</span>", "<span class=\"m\">(600, 300)</span>", "<span class=\"m\">(0, 700)</span>", "<span class=\"m\">(800, 0)</span>"]}, {"id": "7.18", "stem": "המשק המאוחד רוצה לייצר 700 חולצות. כמה מכנסיים הוא יכול לייצר, לכל היותר?", "opts": ["<span class=\"m\">350</span>", "<span class=\"m\">400</span>", "<span class=\"m\">50</span>", "<span class=\"m\">200</span>", "<span class=\"m\">300</span>"]}, {"id": "7.19", "stem": "מהי התפוקה השולית של העובד הרביעי בחלקה א?", "opts": ["<span class=\"m\">12</span>", "<span class=\"m\">84</span>", "<span class=\"m\">21</span>", "<span class=\"m\">18</span>", "<span class=\"m\">9</span>"]}, {"id": "7.20", "stem": "מהי התפוקה הכוללת המרבית של החווה עם 28 העובדים?", "opts": ["<span class=\"m\">512</span>", "<span class=\"m\">548</span>", "<span class=\"m\">574</span>", "<span class=\"m\">336</span>", "<span class=\"m\">552</span>"]}, {"id": "7.21", "stem": "מהי התפוקה השולית של עובד בחווה?", "opts": ["<span class=\"m\">19.7</span>", "<span class=\"m\">30</span>", "<span class=\"m\">12</span>", "<span class=\"m\">11</span>", "<span class=\"m\">9</span>"]}, {"id": "7.22", "stem": "חלקה א אחת נהרסת בסערה. העובדים שלה נשארים בחווה ועוברים למקום הטוב ביותר. בכמה ארגזים תרד התפוקה?", "opts": ["<span class=\"m\">84</span>", "<span class=\"m\">60</span>", "<span class=\"m\">48</span>", "<span class=\"m\">40</span>", "<span class=\"m\">44</span>"]}, {"id": "7.23", "stem": "ארגז נמכר ב-5 ש״ח, ושוק העבודה חופשי. מהו השכר היומי?", "opts": ["<span class=\"m\">150</span>", "<span class=\"m\">60</span>", "<span class=\"m\">12</span>", "<span class=\"m\">55</span>", "<span class=\"m\">98.6</span>"]}, {"id": "7.24", "stem": "בהמשך לשאלה 7.23: מה הרווח היומי של בעל חלקה א?", "opts": ["<span class=\"m\">180</span>", "<span class=\"m\">420</span>", "<span class=\"m\">240</span>", "<span class=\"m\">60</span>", "<span class=\"m\">0</span>"]}, {"id": "7.25", "stem": "בהמשך לשאלה 7.23: הממשלה קובעת שכר מינימום של 85 ש״ח ליום. כמה עובדים יפוטרו?", "opts": ["<span class=\"m\">4</span>", "<span class=\"m\">6</span>", "<span class=\"m\">0</span>", "<span class=\"m\">14</span>", "<span class=\"m\">10</span>"]}, {"id": "7.26", "stem": "נניח שהחווה יכולה לגייס כמה עובדים שתרצה, בשכר 50 ש״ח ליום, והארגז נמכר ב-5 ש״ח. כמה עובדים תעסיק?", "opts": ["<span class=\"m\">28</span>", "<span class=\"m\">40</span>", "<span class=\"m\">34</span>", "<span class=\"m\">10</span>", "<span class=\"m\">24</span>"]}]};
+const SUB7 = {"due": "22.12.2026", "story1": "משק ״זוהר״ יכול לייצר בשנה 600 חולצות (x) או 300 מכנסיים (y). משק ״שקמה״ יכול לייצר בשנה 200 חולצות או 400 מכנסיים. בשני המשקים העלויות השוליות קבועות.", "story2": "בחוות ״גינוסר״ מגדלים בננות. יש בחווה 4 חלקות מסוג א, 6 חלקות מסוג ב, ו-28 עובדים. כל העובדים זהים, והחווה מקצה אותם כך שהתפוקה הכוללת תהיה הגדולה ביותר. בטבלה: התפוקה הכוללת של <b>חלקה אחת</b> (TP), בארגזים ביום, לפי מספר העובדים בה.<table class=\"tb\"><thead><tr><th>עובדים בחלקה</th><th><span class=\"m\">1</span></th><th><span class=\"m\">2</span></th><th><span class=\"m\">3</span></th><th><span class=\"m\">4</span></th><th><span class=\"m\">5</span></th></tr></thead><tbody><tr><td>TP של חלקה א</td><td><span class=\"m\">30</span></td><td><span class=\"m\">54</span></td><td><span class=\"m\">72</span></td><td><span class=\"m\">84</span></td><td><span class=\"m\">90</span></td></tr><tr><td>TP של חלקה ב</td><td><span class=\"m\">20</span></td><td><span class=\"m\">36</span></td><td><span class=\"m\">47</span></td><td><span class=\"m\">56</span></td><td><span class=\"m\">60</span></td></tr></tbody></table>", "note": "שאלות 7.17 ו-7.18 עוסקות בעקומת התמורה המשותפת של ״זוהר״ ו״שקמה״. שאלות 7.19 עד 7.26 עוסקות בחוות ״גינוסר״.", "q": [{"id": "7.17", "stem": "״זוהר״ ו״שקמה״ מתאחדות למשק אחד. היכן נשברת עקומת התמורה המשותפת?", "opts": ["<span class=\"m\">(200, 300)</span>", "<span class=\"m\">(600, 400)</span>", "<span class=\"m\">(600, 300)</span>", "<span class=\"m\">(0, 700)</span>", "<span class=\"m\">(800, 0)</span>"]}, {"id": "7.18", "stem": "המשק המאוחד רוצה לייצר 700 חולצות. כמה מכנסיים הוא יכול לייצר, לכל היותר?", "opts": ["<span class=\"m\">350</span>", "<span class=\"m\">400</span>", "<span class=\"m\">50</span>", "<span class=\"m\">200</span>", "<span class=\"m\">300</span>"]}, {"id": "7.19", "stem": "מהי התפוקה השולית של העובד הרביעי בחלקה א?", "opts": ["<span class=\"m\">12</span>", "<span class=\"m\">84</span>", "<span class=\"m\">21</span>", "<span class=\"m\">18</span>", "<span class=\"m\">9</span>"]}, {"id": "7.20", "stem": "מהי התפוקה הכוללת המרבית של החווה עם 28 העובדים?", "opts": ["<span class=\"m\">512</span>", "<span class=\"m\">548</span>", "<span class=\"m\">574</span>", "<span class=\"m\">336</span>", "<span class=\"m\">552</span>"]}, {"id": "7.21", "stem": "מהי התפוקה השולית של עובד בחווה?", "opts": ["<span class=\"m\">19.7</span>", "<span class=\"m\">30</span>", "<span class=\"m\">12</span>", "<span class=\"m\">11</span>", "<span class=\"m\">9</span>"]}, {"id": "7.22", "stem": "חלקה א אחת נהרסת בסערה. העובדים שלה נשארים בחווה ועוברים למקום הטוב ביותר. בכמה ארגזים תרד התפוקה?", "opts": ["<span class=\"m\">84</span>", "<span class=\"m\">60</span>", "<span class=\"m\">48</span>", "<span class=\"m\">40</span>", "<span class=\"m\">44</span>"]}, {"id": "7.23", "stem": "בהקצאה היעילה, כמה עובדים עובדים בסך הכול בחלקות מסוג ב?", "opts": ["<span class=\"m\">16</span>", "<span class=\"m\">6</span>", "<span class=\"m\">18</span>", "<span class=\"m\">24</span>", "<span class=\"m\">12</span>"]}, {"id": "7.24", "stem": "שני עובדים חדשים מצטרפים לחווה, ויש בה 30 עובדים. מהי התפוקה הכוללת המרבית?", "opts": ["<span class=\"m\">576</span>", "<span class=\"m\">574</span>", "<span class=\"m\">564</span>", "<span class=\"m\">552</span>", "<span class=\"m\">584</span>"]}, {"id": "7.25", "stem": "חלקה ב אחת נהרסת. העובדים שלה נשארים בחווה ועוברים למקום הטוב ביותר. בכמה ארגזים תרד התפוקה?", "opts": ["<span class=\"m\">14</span>", "<span class=\"m\">36</span>", "<span class=\"m\">22</span>", "<span class=\"m\">24</span>", "<span class=\"m\">12</span>"]}, {"id": "7.26", "stem": "כמה עובדים צריכים להיות בחווה כדי שבהקצאה היעילה יעבדו 3 עובדים בכל חלקה ב?", "opts": ["<span class=\"m\">30</span>", "<span class=\"m\">32</span>", "<span class=\"m\">34</span>", "<span class=\"m\">40</span>", "<span class=\"m\">18</span>"]}]};
 
 /* ---------- mcq7: the lesson 7 submission assignment 7.17 to 7.26 (stems and options; full solutions in the PDF) ---------- */
 (function () {
@@ -4262,9 +4262,9 @@ slide({
         ctx.static ? null : h('div', { style: 'margin-top:5px' }, h('a.btn', { href: '../../materials/lesson7-mcq.pdf?v=20261208', target: '_blank', rel: 'noopener' }, 'המטלה עם הפתרונות (PDF)'))),
       h('div.card.l3-q', h('b', 'חלק א, שאלות 7.17 ו-7.18. '), h('span', { html: S.story1 })),
       h('div.card.l3-q', h('b', 'חלק ב, שאלות 7.19 עד 7.26. '), h('span', { html: S.story2 }))));
-    const g = h('div.m7g', { style: ctx.static ? '' : 'zoom:.94' });
+    const g = h('div.m7g', { style: ctx.static ? '' : 'zoom:.9' });
     /* every question points to the slide that teaches it */
-    const WH = { '7.17': ['jg3', 'נקודת השבר'], '7.18': ['jg5', 'משוואת הקטע'], '7.19': ['ag2', 'תפוקה שולית'], '7.20': ['a2', 'טבלת ההקצאה'], '7.21': ['a3', 'MP של עובד'], '7.22': ['a4', 'MP של חלקה'], '7.23': ['w1', 'שכר'], '7.24': ['w2', 'רווח של בעל חלקה'], '7.25': ['w3', 'שכר מינימום'], '7.26': ['v2', 'כמה עובדים להעסיק'] };
+    const WH = { '7.17': ['jg3', 'נקודת השבר'], '7.18': ['jg5', 'משוואת הקטע'], '7.19': ['ag2', 'תפוקה שולית'], '7.20': ['a2', 'טבלת ההקצאה'], '7.21': ['a3', 'MP של עובד'], '7.22': ['a4', 'MP של חלקה'], '7.23': ['a2', 'טבלת ההקצאה'], '7.24': ['eu3', 'מרגל נוסף מצטרף'], '7.25': ['eu4', 'חלקה שנעלמת'], '7.26': ['st1', 'טווח עובדים ליד כל MP'] };
     S.q.forEach((q, k) => { const w = WH[q.id]; g.appendChild(h('div.m7q' + (k < 2 ? '.p1' : ''), h('div', h('span.qn', q.id), h('span', { html: q.stem }), w && !ctx.static ? h('span.slgo', { role: 'button', tabindex: 0, style: 'margin-right:8px;font-size:12.5px', onclick: ev => { ev.stopPropagation(); Deck.go(w[0]); } }, 'ההסבר: ' + w[1]) : null), h('ol', q.opts.map((o, i) => h('li', h('b', 'אבגדה'[i] + '.'), h('span', { html: o })))))); });
     root.appendChild(g);
   }
@@ -4322,10 +4322,10 @@ slide({
     root.appendChild(h('div.t6map', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
       h('div.card.l2-subm', h('h3', '📮 שתי מטלות להגשה'), h('div', { html: '<b>עד 15.12.2026:</b> מטלה 6, סחר בינלאומי, 6.16 עד 6.25. שאלה 6.24 עוסקת בעקומה המשותפת, שלמדנו היום. מי שטבלת הסחר עדיין לא מסתדרת לו: נספח ״לאט לאט״ בסוף המצגת.<br><b>עד 22.12.2026:</b> מטלה 7, עקומה משותפת והקצאה יעילה, 7.17 עד 7.26.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' }),
         h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('mcq7', 'מטלה 7'), ctx.static ? null : h('a.lk6', { href: '../../materials/lesson7-mcq.pdf?v=20261208', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'מטלה 7 עם הפתרונות (PDF)'))),
-      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'ארבעה תרגילים בהקלדה, שלושה גיליונות חיים ושתים עשרה שאלות אמריקאיות. בכל אחד מהם הפתרון נפתח צעד אחר צעד.' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('tx1', 'בהקלדה: טבלת סחר'), go('jx1', 'בהקלדה: עקומה משותפת'), go('ax1', 'בהקלדה: הקצאה'), go('r3', 'גיליון: טבלת סחר'), go('a5', 'גיליון: הקצאה'), go('v3', 'גיליון: שכר ורווח'), go('j3', 'שאלות: עקומה משותפת'), go('q7a', 'שאלות: הקצאה'), go('q7b', 'שאלות: שכר'))),
-      h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'כל עובד הולך למקום שבו הוא מוסיף הכי הרבה, וכולם מקבלים את מה שמוסיף העובד האחרון.' }), h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('arul', 'סיכום כללים: הקצאה יעילה'), go('sum7', 'כל הכללים של השיעור'))),
-      h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div', { html: 'הנושא הבא במחברת: עקומת היצע ופונקציית ייצור.' }))));
+      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'ארבעה תרגילים בהקלדה, שני גיליונות חיים ושמונה שאלות אמריקאיות. בכל אחד מהם הפתרון נפתח צעד אחר צעד.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('tx1', 'בהקלדה: טבלת סחר'), go('jx1', 'בהקלדה: עקומה משותפת'), go('ax1', 'בהקלדה: הקצאה'), go('eu5', 'בהקלדה: 40 מרגלים'), go('r3', 'גיליון: טבלת סחר'), go('a5', 'גיליון: הקצאה'), go('st1', '״שיטים״ על הלוח'), go('j3', 'שאלות: עקומה משותפת'), go('q7a', 'שאלות: הקצאה'))),
+      h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'כל עובד הולך למקום הפנוי שבו הוא מוסיף הכי הרבה. העובד האחרון קובע את התפוקה השולית של עובד.' }), h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('arul', 'סיכום כללים: הקצאה יעילה'), go('sum7', 'כל הכללים של השיעור'))),
+      h('div.card.ac', h('h3', '🧭 בשיעור הבא, 15.12.2026'), h('div', { html: 'שכר ורווח: השכר שווה לערך התפוקה השולית של העובד האחרון, רווח של בעל חלקה, שכר מינימום ושני מוצרים. הגענו עד שקף 26, ולכן החלק הזה עבר למצגת של שיעור 8.' }), ctx.static ? null : h('div', { style: 'margin-top:6px' }, h('a.lk6', { href: '../lecture-8/animated.html?v=20261208', target: '_blank', rel: 'noopener', style: 'font-weight:700' }, 'למצגת של שיעור 8')))));
   }
 });
 
@@ -5748,7 +5748,7 @@ const G7 = (() => {
         ['I', 'שלב 2: הקצאה יעילה', 'כל עובד למקום הפנוי שבו ה-MP הגבוה ביותר. כמה נכנסים בכל שורה: הנמוך מבין מספר החלקות והעובדים שנשארו.', '״עין גדי״, ' + m('45') + ' עובדים: ' + m('730') + ' ארגזים.', 'a2', 'לטבלת ההקצאה'],
         ['C', 'שלב 3: MP של עובד', 'ה-MP בשורה האחרונה של טבלת ההקצאה. זו הירידה בתפוקה אם עובד אחד עוזב.', '״עין גדי״: ' + m('10') + ' ארגזים.', 'a3', 'ל-MP של עובד'],
         ['E', 'שלב 4: MP של חלקה', 'מפחיתים את ה-TP של החלקה, ומוסיפים את מה שהעובדים שלה מייצרים במקומות הפנויים הטובים ביותר. בערך מוחלט.', 'חלקה ב: ' + m('−36 + 2 × 10 = −16') + ', כלומר ' + m('16') + '.', 'a4', 'ל-MP של חלקה'],
-        ['N', 'שכר ורווח', 'שכר = MP של העובד האחרון × מחיר. רווח של בעל חלקה: הכנסות פחות שכר. מעסיקים עובד כל עוד הוא מכניס לפחות את שכרו.', m('10 × 5 = 50') + ' ש״ח. חלקה ב: ' + m('180 − 100 = 80') + ' ש״ח.', 'w1', 'לשכר']];
+        ['N', 'על הלוח: טבלה אחת לכל התרגיל', 'עמודות TP ו-MP זו ליד זו. ליד כל MP כותבים את טווח העובדים שקיבלו אותו, מהגבוה לנמוך. חלקה שנעלמת: מקיפים את המקומות שלה.', '״שיטים״: ' + m('835') + ' יחידות, MP של עובד ' + m('7') + ', של חלקה ב ' + m('22') + '.', 'st1', 'לפתרון על הלוח']];
       const g = h('div.g7sum');
       C.forEach((c, i) => {
         const el = card(c[0], c[1], c[2] + '<div class="ex">' + c[3] + '</div>', [go(ctx, c[4], c[5])]);
@@ -5759,13 +5759,262 @@ const G7 = (() => {
   });
 })();
 
+/* ===== lesson 7, what was done in class after slide 26 (08.12.2026). Shay taught up to slide 26 (a5, the ״שיטים״ sheet),
+   solved it on the board, and then wrote a new exercise in Excel: spies in Europe and America. These slides follow his board:
+   one table with TP and MP side by side, the range of workers written beside every MP, the plot that disappears circled,
+   ״אובדן תפוקה ברוטו״ and then the move of its workers to the best free places.
+   st1: ״שיטים״ on the board. eu0 to eu4: the spies exercise in four stages. eu5: the same exercise with 40 spies, typed. ===== */
+(function () {
+  const { S7, cap } = G7;
+  const { Q, A, N, two, live, ask, askChain, fv } = SLW;
+  const st = document.createElement('style');
+  st.textContent = `
+  table.g7bd{border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(22,33,58,.08);font-size:19px;width:100%}
+  table.g7bd th{background:var(--ink);color:#fff;padding:6px 8px;font-size:15.5px;line-height:1.25;text-align:center}
+  table.g7bd td{text-align:center;padding:3px 6px;border-top:1.5px solid #e3e7f0;height:46px;position:relative;transition:background .3s}
+  table.g7bd td.k{font-weight:800;color:var(--ink2);background:#f6f7fb}
+  table.g7bd td.ea{background:#fff4e0}table.g7bd td.am{background:#e8f7ec}
+  table.g7bd td b{font-size:21px;font-weight:900}
+  table.g7bd td .rg{display:block;font-size:13.5px;font-weight:800;color:#1d4ed8;line-height:1.1;min-height:15px}
+  table.g7bd td.hid b,table.g7bd td.hid .rg{visibility:hidden}
+  table.g7bd td.used{background:#dbeafe}
+  table.g7bd td.now{box-shadow:inset 0 0 0 3px #f0b429}
+  table.g7bd td.last{box-shadow:inset 0 0 0 3px #111}
+  table.g7bd td.circ{box-shadow:inset 0 0 0 3.5px #dc2626;background:#fee2e2}
+  table.g7bd td.mv{box-shadow:inset 0 0 0 3.5px #16a34a;background:#dcfce7}
+  table.g7bd td.free .rg{color:#15803d}
+  .g7now{display:grid}.g7now > div{grid-area:1/1;visibility:hidden}.g7now > div.on{visibility:visible}
+  .g7now{background:#fffbea;border:1.5px solid #e5b93c;border-right:7px solid #e5b93c;border-radius:12px;padding:7px 14px;font-size:18px;line-height:1.45;min-height:58px}
+  .g7res{display:flex;flex-direction:column;gap:7px}
+  .g7res .sla{font-size:18px}
+  `;
+  document.head.appendChild(st);
+
+  /* a board table: rows = workers in a plot; cols = [{h, v, cls}]; each cell holds a value and a small line under it (range or sum) */
+  function board(rowHead, cols, n) {
+    const cell = cols.map(() => []);
+    const T = h('table.g7bd', h('thead', h('tr', h('th', rowHead), cols.map(c => h('th', { html: c.h })))));
+    const tb = h('tbody'); T.appendChild(tb);
+    for (let r = 0; r < n; r++) {
+      const tr = h('tr', h('td.k', String(r + 1)));
+      cols.forEach((c, ci) => { const v = c.v[r], td = h('td.' + (c.cls || 'x'), h('b', { html: v === undefined ? '' : m(String(v).replace('-', '−')) }), h('span.rg', '')); cell[ci][r] = td; tr.appendChild(td); });
+      tb.appendChild(tr);
+    }
+    return {
+      T,
+      /* st: {hide: [ci...], rg: {'ci,r': text}, cls: {'ci,r': 'used now'}} */
+      set(s) {
+        cell.forEach((col, ci) => col.forEach((td, r) => {
+          td.className = (cols[ci].cls || 'x') + ((s.hide || []).includes(ci) ? ' hid' : '');
+          const key = ci + ',' + r; td.querySelector('.rg').innerHTML = (s.rg || {})[key] || '';
+          ((s.cls || {})[key] || '').split(' ').forEach(c => c && td.classList.add(c));
+        }));
+      }
+    };
+  }
+  /* the step text: every text sits in the same grid cell, so the box keeps the height of the longest one and the slide does not grow */
+  function nowBox(T) { const kids = T.map(t => h('div', { html: t })); return { el: h('div.g7now', kids), set(k) { kids.forEach((d, i) => d.classList.toggle('on', i === k)); } }; }
+  const KICK = 'תחנה 3: הקצאה יעילה · מה עשינו בכיתה';
+
+  /* ---------- st1: ״שיטים״, solved on the board ---------- */
+  const SA = [15, 27, 37, 44, 49, 51, 52], SB = [20, 35, 43, 48, 50, 50, 49];
+  const dM = t => t.map((v, i) => i ? v - t[i - 1] : v);
+  const MA = dM(SA), MB = dM(SB);   /* 15, 12, 10, 7, 5, 2, 1 and 20, 15, 8, 5, 2, 0, −1 */
+  S7({
+    id: 'st1', kick: KICK, kc: 'y', title: '״שיטים״ על הלוח: טבלה אחת, וטווח עובדים ליד כל MP', steps: 10,
+    build(root, ctx) {
+      const B = board('עובד בחלקה', [{ h: 'TP<br>חלקה א', v: SA }, { h: 'TP<br>חלקה ב', v: SB }, { h: 'MP<br>חלקה א', v: MA, cls: 'ea' }, { h: 'MP<br>חלקה ב', v: MB, cls: 'am' }], 7);
+      const now = {};
+      const TXT = [
+        '<b>הנתונים:</b> ' + m('10') + ' חלקות א, ' + m('10') + ' חלקות ב, ' + m('65') + ' עובדים. כך כתבנו את הפתרון על הלוח, בטבלה אחת.',
+        '<b>שלב 1:</b> ליד עמודות ה-TP כותבים את עמודות ה-MP: TP עם העובד, פחות TP בלי העובד. לדוגמה בחלקה ב: ' + m('35 − 20 = 15') + '.',
+        '<b>שלב 2, מהגבוה לנמוך:</b> הגבוה ביותר הוא ' + m('20') + ', עובד ראשון בחלקה ב. יש ' + m('10') + ' חלקות ב, ולכן כותבים לידו: עובדים 1 עד 10.',
+        'אחריו שני מקומות של ' + m('15') + ': מקום 2 בחלקה ב, עובדים 11 עד 20, ומקום 1 בחלקה א, עובדים 21 עד 30. כשיש תיקו, הסדר ביניהם לא משנה את התוצאה.',
+        m('12') + ' (מקום 2 בחלקה א): עובדים 31 עד 40. ' + m('10') + ' (מקום 3 בחלקה א): עובדים 41 עד 50.',
+        m('8') + ' (מקום 3 בחלקה ב): עובדים 51 עד 60. ' + m('8') + ' גבוה מ-' + m('7') + ', ולכן הוא קודם.',
+        m('7') + ' (מקום 4 בחלקה א): נשארו ' + m('65 − 60 = 5') + ' עובדים, ויש ' + m('10') + ' מקומות כאלה. הנמוך מבין: ' + m('5') + '. עובדים 61 עד 65.',
+        '<b>סך התפוקה:</b> כל MP כפול מספר העובדים שקיבלו אותו, כמו שכתבנו על הלוח.',
+        '<b>שלב 3:</b> העובד האחרון, ה-65, יושב במקום 4 בחלקה א ומוסיף ' + m('7') + '.',
+        '<b>שלב 4, חלקה ב נעלמת:</b> מקיפים את המקומות התפוסים שלה. זה <b>אובדן התפוקה ברוטו</b>: ' + m('20 + 15 + 8 = 43') + ', בדיוק ה-TP של חלקה ב עם ' + m('3') + ' עובדים.',
+        '<b>העברת העובדים:</b> ' + m('3') + ' העובדים של החלקה עוברים למקום 4 בחלקה א. תפוסים בו ' + m('5') + ' מתוך ' + m('10') + ', ולכן יש מקום לשלושתם.'];
+      const res = h('div.g7res',
+        rv(h('div.sla.f', { style: fv('I'), html: '<b>סך התפוקה:</b><br>' + m('20 × 10 + 15 × 10 + 15 × 10 + 12 × 10') + '<br>' + m('+ 10 × 10 + 8 × 10 + 7 × 5 = 835') }), 7),
+        rv(h('div.sla.f', { style: fv('C'), html: '<b>התפוקה השולית של עובד:</b> ' + m('7') + '. עובד אחד עוזב: ' + m('835 − 7 = 828') + '.' }), 8),
+        rv(h('div.sla.f', { style: fv('E'), html: '<b>התפוקה השולית של חלקה ב:</b> ' + m('−43 + 3 × 7 = −43 + 21 = −22') + '. בערך מוחלט: ' + m('22') + '.' }), 10));
+      const NB = nowBox(TXT);
+      root.appendChild(two([B.T, cap('כחול: מקום תפוס, עם טווח העובדים שקיבלו אותו. אדום: המקומות של חלקה ב שנעלמת. ירוק: לאן עוברים העובדים שלה.')], [NB.el, res], true));
+      const RG = [[1, 3, 0, '1 עד 10'], [2, 3, 1, '11 עד 20'], [2, 2, 0, '21 עד 30'], [3, 2, 1, '31 עד 40'], [3, 2, 2, '41 עד 50'], [4, 3, 2, '51 עד 60'], [5, 2, 3, '61 עד 65']];
+      live(ctx, 10, k => {
+        const s = { hide: k < 1 ? [2, 3] : [], rg: {}, cls: {} };
+        if (k >= 1 && k < 2) [0, 1].forEach(r => { s.rg['3,' + r] = m(r ? '35 − 20' : 'TP(1)'); });
+        RG.forEach(([kk, ci, r, t]) => { if (k >= kk + 1) { s.rg[ci + ',' + r] = t; s.cls[ci + ',' + r] = 'used' + (k === kk + 1 ? ' now' : ''); } });
+        if (k >= 8) s.cls['2,3'] = 'used last';
+        if (k >= 9) [0, 1, 2].forEach(r => { s.cls['3,' + r] = 'circ'; });
+        if (k >= 10) { s.cls['2,3'] = 'mv'; s.rg['2,3'] = '61 עד 65, ועוד 3 מחלקה ב'; }
+        B.set(s); NB.set(Math.min(k, 10));
+      });
+    }
+  });
+
+  /* ---------- the spies exercise (Shay's Excel, written in class) ---------- */
+  const EU = [20, 35, 42, 44, 45, 45], AM = [22, 28, 33, 37, 40, 41];
+  const ME = dM(EU), MAm = dM(AM);   /* 20, 15, 7, 2, 1, 0 and 22, 6, 5, 4, 3, 1 */
+  const data = () => h('div.sld', { html: '<b>הנתונים:</b> ' + m('8') + ' מדינות באירופה, ' + m('7') + ' מדינות באמריקה, ' + m('43') + ' מרגלים. בטבלה: מספר הריגולים במדינה <b>אחת</b>, לפי מספר המרגלים בה.' });
+  const KE = 'תחנה 3: הקצאה יעילה · התרגיל מהכיתה';
+
+  S7({
+    id: 'eu0', kick: KE, kc: 'y', title: 'תרגיל מהכיתה: מרגלים באירופה ובאמריקה', steps: 5,
+    build(root, ctx) {
+      const B = board('מרגלים במדינה', [{ h: 'ריגולים<br>במדינה באירופה', v: EU, cls: 'ea' }, { h: 'ריגולים<br>במדינה באמריקה', v: AM, cls: 'am' }], 6); B.set({});
+      root.appendChild(two([
+        Q('סוכנות ביון מציבה ' + m('43') + ' מרגלים: ' + m('8') + ' מדינות באירופה ו-' + m('7') + ' מדינות באמריקה. כל המרגלים זהים.'),
+        h('div.sla', { style: fv('N'), html: '<b>נדרש:</b><br><b>א.</b> המטרה: מספר ריגולים כולל מרבי. מהו מספר הריגולים?<br><b>ב.</b> מהי התפוקה השולית של מרגל?<br><b>ג.</b> מהי התפוקה השולית של מדינה באירופה?' }),
+        N(5, '<b>זה בדיוק התרגיל של ״שיטים״, בסיפור אחר.</b> אותם ארבעה שלבים: MP, הקצאה, MP של עובד, MP של חלקה.')
+      ], [B.T, cap('כמו TP של חלקה: כמה ריגולים מייצרת מדינה אחת, עם 1 עד 6 מרגלים.'),
+        G7.rules(['בתרגיל', 'בשפת השיעור', 'בנתונים', 'במילים של השיעור'], [
+          ['I', 'מרגל', 'עובד', m('43') + ' מרגלים', m('43') + ' עובדים'],
+          ['P', 'מדינה', 'חלקה', 'אירופה = סוג א, אמריקה = סוג ב', m('8') + ' ו-' + m('7') + ' חלקות'],
+          ['C', 'ריגולים', 'תפוקה', 'המספרים בטבלה', 'TP של חלקה אחת'],
+          ['E', 'מדינה באירופה', 'חלקה מסוג א', 'שאלה ג', 'MP של חלקה']])], true));
+    }
+  });
+
+  S7({
+    id: 'eu1', kick: KE + ' · שלב 1', kc: 'y', title: 'שלב 1: כמה מוסיף כל מרגל?', steps: 4,
+    build(root, ctx) {
+      const B = board('מרגלים במדינה', [{ h: 'TP<br>אירופה', v: EU }, { h: 'TP<br>אמריקה', v: AM }, { h: 'MP<br>אירופה', v: ME, cls: 'ea' }, { h: 'MP<br>אמריקה', v: MAm, cls: 'am' }], 6);
+      const chk = askChain(ctx, [ask(ctx, { q: '<b>בדקו את עצמכם:</b> כמה ריגולים מוסיף המרגל השלישי במדינה באמריקה?', unit: 'ריגולים', ans: 5,
+        ok: 'TP עם המרגל השלישי, פחות TP בלי: 33 − 28 = 5.', wrong: { 33: '33 הוא סך הריגולים של שלושה מרגלים. התפוקה השולית היא מה שהשלישי הוסיף.', 11: 'זה הממוצע, 33 / 3. התפוקה השולית היא הפרש בין שתי שורות.', 6: '6 הוסיף המרגל השני: 28 − 22. השלישי: 33 − 28.' },
+        hint: 'מחסרים: TP של 3 מרגלים פחות TP של 2 מרגלים.' })]);
+      root.appendChild(two([data(),
+        A(1, '<b>המרגל הראשון באירופה:</b> בלעדיו ' + m('0') + ', איתו ' + m('20') + '. ' + m('MP = TP(1) = 20') + '.', 'P'),
+        A(2, '<b>כל השאר באירופה:</b> TP עם המרגל, פחות TP בלי. ' + m('35 − 20 = 15') + ', ' + m('42 − 35 = 7') + ', ' + m('44 − 42 = 2') + ', ' + m('45 − 44 = 1') + ', ' + m('45 − 45 = 0') + '.', 'P'),
+        A(3, '<b>אמריקה, באותה דרך:</b> ' + m('22') + ', ' + m('28 − 22 = 6') + ', ' + m('33 − 28 = 5') + ', ' + m('4') + ', ' + m('3') + ', ' + m('1') + '.', 'I'),
+        A(4, '<b>מה רואים:</b> כל מרגל נוסף באותה מדינה מוסיף פחות מהקודם: <b>תפוקה שולית פוחתת</b>. המרגל השישי באירופה לא מוסיף דבר.', 'C')
+      ], [B.T, ...chk], true));
+      live(ctx, 4, k => {
+        const s = { hide: [], rg: {}, cls: {} };
+        if (k < 1) s.hide = [2, 3];
+        ME.forEach((v, r) => { if (k < (r ? 2 : 1)) s.cls['2,' + r] = 'hid'; else if (r) s.rg['2,' + r] = m(EU[r] + ' − ' + EU[r - 1]); else s.rg['2,0'] = m('TP(1)'); });
+        MAm.forEach((v, r) => { if (k < 3) s.cls['3,' + r] = 'hid'; else if (r) s.rg['3,' + r] = m(AM[r] + ' − ' + AM[r - 1]); else s.rg['3,0'] = m('TP(1)'); });
+        if (k >= 1 && k < 3) s.hide = [3];
+        B.set(s);
+      });
+    }
+  });
+
+  /* allocation of the 43 spies, in the board's order */
+  const GR = [[1, 0, 7, 22, 'אמריקה', 1, '1 עד 7'], [0, 0, 8, 20, 'אירופה', 1, '8 עד 15'], [0, 1, 8, 15, 'אירופה', 2, '16 עד 23'], [0, 2, 8, 7, 'אירופה', 3, '24 עד 31'], [1, 1, 7, 6, 'אמריקה', 2, '32 עד 38'], [1, 2, 5, 5, 'אמריקה', 3, '39 עד 43']];
+  S7({
+    id: 'eu2', kick: KE + ' · שלב 2', kc: 'y', title: 'שלב 2: מושיבים את 43 המרגלים, קבוצה אחר קבוצה', steps: 8,
+    build(root, ctx) {
+      const B = board('מרגל במדינה', [{ h: 'MP<br>אירופה', v: ME, cls: 'ea' }, { h: 'MP<br>אמריקה', v: MAm, cls: 'am' }], 6);
+      const now = {};
+      const rows = GR.map(g => h('tr', h('td', g[6]), h('td', { html: m(String(g[2])) }), h('td', g[4] + ', מקום ' + g[5]), h('td', { html: m(String(g[3])) }), h('td', { html: m(g[2] + ' × ' + g[3] + ' = ' + g[2] * g[3]) })));
+      const sum = h('tr.best', h('td', 'סך הכול'), h('td', { html: m('43') }), h('td', ''), h('td', ''), h('td', { html: '<b>' + m('557') + '</b>' }));
+      const T = h('table.slcv', h('thead', h('tr', ['מרגלים', 'כמה', 'איפה', 'MP', 'ריגולים'].map(t => h('th', t)))), h('tbody', rows, sum));
+      const TXT = ['<b>הכלל:</b> כל מרגל הולך למקום הפנוי עם ה-MP הגבוה ביותר. כמה נכנסים בכל קבוצה: הנמוך מבין מספר המדינות ומספר המרגלים שנשארו.',
+        'הגבוה ביותר: ' + m('22') + ', מרגל ראשון באמריקה. יש ' + m('7') + ' מדינות באמריקה, ולכן ' + m('7') + ' מרגלים: 1 עד 7.',
+        'הבא: ' + m('20') + ', מרגל ראשון באירופה. ' + m('8') + ' מדינות: מרגלים 8 עד 15.',
+        'הבא: ' + m('15') + ', מרגל שני באירופה. ' + m('15') + ' גבוה מ-' + m('6') + ' (מרגל שני באמריקה). מרגלים 16 עד 23.',
+        'הבא: ' + m('7') + ', מרגל שלישי באירופה. ' + m('7') + ' עדיין גבוה מ-' + m('6') + '. מרגלים 24 עד 31.',
+        'עכשיו ' + m('6') + ', מרגל שני באמריקה, גבוה מ-' + m('2') + ' (מרגל רביעי באירופה). ' + m('7') + ' מדינות: מרגלים 32 עד 38.',
+        'נשארו ' + m('43 − 38 = 5') + ' מרגלים. המקום הבא: ' + m('5') + ', מרגל שלישי באמריקה. יש ' + m('7') + ' מקומות כאלה, ונכנסים רק ' + m('5') + ': מרגלים 39 עד 43.',
+        '<b>א. סך הריגולים:</b> ' + m('154 + 160 + 120 + 56 + 42 + 25 = 557') + '.',
+        '<b>בדיקה מה-TP:</b> בכל מדינה באירופה ' + m('3') + ' מרגלים, ' + m('42') + ' ריגולים. באמריקה ' + m('5') + ' מדינות עם ' + m('3') + ' מרגלים (' + m('33') + ') ו-' + m('2') + ' מדינות עם ' + m('2') + ' (' + m('28') + '). ' + m('8 × 42 + 5 × 33 + 2 × 28 = 336 + 165 + 56 = 557') + '.'];
+      const NB = nowBox(TXT);
+      root.appendChild(two([data(), NB.el, T], [B.T, cap('כמו על הלוח: ליד כל MP כותבים את טווח המרגלים שקיבלו אותו.')], false));
+      live(ctx, 8, k => {
+        const s = { rg: {}, cls: {} };
+        GR.forEach((g, i) => { if (k >= i + 1) { s.rg[g[0] + ',' + g[1]] = g[6]; s.cls[g[0] + ',' + g[1]] = 'used' + (k === i + 1 ? ' now' : ''); } });
+        if (k >= 6) { s.rg['1,2'] = '39 עד 43 · 2 פנויים'; }
+        B.set(s); NB.set(k);
+        rows.forEach((r, i) => { r.style.visibility = k >= i + 1 ? '' : 'hidden'; }); sum.style.visibility = k >= 7 ? '' : 'hidden';
+      });
+    }
+  });
+
+  S7({
+    id: 'eu3', kick: KE + ' · שלב 3', kc: 'y', title: 'שלב 3: התפוקה השולית של מרגל', steps: 4,
+    build(root, ctx) {
+      const B = board('מרגל במדינה', [{ h: 'MP<br>אירופה', v: ME, cls: 'ea' }, { h: 'MP<br>אמריקה', v: MAm, cls: 'am' }], 6);
+      const chk = askChain(ctx, [ask(ctx, { q: '<b>בדקו את עצמכם:</b> שני מרגלים נוספים מצטרפים, ויש ' + m('45') + '. כמה ריגולים יהיו?', unit: 'ריגולים', ans: 567,
+        ok: 'יש עוד 2 מקומות פנויים של 5, מרגל שלישי באמריקה: 557 + 2 × 5 = 567.', wrong: { 566: 'שני המרגלים נכנסים למקום של 5: נשארו 2 מקומות כאלה. 557 + 5 + 5 = 567.', 561: 'רק אחרי שכל 7 המקומות של 5 מלאים מגיעים ל-4. נשארו 2 מקומות של 5.', 559: 'המרגל הנוסף מוסיף 5, ולא 1.' },
+        hint: 'כמה מקומות של 5 עוד פנויים באמריקה? 7 מקומות, 5 תפוסים.' })]);
+      root.appendChild(two([data(),
+        A(1, '<b>ב. המרגל האחרון,</b> ה-43, יושב במקום 3 באמריקה ומוסיף ' + m('5') + '. זו התפוקה השולית של מרגל.', 'C'),
+        A(2, '<b>מרגל אחד עוזב:</b> עוזב מי שמוסיף הכי פחות. ' + m('557 − 5 = 552') + ' ריגולים.', 'C'),
+        A(3, '<b>לא ממוצע:</b> ' + m('557 / 43 ≈ 13') + ' הוא הממוצע למרגל. התפוקה השולית היא מה שמוסיף האחרון.', 'E'),
+        A(4, '<b>מרגל אחד מצטרף:</b> במקום 3 באמריקה יש ' + m('7') + ' מקומות ותפוסים ' + m('5') + '. יש מקום פנוי של ' + m('5') + ': ' + m('557 + 5 = 562') + '.', 'I')
+      ], [B.T, ...chk], true));
+      live(ctx, 4, k => {
+        const s = { rg: {}, cls: {} };
+        GR.forEach(g => { s.rg[g[0] + ',' + g[1]] = g[6]; s.cls[g[0] + ',' + g[1]] = 'used'; });
+        if (k >= 1) s.cls['1,2'] = 'used last';
+        if (k >= 4) { s.rg['1,2'] = '39 עד 43 · 2 פנויים'; s.cls['1,2'] = 'used last free'; }
+        B.set(s);
+      });
+    }
+  });
+
+  S7({
+    id: 'eu4', kick: KE + ' · שלב 4', kc: 'y', title: 'שלב 4: מדינה באירופה נעלמת. כמה ריגולים הולכים לאיבוד?', steps: 7,
+    build(root, ctx) {
+      const PL = [{ name: 'המדינה באירופה', cls: 'ta', mp: [20, 15, 7, 2] }, { name: 'מדינה באמריקה', cls: 'tb', mp: [22, 6, 5, 4] }, { name: 'עוד מדינה באמריקה', cls: 'tb', mp: [22, 6, 5, 4] }];
+      const G = G7.seats(PL, 4);
+      const tot = rv(h('div.g7tot', { html: 'השינוי: ' + m('−42 + 5 + 5 + 4 = −28') + ' ריגולים' }), 6);
+      root.appendChild(two([data(),
+        A(1, '<b>מה שואלים:</b> מדינה אחת באירופה נעלמת. שלושת המרגלים שלה נשארים בסוכנות, ועוברים למקומות הפנויים הטובים ביותר.', 'N'),
+        A(2, '<b>אובדן הריגולים ברוטו:</b> מה שהמדינה ייצרה עם ' + m('3') + ' מרגלים: ' + m('20 + 15 + 7 = 42') + '. זה ה-TP שלה.', 'E'),
+        A(3, '<b>איפה יש מקום פנוי?</b> במקום 3 באמריקה יש ' + m('7') + ' מקומות ותפוסים ' + m('5') + '. נשארו ' + m('2') + ' מקומות של ' + m('5') + ', בשתי מדינות שיש בהן ' + m('2') + ' מרגלים.', 'I'),
+        A(4, '<b>שני מרגלים</b> עוברים לשני המקומות האלה: ' + m('5 + 5 = 10') + '.', 'I'),
+        A(5, '<b>המרגל השלישי:</b> המקום הטוב ביותר שנשאר הוא מקום 4 באמריקה (' + m('4') + '), טוב יותר ממקום 4 באירופה (' + m('2') + '). הוא מוסיף ' + m('4') + '.', 'I'),
+        A(6, '<b>ג. התפוקה השולית של מדינה באירופה:</b> ' + m('−42 + 14 = −28') + '. בערך מוחלט: ' + m('28') + ' ריגולים.', 'C'),
+        N(7, '<b>שתי טעויות:</b> לענות ' + m('42') + ' ולשכוח שהמרגלים ממשיכים לרגל. לענות ' + m('42 − 15 = 27') + ', כאילו יש שלושה מקומות פנויים של ' + m('5') + '.')
+      ], [G.el, cap('מקום נפתח רק אחרי שהמקום שמעליו נתפס. כך המרגל השלישי מגיע למקום 4 במדינה שכבר יש בה שלושה.'), tot], true));
+      live(ctx, 7, (k, anim) => {
+        const L = [], on = (p, s, t) => L.push([p, s, 'on', t]);
+        [0, 1, 2].forEach(s => { if (k < 2) on(0, s, 'מרגל'); else L.push([0, s, 'gone', 'נעלם']); });
+        [1, 2].forEach(p => { on(p, 0, 'מרגל'); on(p, 1, 'מרגל'); });
+        if (k === 3) { L.push([1, 2, 'cand', 'פנוי']); L.push([2, 2, 'cand', 'פנוי']); }
+        if (k >= 4) { L.push([1, 2, 'mv' + (anim && k === 4 ? ' now' : ''), 'מאירופה']); L.push([2, 2, 'mv' + (anim && k === 4 ? ' now' : ''), 'מאירופה']); }
+        if (k >= 5) L.push([1, 3, 'mv' + (anim && k === 5 ? ' now' : ''), 'מאירופה']);
+        G.set(L, k >= 2 ? 0 : -1);
+      });
+    }
+  });
+
+  S7({
+    id: 'eu5', kick: KE + ' · תרגול בהקלדה', kc: 'y', title: 'עכשיו אתם: אותו תרגיל, עם 40 מרגלים', steps: 0,
+    build(root, ctx) {
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> מהו מספר הריגולים המרבי עם ' + m('40') + ' מרגלים?', unit: 'ריגולים', ans: 542,
+          ok: 'עד מרגל 38 ההקצאה כמו קודם: 154 + 160 + 120 + 56 + 42 = 532. נשארו 2 מרגלים, למקום 3 באמריקה: 532 + 2 × 5 = 542.',
+          wrong: { 557: 'זה עם 43 מרגלים. עכשיו בקבוצה האחרונה רק 40 − 38 = 2.', 552: 'הורדתם מרגל אחד. ירדו שלושה: 557 − 3 × 5 = 542.', 537: 'בקבוצה האחרונה 2 מרגלים, כל אחד 5: 10. 532 + 10 = 542.', 532: 'שכחתם את שני המרגלים האחרונים: 2 × 5 = 10.' },
+          hint: 'עד מרגל 38 ההקצאה לא משתנה. כמה מרגלים נשארו אחרי 38, ולאן הם הולכים?' }),
+        ask(ctx, { q: '<b>ב.</b> מהי התפוקה השולית של מרגל?', unit: 'ריגולים', ans: 5,
+          ok: 'המרגל האחרון, ה-40, יושב במקום 3 באמריקה ומוסיף 5.', wrong: { 6: 'מרגלים 32 עד 38 מוסיפים 6. האחרון, ה-40, יושב במקום הבא: 5.', 13.55: 'זה הממוצע, 542 / 40. התפוקה השולית היא מה שמוסיף האחרון.' },
+          hint: 'באיזו קבוצה יושב המרגל ה-40?' }),
+        ask(ctx, { q: '<b>ג.</b> מדינה אחת באירופה נעלמת. בכמה ריגולים יורד הסך?', unit: 'ריגולים', ans: 27,
+          ok: 'מאבדים 42. במקום 3 באמריקה תפוסים עכשיו רק 2 מתוך 7: יש 5 מקומות פנויים של 5. שלושת המרגלים עוברים לשם: 3 × 5 = 15. −42 + 15 = −27.',
+          wrong: { 28: '28 הוא התשובה עם 43 מרגלים. עכשיו יש 5 מקומות פנויים של 5, ולכן המרגל השלישי לא יורד ל-4.', 42: 'שכחתם שהמרגלים ממשיכים לרגל במקום אחר.', 15: '15 הוא מה שהמרגלים מוסיפים במקום החדש. הירידה: 42 − 15.' },
+          hint: 'כמה מקומות של 5 פנויים עכשיו באמריקה? 7 מקומות, וכמה תפוסים?' })]);
+      root.appendChild(two([h('div.sld', { html: '<b>אותה סוכנות, שינוי אחד:</b> ' + m('8') + ' מדינות באירופה, ' + m('7') + ' באמריקה, והפעם רק <b>' + m('40') + '</b> מרגלים.' }), ...qs],
+        [h('div.sln', { html: '<b>טבלת ה-MP משלב 1:</b><br>אירופה: ' + m('20, 15, 7, 2, 1, 0') + '.<br>אמריקה: ' + m('22, 6, 5, 4, 3, 1') + '.' }),
+          h('div.sla', { style: fv('C'), html: '<b>הסדר מהגבוה לנמוך:</b> ' + m('22') + ' (7 מקומות), ' + m('20') + ' (8), ' + m('15') + ' (8), ' + m('7') + ' (8), ' + m('6') + ' (7), ' + m('5') + ' (7).' }),
+          h('div.sla', { style: fv('G'), html: '<b>מה משתנה ומה לא:</b> טבלת ה-MP ותשובה ב לא משתנות. הסך משתנה, וגם התפוקה השולית של מדינה: היא תלויה במקומות הפנויים שנשארו.' })], true));
+    }
+  });
+})();
+
 /* ===== lesson 7: the final order of the deck (08.12.2026). The lesson itself first; then the self-study part:
    the three trade-table illustrations (r1 to r3), the typed examples, the joint curve from workers, the practice questions; then the slow lane.
    a1 (replaced by ag1 to ag3) and j1 (replaced by jg1 to jg5) leave the deck. ===== */
 (function () {
   const ORDER = ['cover7', 'op7', 'map7', 'tr1', 'tr2', 'tr3', 'jg0', 'jg1', 'jg2', 'jg3', 'jg4', 'jg5', 'jg6',
     'ag0', 'ag1', 'ag2', 'ag3', 'ag4', 'ag5', 'a2', 'a3', 'a4', 'arul', 'ax1', 'ax2', 'a5',
-    'w1', 'w2', 'w3', 'v1', 'v2', 'v3', 'q7a', 'q7b', 'sum7', 'mcq7', 'end7',
+    /* taught up to here (slide 26, 08.12.2026); then what was done on the board and the spies exercise; wages moved to lesson 8 */
+    'st1', 'eu0', 'eu1', 'eu2', 'eu3', 'eu4', 'eu5', 'q7a', 'sum7', 'mcq7', 'end7',
     'apx', 'r1', 'r2', 'r3', 'tx1', 'x3', 'jx1', 'j3'];
   const S = Deck.slides, slow = S.filter(s => /^sl\d+$/.test(s.id)).map(s => s.id), ALL = ORDER.concat(slow);
   for (let i = S.length - 1; i >= 0; i--) if (!ALL.includes(S[i].id)) S.splice(i, 1);
@@ -5785,6 +6034,7 @@ const G7 = (() => {
       });
     };
   });
+  delete GLOSS.vmp7; delete GLOSS.minw7;   /* wages are lesson 8 */
   if (GLOSS.mp7) GLOSS.mp7.slide = 'ag2';
   if (GLOSS.joint7) GLOSS.joint7.slide = 'jg0';
   Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !ALL.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
