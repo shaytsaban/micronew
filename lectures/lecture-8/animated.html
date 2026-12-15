@@ -4262,7 +4262,7 @@ slide({
         ctx.static ? null : h('div', { style: 'margin-top:5px' }, h('a.btn', { href: '../../materials/lesson7-mcq.pdf?v=20261208', target: '_blank', rel: 'noopener' }, 'המטלה עם הפתרונות (PDF)'))),
       h('div.card.l3-q', h('b', 'חלק א, שאלות 7.17 ו-7.18. '), h('span', { html: S.story1 })),
       h('div.card.l3-q', h('b', 'חלק ב, שאלות 7.19 עד 7.26. '), h('span', { html: S.story2 }))));
-    const g = h('div.m7g', { style: ctx.static ? '' : 'zoom:.94' });
+    const g = h('div.m7g', { style: ctx.static ? '' : 'zoom:.9' });
     /* every question points to the slide that teaches it */
     const WH = { '7.17': ['jg3', 'נקודת השבר'], '7.18': ['jg5', 'משוואת הקטע'], '7.19': ['ag2', 'תפוקה שולית'], '7.20': ['a2', 'טבלת ההקצאה'], '7.21': ['a3', 'MP של עובד'], '7.22': ['a4', 'MP של חלקה'], '7.23': ['a2', 'טבלת ההקצאה'], '7.24': ['eu3', 'מרגל נוסף מצטרף'], '7.25': ['eu4', 'חלקה שנעלמת'], '7.26': ['st1', 'טווח עובדים ליד כל MP'] };
     S.q.forEach((q, k) => { const w = WH[q.id]; g.appendChild(h('div.m7q' + (k < 2 ? '.p1' : ''), h('div', h('span.qn', q.id), h('span', { html: q.stem }), w && !ctx.static ? h('span.slgo', { role: 'button', tabindex: 0, style: 'margin-right:8px;font-size:12.5px', onclick: ev => { ev.stopPropagation(); Deck.go(w[0]); } }, 'ההסבר: ' + w[1]) : null), h('ol', q.opts.map((o, i) => h('li', h('b', 'אבגדה'[i] + '.'), h('span', { html: o })))))); });
@@ -5763,7 +5763,7 @@ const G7 = (() => {
    solved it on the board, and then wrote a new exercise in Excel: spies in Europe and America. These slides follow his board:
    one table with TP and MP side by side, the range of workers written beside every MP, the plot that disappears circled,
    ״אובדן תפוקה ברוטו״ and then the move of its workers to the best free places.
-   st1: ״שיטים״ on the board. eu0 to eu4: the spies exercise in four stages. eu5: the same exercise with 40 spies, typed. ===== */
+   st1: ״שיטים״ on the board. eu0 to eu4b: the spies exercise in five stages (eu4b: a country in America, with 3 spies or 2, same answer). eu5: the same exercise with 40 spies, typed. ===== */
 (function () {
   const { S7, cap } = G7;
   const { Q, A, N, two, live, ask, askChain, fv } = SLW;
@@ -5783,6 +5783,7 @@ const G7 = (() => {
   table.g7bd td.circ{box-shadow:inset 0 0 0 3.5px #dc2626;background:#fee2e2}
   table.g7bd td.mv{box-shadow:inset 0 0 0 3.5px #16a34a;background:#dcfce7}
   table.g7bd td.free .rg{color:#15803d}
+  .g7now{display:grid}.g7now > div{grid-area:1/1;visibility:hidden}.g7now > div.on{visibility:visible}
   .g7now{background:#fffbea;border:1.5px solid #e5b93c;border-right:7px solid #e5b93c;border-radius:12px;padding:7px 14px;font-size:18px;line-height:1.45;min-height:58px}
   .g7res{display:flex;flex-direction:column;gap:7px}
   .g7res .sla{font-size:18px}
@@ -5805,12 +5806,14 @@ const G7 = (() => {
       set(s) {
         cell.forEach((col, ci) => col.forEach((td, r) => {
           td.className = (cols[ci].cls || 'x') + ((s.hide || []).includes(ci) ? ' hid' : '');
-          const key = ci + ',' + r; td.querySelector('.rg').textContent = (s.rg || {})[key] || '';
+          const key = ci + ',' + r; td.querySelector('.rg').innerHTML = (s.rg || {})[key] || '';
           ((s.cls || {})[key] || '').split(' ').forEach(c => c && td.classList.add(c));
         }));
       }
     };
   }
+  /* the step text: every text sits in the same grid cell, so the box keeps the height of the longest one and the slide does not grow */
+  function nowBox(T) { const kids = T.map(t => h('div', { html: t })); return { el: h('div.g7now', kids), set(k) { kids.forEach((d, i) => d.classList.toggle('on', i === k)); } }; }
   const KICK = 'תחנה 3: הקצאה יעילה · מה עשינו בכיתה';
 
   /* ---------- st1: ״שיטים״, solved on the board ---------- */
@@ -5821,7 +5824,7 @@ const G7 = (() => {
     id: 'st1', kick: KICK, kc: 'y', title: '״שיטים״ על הלוח: טבלה אחת, וטווח עובדים ליד כל MP', steps: 10,
     build(root, ctx) {
       const B = board('עובד בחלקה', [{ h: 'TP<br>חלקה א', v: SA }, { h: 'TP<br>חלקה ב', v: SB }, { h: 'MP<br>חלקה א', v: MA, cls: 'ea' }, { h: 'MP<br>חלקה ב', v: MB, cls: 'am' }], 7);
-      const now = h('div.g7now');
+      const now = {};
       const TXT = [
         '<b>הנתונים:</b> ' + m('10') + ' חלקות א, ' + m('10') + ' חלקות ב, ' + m('65') + ' עובדים. כך כתבנו את הפתרון על הלוח, בטבלה אחת.',
         '<b>שלב 1:</b> ליד עמודות ה-TP כותבים את עמודות ה-MP: TP עם העובד, פחות TP בלי העובד. לדוגמה בחלקה ב: ' + m('35 − 20 = 15') + '.',
@@ -5835,19 +5838,20 @@ const G7 = (() => {
         '<b>שלב 4, חלקה ב נעלמת:</b> מקיפים את המקומות התפוסים שלה. זה <b>אובדן התפוקה ברוטו</b>: ' + m('20 + 15 + 8 = 43') + ', בדיוק ה-TP של חלקה ב עם ' + m('3') + ' עובדים.',
         '<b>העברת העובדים:</b> ' + m('3') + ' העובדים של החלקה עוברים למקום 4 בחלקה א. תפוסים בו ' + m('5') + ' מתוך ' + m('10') + ', ולכן יש מקום לשלושתם.'];
       const res = h('div.g7res',
-        rv(h('div.sla.f', { style: fv('I'), html: '<b>סך התפוקה:</b> ' + m('20 × 10 + 15 × 10 + 15 × 10 + 12 × 10 + 10 × 10 + 8 × 10 + 7 × 5 = 835') }), 7),
+        rv(h('div.sla.f', { style: fv('I'), html: '<b>סך התפוקה:</b><br>' + m('20 × 10 + 15 × 10 + 15 × 10 + 12 × 10') + '<br>' + m('+ 10 × 10 + 8 × 10 + 7 × 5 = 835') }), 7),
         rv(h('div.sla.f', { style: fv('C'), html: '<b>התפוקה השולית של עובד:</b> ' + m('7') + '. עובד אחד עוזב: ' + m('835 − 7 = 828') + '.' }), 8),
         rv(h('div.sla.f', { style: fv('E'), html: '<b>התפוקה השולית של חלקה ב:</b> ' + m('−43 + 3 × 7 = −43 + 21 = −22') + '. בערך מוחלט: ' + m('22') + '.' }), 10));
-      root.appendChild(two([B.T, cap('כחול: מקום תפוס, עם טווח העובדים שקיבלו אותו. אדום: המקומות של חלקה ב שנעלמת. ירוק: לאן עוברים העובדים שלה.')], [now, res], true));
+      const NB = nowBox(TXT);
+      root.appendChild(two([B.T, cap('כחול: מקום תפוס, עם טווח העובדים שקיבלו אותו. אדום: המקומות של חלקה ב שנעלמת. ירוק: לאן עוברים העובדים שלה.')], [NB.el, res], true));
       const RG = [[1, 3, 0, '1 עד 10'], [2, 3, 1, '11 עד 20'], [2, 2, 0, '21 עד 30'], [3, 2, 1, '31 עד 40'], [3, 2, 2, '41 עד 50'], [4, 3, 2, '51 עד 60'], [5, 2, 3, '61 עד 65']];
       live(ctx, 10, k => {
         const s = { hide: k < 1 ? [2, 3] : [], rg: {}, cls: {} };
-        if (k >= 1 && k < 2) [0, 1].forEach(r => { s.rg['3,' + r] = r ? '35 − 20' : 'TP(1)'; });
+        if (k >= 1 && k < 2) [0, 1].forEach(r => { s.rg['3,' + r] = m(r ? '35 − 20' : 'TP(1)'); });
         RG.forEach(([kk, ci, r, t]) => { if (k >= kk + 1) { s.rg[ci + ',' + r] = t; s.cls[ci + ',' + r] = 'used' + (k === kk + 1 ? ' now' : ''); } });
         if (k >= 8) s.cls['2,3'] = 'used last';
         if (k >= 9) [0, 1, 2].forEach(r => { s.cls['3,' + r] = 'circ'; });
         if (k >= 10) { s.cls['2,3'] = 'mv'; s.rg['2,3'] = '61 עד 65, ועוד 3 מחלקה ב'; }
-        B.set(s); now.innerHTML = TXT[Math.min(k, 10)];
+        B.set(s); NB.set(Math.min(k, 10));
       });
     }
   });
@@ -5864,7 +5868,7 @@ const G7 = (() => {
       const B = board('מרגלים במדינה', [{ h: 'ריגולים<br>במדינה באירופה', v: EU, cls: 'ea' }, { h: 'ריגולים<br>במדינה באמריקה', v: AM, cls: 'am' }], 6); B.set({});
       root.appendChild(two([
         Q('סוכנות ביון מציבה ' + m('43') + ' מרגלים: ' + m('8') + ' מדינות באירופה ו-' + m('7') + ' מדינות באמריקה. כל המרגלים זהים.'),
-        h('div.sla', { style: fv('N'), html: '<b>נדרש:</b><br><b>א.</b> המטרה: מספר ריגולים כולל מרבי. מהו מספר הריגולים?<br><b>ב.</b> מהי התפוקה השולית של מרגל?<br><b>ג.</b> מהי התפוקה השולית של מדינה באירופה?' }),
+        h('div.sla', { style: fv('N'), html: '<b>נדרש:</b><br><b>א.</b> המטרה: מספר ריגולים כולל מרבי. מהו מספר הריגולים?<br><b>ב.</b> מהי התפוקה השולית של מרגל?<br><b>ג.</b> מהי התפוקה השולית של מדינה באירופה?<br><b>ד.</b> מהי התפוקה השולית של מדינה באמריקה?' }),
         N(5, '<b>זה בדיוק התרגיל של ״שיטים״, בסיפור אחר.</b> אותם ארבעה שלבים: MP, הקצאה, MP של עובד, MP של חלקה.')
       ], [B.T, cap('כמו TP של חלקה: כמה ריגולים מייצרת מדינה אחת, עם 1 עד 6 מרגלים.'),
         G7.rules(['בתרגיל', 'בשפת השיעור', 'בנתונים', 'במילים של השיעור'], [
@@ -5891,8 +5895,8 @@ const G7 = (() => {
       live(ctx, 4, k => {
         const s = { hide: [], rg: {}, cls: {} };
         if (k < 1) s.hide = [2, 3];
-        ME.forEach((v, r) => { if (k < (r ? 2 : 1)) s.cls['2,' + r] = 'hid'; else if (r) s.rg['2,' + r] = EU[r] + ' − ' + EU[r - 1]; else s.rg['2,0'] = 'TP(1)'; });
-        MAm.forEach((v, r) => { if (k < 3) s.cls['3,' + r] = 'hid'; else if (r) s.rg['3,' + r] = AM[r] + ' − ' + AM[r - 1]; else s.rg['3,0'] = 'TP(1)'; });
+        ME.forEach((v, r) => { if (k < (r ? 2 : 1)) s.cls['2,' + r] = 'hid'; else if (r) s.rg['2,' + r] = m(EU[r] + ' − ' + EU[r - 1]); else s.rg['2,0'] = m('TP(1)'); });
+        MAm.forEach((v, r) => { if (k < 3) s.cls['3,' + r] = 'hid'; else if (r) s.rg['3,' + r] = m(AM[r] + ' − ' + AM[r - 1]); else s.rg['3,0'] = m('TP(1)'); });
         if (k >= 1 && k < 3) s.hide = [3];
         B.set(s);
       });
@@ -5905,7 +5909,7 @@ const G7 = (() => {
     id: 'eu2', kick: KE + ' · שלב 2', kc: 'y', title: 'שלב 2: מושיבים את 43 המרגלים, קבוצה אחר קבוצה', steps: 8,
     build(root, ctx) {
       const B = board('מרגל במדינה', [{ h: 'MP<br>אירופה', v: ME, cls: 'ea' }, { h: 'MP<br>אמריקה', v: MAm, cls: 'am' }], 6);
-      const now = h('div.g7now');
+      const now = {};
       const rows = GR.map(g => h('tr', h('td', g[6]), h('td', { html: m(String(g[2])) }), h('td', g[4] + ', מקום ' + g[5]), h('td', { html: m(String(g[3])) }), h('td', { html: m(g[2] + ' × ' + g[3] + ' = ' + g[2] * g[3]) })));
       const sum = h('tr.best', h('td', 'סך הכול'), h('td', { html: m('43') }), h('td', ''), h('td', ''), h('td', { html: '<b>' + m('557') + '</b>' }));
       const T = h('table.slcv', h('thead', h('tr', ['מרגלים', 'כמה', 'איפה', 'MP', 'ריגולים'].map(t => h('th', t)))), h('tbody', rows, sum));
@@ -5918,12 +5922,13 @@ const G7 = (() => {
         'נשארו ' + m('43 − 38 = 5') + ' מרגלים. המקום הבא: ' + m('5') + ', מרגל שלישי באמריקה. יש ' + m('7') + ' מקומות כאלה, ונכנסים רק ' + m('5') + ': מרגלים 39 עד 43.',
         '<b>א. סך הריגולים:</b> ' + m('154 + 160 + 120 + 56 + 42 + 25 = 557') + '.',
         '<b>בדיקה מה-TP:</b> בכל מדינה באירופה ' + m('3') + ' מרגלים, ' + m('42') + ' ריגולים. באמריקה ' + m('5') + ' מדינות עם ' + m('3') + ' מרגלים (' + m('33') + ') ו-' + m('2') + ' מדינות עם ' + m('2') + ' (' + m('28') + '). ' + m('8 × 42 + 5 × 33 + 2 × 28 = 336 + 165 + 56 = 557') + '.'];
-      root.appendChild(two([data(), now, T], [B.T, cap('כמו על הלוח: ליד כל MP כותבים את טווח המרגלים שקיבלו אותו.')], false));
+      const NB = nowBox(TXT);
+      root.appendChild(two([data(), NB.el, T], [B.T, cap('כמו על הלוח: ליד כל MP כותבים את טווח המרגלים שקיבלו אותו.')], false));
       live(ctx, 8, k => {
         const s = { rg: {}, cls: {} };
         GR.forEach((g, i) => { if (k >= i + 1) { s.rg[g[0] + ',' + g[1]] = g[6]; s.cls[g[0] + ',' + g[1]] = 'used' + (k === i + 1 ? ' now' : ''); } });
         if (k >= 6) { s.rg['1,2'] = '39 עד 43 · 2 פנויים'; }
-        B.set(s); now.innerHTML = TXT[k];
+        B.set(s); NB.set(k);
         rows.forEach((r, i) => { r.style.visibility = k >= i + 1 ? '' : 'hidden'; }); sum.style.visibility = k >= 7 ? '' : 'hidden';
       });
     }
@@ -5979,6 +5984,44 @@ const G7 = (() => {
     }
   });
 
+  /* ---------- eu4b: a country in America disappears; with 3 spies or with 2, the answer is the same ---------- */
+  S7({
+    id: 'eu4b', kick: KE + ' · שלב 5', kc: 'y', title: 'שלב 5: מדינה באמריקה נעלמת. משנה אם היו בה 3 מרגלים או 2?', steps: 8,
+    build(root, ctx) {
+      const PL = [{ name: 'מדינה עם 3 מרגלים', cls: 'tb', mp: [22, 6, 5, 4] }, { name: 'מדינה עם 2 מרגלים', cls: 'tb', mp: [22, 6, 5, 4] }, { name: 'עוד מדינה עם 2', cls: 'tb', mp: [22, 6, 5, 4] }];
+      const G = G7.seats(PL, 4);
+      const NB = nowBox(['באמריקה: ' + m('5') + ' מדינות עם 3 מרגלים, ' + m('2') + ' מדינות עם 2.', '<b>אפשרות א:</b> נעלמת מדינה עם 3 מרגלים.', '<b>אפשרות ב:</b> נעלמת מדינה עם 2 מרגלים.', '<b>בשתי האפשרויות</b> הסך יורד ב-' + m('19') + '.']);
+      const tot = h('div.g7res',
+        rv(h('div.g7tot', { html: 'א: ' + m('−33 + 5 + 5 + 4 = −19') }), 4),
+        rv(h('div.g7tot', { html: 'ב: ' + m('−28 + 5 + 4 = −19') }), 7));
+      root.appendChild(two([data(),
+        A(1, '<b>ד. מה שואלים:</b> מדינה אחת באמריקה נעלמת. בשיבוץ היעיל יש באמריקה ' + m('5') + ' מדינות עם 3 מרגלים ו-' + m('2') + ' מדינות עם 2. נבדוק את שתי האפשרויות.', 'N'),
+        A(2, '<b>א. אובדן ברוטו:</b> מדינה עם ' + m('3') + ' מרגלים ייצרה ' + m('22 + 6 + 5 = 33') + '.', 'E'),
+        A(3, '<b>א. שני מרגלים</b> עוברים למקום 3 בשתי המדינות שיש בהן 2: ' + m('5 + 5 = 10') + '.', 'I'),
+        A(4, '<b>א. המרגל השלישי</b> עובר למקום 4 באמריקה (' + m('4') + '), טוב יותר ממקום 4 באירופה (' + m('2') + '): ' + m('−33 + 14 = −19') + '.', 'C'),
+        A(5, '<b>ב. אובדן ברוטו:</b> מדינה עם ' + m('2') + ' מרגלים ייצרה ' + m('22 + 6 = 28') + '.', 'E'),
+        A(6, '<b>ב. מרגל אחד</b> עובר למקום 3 במדינה השנייה שיש בה 2: ' + m('5') + '. זה המקום הפנוי היחיד של ' + m('5') + '.', 'I'),
+        A(7, '<b>ב. המרגל השני</b> עובר למקום 4 באמריקה: ' + m('4') + '. השינוי: ' + m('−28 + 9 = −19') + '.', 'C'),
+      ], [NB.el, G.el, tot, A(8, '<b>למה אותה תשובה?</b> ההבדל בין שתי המדינות הוא מרגל אחד במקום 3, שמוסיף ' + m('5') + '. באפשרות א מאבדים ' + m('5') + ' יותר, אבל יש מרגל אחד יותר שתופס מקום פנוי של ' + m('5') + '. ה-' + m('5') + ' מתקזז. התפוקה השולית של מדינה באמריקה: ' + m('19') + ' ריגולים.', 'G')], true));
+      live(ctx, 8, (k, anim) => {
+        const L = [], on = (p, s) => L.push([p, s, 'on', 'מרגל']), nw = s => anim && k === s ? ' now' : '';
+        const caseB = k >= 5 && k <= 7;
+        NB.set(k < 2 ? 0 : k <= 4 ? 1 : k <= 7 ? 2 : 3);
+        const gone = k >= 2 && k <= 4 ? 0 : caseB ? 1 : -1;
+        [[0, 3], [1, 2], [2, 2]].forEach(([p, n]) => { for (let s = 0; s < n; s++) { if (p === gone) L.push([p, s, 'gone', 'נעלם']); else on(p, s); } });
+        if (gone === 0) {
+          if (k >= 3) { L.push([1, 2, 'mv' + nw(3), 'עבר']); L.push([2, 2, 'mv' + nw(3), 'עבר']); }
+          if (k >= 4) L.push([1, 3, 'mv' + nw(4), 'עבר']);
+        }
+        if (gone === 1) {
+          if (k >= 6) L.push([2, 2, 'mv' + nw(6), 'עבר']);
+          if (k >= 7) L.push([0, 3, 'mv' + nw(7), 'עבר']);
+        }
+        G.set(L, gone);
+      });
+    }
+  });
+
   S7({
     id: 'eu5', kick: KE + ' · תרגול בהקלדה', kc: 'y', title: 'עכשיו אתם: אותו תרגיל, עם 40 מרגלים', steps: 0,
     build(root, ctx) {
@@ -5993,7 +6036,11 @@ const G7 = (() => {
         ask(ctx, { q: '<b>ג.</b> מדינה אחת באירופה נעלמת. בכמה ריגולים יורד הסך?', unit: 'ריגולים', ans: 27,
           ok: 'מאבדים 42. במקום 3 באמריקה תפוסים עכשיו רק 2 מתוך 7: יש 5 מקומות פנויים של 5. שלושת המרגלים עוברים לשם: 3 × 5 = 15. −42 + 15 = −27.',
           wrong: { 28: '28 הוא התשובה עם 43 מרגלים. עכשיו יש 5 מקומות פנויים של 5, ולכן המרגל השלישי לא יורד ל-4.', 42: 'שכחתם שהמרגלים ממשיכים לרגל במקום אחר.', 15: '15 הוא מה שהמרגלים מוסיפים במקום החדש. הירידה: 42 − 15.' },
-          hint: 'כמה מקומות של 5 פנויים עכשיו באמריקה? 7 מקומות, וכמה תפוסים?' })]);
+          hint: 'כמה מקומות של 5 פנויים עכשיו באמריקה? 7 מקומות, וכמה תפוסים?' }),
+        ask(ctx, { q: '<b>ד.</b> מדינה אחת באמריקה נעלמת. בכמה ריגולים יורד הסך? (אפשר לבחור מדינה עם 3 מרגלים או עם 2.)', unit: 'ריגולים', ans: 18,
+          ok: 'מדינה עם 3: מאבדים 22 + 6 + 5 = 33, ושלושת המרגלים עוברים למקום 3 במדינות אחרות באמריקה: 3 × 5 = 15. −33 + 15 = −18. מדינה עם 2: מאבדים 28, ושני המרגלים מוסיפים 2 × 5 = 10. −28 + 10 = −18. אותה תשובה.',
+          wrong: { 19: '19 הוא התשובה עם 43 מרגלים. עכשיו יש מספיק מקומות פנויים של 5, ואף מרגל לא יורד למקום 4.', 33: 'שכחתם שהמרגלים ממשיכים לרגל במדינה אחרת.', 28: 'שכחתם שהמרגלים ממשיכים לרגל במדינה אחרת.', 15: '15 הוא מה שהמרגלים מוסיפים במקום החדש. הירידה: 33 − 15.', 10: '10 הוא מה שהמרגלים מוסיפים במקום החדש. הירידה: 28 − 10.' },
+          hint: 'בחרו מדינה עם 2 מרגלים. כמה היא ייצרה, וכמה מקומות פנויים של 5 יש במדינות האחרות באמריקה?' })]);
       root.appendChild(two([h('div.sld', { html: '<b>אותה סוכנות, שינוי אחד:</b> ' + m('8') + ' מדינות באירופה, ' + m('7') + ' באמריקה, והפעם רק <b>' + m('40') + '</b> מרגלים.' }), ...qs],
         [h('div.sln', { html: '<b>טבלת ה-MP משלב 1:</b><br>אירופה: ' + m('20, 15, 7, 2, 1, 0') + '.<br>אמריקה: ' + m('22, 6, 5, 4, 3, 1') + '.' }),
           h('div.sla', { style: fv('C'), html: '<b>הסדר מהגבוה לנמוך:</b> ' + m('22') + ' (7 מקומות), ' + m('20') + ' (8), ' + m('15') + ' (8), ' + m('7') + ' (8), ' + m('6') + ' (7), ' + m('5') + ' (7).' }),
@@ -6002,19 +6049,960 @@ const G7 = (() => {
   });
 })();
 
+/* ===== lesson 8, the gradual layer (15.12.2026): wages and profit, rebuilt and extended.
+   Shay asked to complete the deck with everything the exam needs on these topics, to improve the gradual build, the explanations and the
+   systematic display, with staged solutions, strong visuals and a concentration of formulas by work process.
+   The old wage slides of lesson 7 (w1 to w3, v1, v2) are replaced here by new ones; v3 (the live sheet) and q7b (four questions) stay.
+   Stories: ״עין גדי״ (one product, crate 5 NIS; E7), ״נטף״ (tomatoes 2, cucumbers 3; N7), ״ארבל״ (avocado 6, mango 4; minimum-wage claims),
+   ״שקד״ (three machines, jar 3 NIS, wage 60), ״להב״ (typed summary exercise, crate 4 NIS).
+   Visual kit: stairs() = the VMP of every group of workers as a staircase with wage lines (green under the wage = wages, yellow above = profit),
+   tab() = a table whose cells open by click. Every slide is an S7 slide (fits itself to the screen). ===== */
+const G8 = (() => {
+  const { S7, go, card, rules, seats } = G7;
+  const { Q, A, N, two, live, ask, askChain, fv } = SLW;
+  const st = document.createElement('style');
+  st.textContent = `
+  table.g8t{border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(22,33,58,.08);font-size:19px;width:100%}
+  table.g8t th{background:var(--ink);color:#fff;padding:6px 8px;font-size:15.5px;line-height:1.25;text-align:center}
+  table.g8t td{text-align:center;padding:3px 7px;border-top:1.5px solid #e3e7f0;height:41px;font-weight:700;transition:background .3s}
+  table.g8t td.k{font-weight:800;color:var(--ink2);background:#f6f7fb}
+  table.g8t td.hid > span{visibility:hidden}
+  table.g8t td.hid{background:#fff!important;box-shadow:none!important}
+  table.g8t td.now{box-shadow:inset 0 0 0 3px #f0b429}
+  table.g8t td.ok{background:#e6f7ec;color:#0f5132}table.g8t td.no{background:#ffeaea;color:#b91c1c}
+  table.g8t td.ta{color:#0e7490}table.g8t td.tb{color:#b45309}
+  table.g8t td.big{font-size:22px;font-weight:900}
+  table.g8t td.lastw{box-shadow:inset 0 0 0 3.5px #111}
+  table.g8t td.pick{background:#dcfce7;box-shadow:inset 0 0 0 2.5px #16a34a}
+  table.g8t td.drop{background:#fee2e2;color:#b91c1c;text-decoration:line-through}
+  table.g8t.sm{font-size:17.5px}table.g8t.sm td{height:36px}
+  .g8ch{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.07);padding:4px 6px}
+  .g8fx{background:#16213a;color:#fde047;border-radius:14px;text-align:center;font-size:25px;font-weight:900;padding:7px 12px;direction:ltr}
+  .g8fx small{display:block;color:#fff;font-size:15px;font-weight:600;direction:rtl}
+  .g8now{display:grid;background:#fffbea;border:1.5px solid #e5b93c;border-right:7px solid #e5b93c;border-radius:12px;padding:7px 14px;font-size:18px;line-height:1.45}
+  .g8now > div{grid-area:1/1;visibility:hidden}.g8now > div.on{visibility:visible}
+  .g8split{display:flex;height:54px;border-radius:12px;overflow:hidden;font-weight:900;font-size:19px;color:#16213a;box-shadow:0 2px 8px rgba(22,33,58,.08)}
+  .g8split > div{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.15}
+  .g8split small{font-size:13.5px;font-weight:700}
+  .g8split .wg{background:#86efac}.g8split .pf{background:#fcd34d}
+  .g8grid{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+  .g8grid .hd{background:var(--ink);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:18px;padding:6px 8px;line-height:1.3}
+  .g8grid .hd.q{background:#f0b429;color:#16213a}
+  .g8grid .sla{font-size:17.5px;line-height:1.45}
+  .g8grid .sla h4{margin:0 0 2px;font-size:19px;color:var(--fc)}
+  .g8leg{display:flex;gap:14px;justify-content:center;font-size:14.5px;font-weight:700;color:var(--ink2)}
+  .g8leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-left:5px}
+  .slw .sla{font-size:18px;line-height:1.45}
+  .g8rib{display:flex;align-items:stretch;gap:0;margin:0 0 9px;direction:rtl}
+  .g8rib .st{flex:1 1 0;display:flex;align-items:center;gap:7px;background:#eef1f7;color:#64748b;border-radius:10px;padding:6px 10px;font-size:17.5px;font-weight:700;line-height:1.25;cursor:pointer;border:2px solid transparent;position:relative;min-width:0}
+  .g8rib .st i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;background:#cbd5e1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+  .g8rib .st.done{background:#e6f7ec;color:#166534}.g8rib .st.done i{background:#16a34a}
+  .g8rib .st.cur{background:#fff4d1;color:#16213a;border-color:#f0b429;box-shadow:0 2px 8px rgba(240,180,41,.35)}.g8rib .st.cur i{background:#f0b429;color:#16213a}
+  .g8rib .ar{flex:0 0 18px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-weight:900;font-size:18px}
+  .g8rib .st:hover{border-color:#94a3b8}
+  .g8rib .st .q{margin-right:auto;font-size:12px;color:#94a3b8}
+  .g8mo{display:inline-block;margin-right:6px;background:#1d4ed8;color:#fff;border-radius:99px;padding:0 10px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;vertical-align:1px;line-height:22px}
+  .g8mo:hover{background:#1e40af}
+  .pslide .g8mo,.pslide .g8rib .q{display:none}
+  .g8pop{position:fixed;inset:0;z-index:9500;background:rgba(15,23,42,.42);display:flex;align-items:center;justify-content:center;animation:l5pop .25s ease both}
+  .g8pop .bx{background:#fff;border-radius:18px;max-width:680px;width:86%;padding:16px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);direction:rtl;font:19px/1.6 Rubik,Heebo,'Segoe UI',sans-serif;color:#16213a;border-top:8px solid #1d4ed8;position:relative}
+  .g8pop h3{margin:0 0 6px;font-size:22px;color:#1d4ed8}
+  .g8pop .x{position:absolute;top:8px;left:12px;cursor:pointer;font-size:20px;color:#64748b;background:none;border:0}
+  .g8pop ol{margin:6px 0 0;padding-right:22px}.g8pop li{margin:2px 0}
+  .g8pop .ex{background:#f6f7fb;border-radius:10px;padding:6px 12px;margin-top:8px;font-weight:600}
+  `;
+  document.head.appendChild(st);
+
+  /* a table whose cells open by click: a cell is [step, html, classes] or a plain string (a header cell, always shown) */
+  function tab(head, rows, cls) {
+    const T = h('table.g8t' + (cls ? '.' + cls : '')), cells = [], R = [];
+    T.appendChild(h('thead', h('tr', head.map(t => h('th', { html: t })))));
+    const tb = h('tbody'); T.appendChild(tb);
+    rows.forEach(r => {
+      const tr = h('tr'), row = [];
+      r.forEach(c => { const [s, v, k] = Array.isArray(c) ? c : [0, c, 'k']; const td = h('td' + (k ? '.' + k.split(' ').join('.') : ''), h('span', { html: v })); td._s = s; cells.push(td); row.push(td); tr.appendChild(td); });
+      R.push(row); tb.appendChild(tr);
+    });
+    return { el: T, R, set(k, anim) { cells.forEach(td => { td.classList.toggle('hid', k < td._s); td.classList.toggle('now', !!anim && k === td._s && td._s > 0); }); } };
+  }
+  function nowBox(T) { const kids = T.map(t => h('div', { html: t })); return { el: h('div.g8now', kids), set(k) { kids.forEach((d, i) => d.classList.toggle('on', i === k)); } }; }
+  const fxb = (f, sub) => h('div.g8fx', { html: f + (sub ? '<small>' + sub + '</small>' : '') });
+  const leg = items => h('div.g8leg', items.map(([c, t]) => h('span', h('i', { style: 'background:' + c }), t)));
+
+  /* ---------- one more explanation, one click away: a blue button opens a slower explanation over the slide ---------- */
+  const MORE = {};
+  const mo = (key, t) => ' <span class="g8mo" role="button" tabindex="0" data-more="' + key + '">🔍 ' + (t || 'הסבר נוסף') + '</span>';
+  function pop(key) {
+    const o = MORE[key]; if (!o) return; document.querySelectorAll('.g8pop').forEach(e => e.remove());
+    const box = h('div.bx', h('button.x', { type: 'button', 'aria-label': 'סגירה' }, '✕'), h('h3', { html: o[0] }), h('div', { html: o[1] }));
+    const el = h('div.g8pop', { role: 'dialog' }, box); document.body.appendChild(el);
+    el.addEventListener('click', ev => { if (ev.target === el || ev.target.closest('.x')) el.remove(); ev.stopPropagation(); });
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-more]'); if (!b) return; ev.stopPropagation(); ev.preventDefault(); pop(b.dataset.more); }, true);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.querySelector('.g8pop')) { document.querySelectorAll('.g8pop').forEach(e => e.remove()); ev.stopPropagation(); } }, true);
+
+  /* ---------- the process ribbon: the stages of the work, the current one in yellow; each stage opens what to do in it ---------- */
+  function rib(steps) {
+    const el = h('div.g8rib'), st = [];
+    steps.forEach(([t, key], i) => {
+      if (i) el.appendChild(h('span.ar', '‹'));
+      const e = h('span.st', { 'data-more': key, role: 'button', tabindex: 0, title: 'לחצו: מה עושים בשלב הזה' }, h('i', String(i + 1)), h('span', { html: t }), h('span.q', '🔍'));
+      st.push(e); el.appendChild(e);
+    });
+    return { el, set(i) { st.forEach((e, j) => { e.classList.toggle('done', i != null && j < i); e.classList.toggle('cur', j === i); }); } };
+  }
+  const RW = [['טבלת ההקצאה', 'r-alloc'], ['MP של העובד האחרון', 'r-last'], ['VMP = MP × P', 'vmp'], ['השכר: W = VMP', 'last']];
+  const RP = [['L: עובדים בחלקה', 'L'], ['TP של החלקה', 'r-tp'], ['הכנסות: TP × P', 'r-rev'], ['שכר: L × W', 'r-cost'], ['רווח', 'profit2']];
+  const RC = [['מה השתנה?', 'r-what'], ['מקצים מחדש', 'r-realloc'], ['העובד האחרון החדש', 'r-last'], ['שכר חדש', 'last'], ['רווח חדש', 'profit2']];
+  const RM = [['הסף: W / P', 'thr'], ['מי מתחת לסף', 'r-below'], ['כמה מפוטרים', 'r-fired'], ['מה נשאר: תפוקה, שכר, רווח', 'r-after']];
+  const RV = [['MP לכל מוצר', 'r-mp'], ['VMP = MP × P', 'kilo'], ['מקצים לפי VMP', 'r-order'], ['שכר: VMP של האחרון', 'wage2'], ['ערך ורווח', 'r-value']];
+  const RG = [['VMP של כל מקום', 'kilo'], ['מעסיקים כל עוד VMP ≥ W', 'eq'], ['סופרים עובדים', 'r-count'], ['הכנסות', 'r-rev'], ['רווח', 'profit2']];
+  const RX = [['ערך התפוקה בלי החלקה', 'r-v0'], ['מקצים מחדש עם החלקה', 'r-realloc'], ['ערך התפוקה עם החלקה', 'r-v1'], ['ההפרש = הסכום המרבי', 'plot']];
+  Object.assign(MORE, {
+    vmp: ['למה כופלים במחיר?', 'ה-MP אומר כמה <b>ארגזים</b> העובד מוסיף. אבל משלמים לו בשקלים, ולכן מתרגמים ארגזים לשקלים: כל ארגז שווה ' + m('P') + ' שקלים, ולכן ' + m('MP') + ' ארגזים שווים ' + m('MP × P') + ' שקלים.<div class="ex">דוגמה: העובד מוסיף ' + m('24') + ' ארגזים, וארגז נמכר ב-' + m('5') + ' ש״ח. ' + m('24 × 5 = 120') + ' ש״ח. זה ה-VMP שלו: כמה כסף הוא מכניס.</div>'],
+    last: ['למה השכר נקבע לפי העובד האחרון?', '<ol><li>כל העובדים זהים ויכולים לעבור בין החלקות. לכן לכולם <b>שכר אחד</b>.</li><li>אם השכר <b>גבוה</b> ממה שמכניס העובד האחרון, המעסיק מפסיד עליו ומפטר אותו.</li><li>אם השכר <b>נמוך</b> ממה שהוא מכניס, מעסיקים אחרים יציעו לו יותר, והשכר עולה.</li><li>השכר נעצר בדיוק במה שמכניס העובד האחרון.</li></ol><div class="ex">העובדים הראשונים מכניסים יותר, אבל מקבלים אותו שכר. ההפרש הוא הרווח של בעל החלקה.</div>'],
+    'r-alloc': ['שלב: טבלת ההקצאה', 'מתחילים תמיד מההקצאה היעילה של שיעור 7: כל עובד יושב במקום הפנוי שבו הוא מוסיף הכי הרבה. בסוף הטבלה רואים מי העובד האחרון, ואיפה הוא יושב.'],
+    'r-last': ['שלב: ה-MP של העובד האחרון', 'מחפשים את <b>השורה האחרונה</b> בטבלת ההקצאה: הקבוצה האחרונה שנכנסה. ה-MP שלה הוא מה שמוסיף העובד האחרון.<div class="ex">״עין גדי״: עובדים 41 עד 45 יושבים במקום 3 בחלקות א, ומוסיפים ' + m('10') + ' ארגזים כל אחד.</div>'],
+    L: ['שלב: כמה עובדים בחלקה (L)', m('L') + ' (Labor) הוא מספר העובדים בחלקה <b>אחת</b>. רואים אותו בטבלת ההקצאה: אילו מקומות תפוסים בחלקה הזאת.<div class="ex">״עין גדי״: בחלקות ב תפוסים מקום 1 ומקום 2, ולכן ' + m('L = 2') + '. בחמש חלקות א תפוסים שלושה מקומות, ובחמש האחרות שניים.</div>'],
+    'r-tp': ['שלב: כמה החלקה מייצרת (TP)', 'קוראים בטבלת התפוקה את השורה של מספר העובדים בחלקה. ' + m('TP') + ' הוא סך התפוקה של החלקה, לא מה שמוסיף העובד האחרון.<div class="ex">חלקה ב עם 2 עובדים: ' + m('TP(2) = 36') + ' ארגזים. בדיקה: ' + m('24 + 12 = 36') + '.</div>'],
+    'r-rev': ['שלב: הכנסות', 'כל מה שהחלקה (או המפעל) מייצרים, כפול המחיר: ' + m('TP × P') + '.<div class="ex">' + m('36 × 5 = 180') + ' ש״ח.</div>'],
+    'r-cost': ['שלב: שכר', 'כל עובד בחלקה מקבל ' + m('W') + '. לכן ההוצאה על שכר היא מספר העובדים בחלקה כפול השכר: ' + m('L × W') + '.<div class="ex">' + m('2 × 50 = 100') + ' ש״ח. טעות נפוצה: להוריד שכר של עובד אחד בלבד.</div>'],
+    profit2: ['רווח: שתי דרכים, אותה תוצאה', '<b>דרך 1:</b> הכנסות פחות שכר, ' + m('TP × P − L × W') + '.<br><b>דרך 2:</b> לכל עובד בחלקה, מה שהוא מכניס מעל השכר, ' + m('VMP − W') + ', ומחברים.<div class="ex">חלקה ב: ' + m('180 − 100 = 80') + '. וגם: ' + m('(120 − 50) + (60 − 50) = 70 + 10 = 80') + '. ההכנסות הן בדיוק סכום ה-VMP של העובדים: ' + m('120 + 60 = 180') + '.</div>'],
+    'r-what': ['שלב: מה השתנה?', 'שואלים שתי שאלות: <b>1.</b> האם השתנה מספר העובדים או החלקות? אם כן, ההקצאה משתנה. <b>2.</b> האם השתנה רק המחיר? אם כן, ההקצאה נשארת, ורק הערך בשקלים משתנה.'],
+    'r-realloc': ['שלב: מקצים מחדש', 'מושיבים את העובדים שוב לפי אותו כלל: כל עובד למקום הפנוי הטוב ביותר. עובדים חדשים נכנסים למקומות הפנויים, והם הפחות טובים. עובדים שעוזבים יוצאים מהמקומות הגרועים ביותר.'],
+    more: ['למה יותר עובדים מורידים את השכר?', 'העובדים החדשים יושבים במקומות הפנויים, ואלה המקומות שמוסיפים הכי מעט (תפוקה שולית פוחתת). העובד האחרון מוסיף עכשיו פחות, והשכר של <b>כולם</b> נקבע לפיו.<div class="ex">״עין גדי״ עם ' + m('55') + ' עובדים: האחרון מוסיף ' + m('8') + ', ולכן ' + m('W = 8 × 5 = 40') + '. כל עובד מקבל פחות, ולבעל החלקה נשאר יותר מכל עובד שלפני האחרון.</div>'],
+    thr: ['למה מחלקים את השכר במחיר?', 'מעסיקים עובד רק אם הוא מכניס לפחות את השכר: ' + m('MP × P ≥ W') + '. מחלקים את שני הצדדים ב-' + m('P') + ': ' + m('MP ≥ W / P') + '. כך מקבלים <b>סף בארגזים</b>, ומשווים אותו ישר לטבלת ה-MP.<div class="ex">' + m('65 / 5 = 13') + '. עובד שמוסיף ' + m('12') + ' ארגזים מכניס ' + m('12 × 5 = 60') + ' ש״ח, פחות מ-' + m('65') + ': מפוטר. עובד שמוסיף ' + m('14') + ' מכניס ' + m('70') + ': נשאר.</div>'],
+    'r-below': ['שלב: מי מתחת לסף', 'עוברים על טבלת ההקצאה מלמטה למעלה, ומסמנים כל קבוצה שה-MP שלה <b>קטן</b> מהסף. מי שמוסיף בדיוק את הסף נשאר.'],
+    'r-fired': ['שלב: כמה מפוטרים', 'מחברים את מספר העובדים בקבוצות שסימנו. בטבלת ההקצאה כתוב כמה עובדים בכל קבוצה (העמודה ״כמה״).'],
+    'r-after': ['שלב: מה נשאר', '<b>תפוקה:</b> מהתפוקה הקודמת מורידים מה שייצרו המפוטרים (מספרם כפול ה-MP שלהם). <b>שכר:</b> מי שנשאר מקבל את שכר המינימום. <b>רווח:</b> מחשבים שוב ' + m('TP × P − L × W') + ' עם מספר העובדים החדש בכל חלקה.'],
+    below: ['למה שכר מינימום נמוך לא משנה?', 'השכר בשוק כבר ' + m('50') + '. חוק שאומר ״לפחות ' + m('40') + '״ לא מחייב אף אחד לשנות דבר: כולם כבר מקבלים יותר. שכר מינימום משפיע רק כשהוא <b>גבוה</b> מהשכר בשוק.'],
+    'r-mp': ['שלב: MP לכל מוצר', 'בכל חלקה בנפרד: השורה פחות השורה שמעליה. העובד הראשון: ה-TP של עובד אחד.'],
+    kilo: ['למה משווים שקלים ולא קילוגרמים?', 'קילו עגבניות וקילו מלפפונים לא שווים אותו דבר, ואי אפשר לחבר אותם. לכן מתרגמים כל MP לשקלים, כל מוצר לפי המחיר שלו.<div class="ex">' + m('12') + ' ק״ג עגבניות ב-' + m('2') + ' ש״ח: ' + m('24') + ' ש״ח. ' + m('9') + ' ק״ג מלפפונים ב-' + m('3') + ' ש״ח: ' + m('27') + ' ש״ח. לפי קילוגרמים העגבניות קודמות, לפי שקלים המלפפונים.</div>'],
+    'r-order': ['שלב: מקצים לפי VMP', 'כמו בשיעור 7, רק בשקלים: העובד הבא הולך למקום הפנוי שבו ה-VMP הכי גבוה. סופרים עד שנגמרים העובדים.'],
+    wage2: ['למה לא כופלים שוב במחיר?', 'בשני מוצרים ה-VMP כבר בשקלים: כפלנו במחיר בשלב 2. השכר הוא ה-VMP של העובד האחרון.<div class="ex">״נטף״: ' + m('W = 12') + ' ש״ח. מי שכופל שוב ב-' + m('3') + ' מקבל ' + m('36') + ', וזו טעות.</div>'],
+    'r-value': ['שלב: ערך ורווח', '<b>ערך התפוקה</b> = סכום ה-VMP של כל העובדים המועסקים. בודקים גם דרך ה-TP: ' + m('TP × P') + ' של כל חלקה. <b>רווח</b> = ערך התפוקה פחות מספר העובדים כפול השכר.'],
+    eq: ['ומי שמכניס בדיוק את השכר?', 'הוא מכניס ' + m('10') + ' ועולה ' + m('10') + ': לא מרוויחים עליו וגם לא מפסידים. הכלל בקורס: מעסיקים כל עוד ' + m('VMP ≥ W') + ', כולל שוויון. הרווח לא משתנה בגללו.'],
+    'r-count': ['שלב: סופרים עובדים', 'מסמנים בכל חלקה (או מכונה) את המקומות שה-VMP שלהם לפחות השכר, וסופרים. כשיש סף בארגזים: את המקומות שה-MP שלהם לפחות ' + m('W / P') + '.'],
+    'r-v0': ['שלב: ערך בלי החלקה', 'מחברים את ה-VMP של העובדים בהקצאה הנוכחית. זו נקודת ההשוואה.'],
+    'r-v1': ['שלב: ערך עם החלקה', 'מחברים את ה-VMP של העובדים בהקצאה החדשה, על כל החלקות כולל החדשה. אותו מספר עובדים.'],
+    plot: ['למה התשובה היא לא 27?', 'החלקה החדשה לא מביאה איתה עובד. העובד שיושב בה עזב מקום שבו הכניס ' + m('12') + '. לכן הרווח מהמעבר הוא רק ההפרש: ' + m('27 − 12 = 15') + '.<div class="ex">הדרך הבטוחה: ערך עם החלקה פחות ערך בלעדיה, ' + m('116 − 101 = 15') + '.</div>']
+  });
+
+  /* the staircase: every group of workers is a step whose height is what each of them brings in (NIS).
+     s = {groups: [{n, v, col, top, lab}], shown, xmax, split (wage: green below, yellow above), plus, cut (below it: fired), lines: [[v, label, colour, dash]], ticks, cap} */
+  function stairs(ymax, HH) {
+    const el = h('div.g8ch');
+    function draw(s) {
+      const W = 640, H = HH || 330, L = 44, R = 138, T = 30, B = 62, base = H - B;
+      const NN = s.xmax || s.groups.reduce((a, g) => a + g.n, 0), ux = (W - L - R) / NN, sy = v => base - v / ymax * (base - T);
+      let o = '<defs><pattern id="g8h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fee2e2"/><rect width="4" height="8" fill="#fca5a5"/></pattern></defs>';
+      (s.ticks || [0, 50, 100]).forEach(v => { o += '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (W - R) + '" y2="' + sy(v) + '" stroke="#e8ebf2" stroke-width="1.2"/><text x="' + (L - 7) + '" y="' + (sy(v) + 5) + '" text-anchor="end" font-size="15" fill="#64748b">' + v + '</text>'; });
+      let x = L;
+      s.groups.forEach((g, i) => {
+        const w = g.n * ux, y = sy(g.v), fired = s.cut != null && g.v < s.cut, on = i < (s.shown == null ? 99 : s.shown), cx = x + w / 2;
+        if (on) {
+          if (fired) o += '<rect x="' + (x + 1.5) + '" y="' + y + '" width="' + (w - 3) + '" height="' + (base - y) + '" rx="4" fill="url(#g8h)" stroke="#dc2626" stroke-width="2"/>';
+          else if (s.split != null) {
+            const yw = sy(Math.min(s.split, g.v));
+            o += '<rect x="' + (x + 1.5) + '" y="' + yw + '" width="' + (w - 3) + '" height="' + (base - yw) + '" fill="#86efac"/>';
+            if (g.v > s.split) o += '<rect x="' + (x + 1.5) + '" y="' + y + '" width="' + (w - 3) + '" height="' + (yw - y) + '" fill="' + (s.grey ? '#e2e8f0' : '#fcd34d') + '"/>';
+            if (s.plus && g.v > s.split && yw - y > 17) o += '<text x="' + cx + '" y="' + ((y + yw) / 2 + 6) + '" text-anchor="middle" font-size="18" fill="#7c2d12">+' + (g.v - s.split) + '</text>';
+            if (s.plus && g.v === s.split) o += '<text x="' + cx + '" y="' + (y + 20) + '" text-anchor="middle" font-size="17" fill="#14532d">+0</text>';
+          } else o += '<rect x="' + (x + 1.5) + '" y="' + y + '" width="' + (w - 3) + '" height="' + (base - y) + '" rx="4" fill="' + g.col + '"/>';
+          const thin = s.plus && s.split != null && !fired && g.v > s.split && sy(s.split) - y <= 17;
+          const hit = !fired && (s.lines || []).some(l => { const d = y - sy(l[0]); return d > 0 && d < 28; });
+          o += '<text x="' + cx + '" y="' + (fired || hit ? y + 24 : y - 7) + '" text-anchor="middle" font-size="20" fill="' + (fired ? '#b91c1c' : hit && s.split == null ? '#fff' : '#16213a') + '">' + g.v + '</text>';
+          if (thin) o += '<text x="' + (cx + 22 + String(g.v).length * 6) + '" y="' + (y - 8) + '" text-anchor="start" font-size="17" fill="#7c2d12">+' + (g.v - s.split) + '</text>';
+        }
+        o += '<text x="' + cx + '" y="' + (base + 20) + '" text-anchor="middle" font-size="15" fill="#16213a">' + (w < 66 && g.short ? g.short : g.top) + '</text>';
+        if (g.lab) o += '<text x="' + cx + '" y="' + (base + 38) + '" text-anchor="middle" font-size="13.5" fill="#64748b">' + (w < 66 && g.slab ? g.slab : g.lab) + '</text>';
+        x += w;
+      });
+      o += '<line x1="' + L + '" y1="' + base + '" x2="' + (W - R + 4) + '" y2="' + base + '" stroke="#16213a" stroke-width="2.2"/>';
+      (s.lines || []).forEach(([v, t, c, dash]) => {
+        o += '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (W - R + 6) + '" y2="' + sy(v) + '" stroke="' + c + '" stroke-width="3.2"' + (dash ? ' stroke-dasharray="8 5"' : '') + '/>';
+        o += '<text x="' + (W - R + 11) + '" y="' + (sy(v) + 5) + '" text-anchor="start" font-size="15.5" fill="' + c + '">' + t + '</text>';
+      });
+      o += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="15" fill="#64748b">' + (s.cap || 'כמה שקלים מכניס כל עובד (VMP), לפי סדר ההקצאה') + '</text>';
+      el.innerHTML = '<svg class="g7b" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="ערך התפוקה השולית של כל קבוצת עובדים">' + o + '</svg>';
+    }
+    return { el, draw };
+  }
+
+  /* ״עין גדי״: the order of allocation, extended past 45 workers. [MP, places, plot, place, colour] */
+  const EG = [[24, 10, 'ב', 1, '#d97706'], [18, 10, 'א', 1, '#0e7490'], [14, 10, 'א', 2, '#0891b2'], [12, 10, 'ב', 2, '#f59e0b'], [10, 10, 'א', 3, '#22a3b8'], [8, 10, 'ב', 3, '#fbbf24'], [6, 10, 'א', 4, '#67c5d6']];
+  function egGroups(n, P) {
+    const out = []; let left = n;
+    EG.forEach(([mp, cap, pl, seat, col]) => { if (left <= 0) return; const k = Math.min(cap, left); left -= k; out.push({ n: k, v: mp * (P || 5), mp, col, top: k + ' עובדים', short: String(k), lab: pl + ' · מקום ' + seat, slab: pl + ' · ' + seat }); });
+    return out;
+  }
+  const LG = [['#86efac', 'שכר: מה שמקבלים העובדים'], ['#fcd34d', 'רווח: מה שנשאר לבעלי החלקות']];
+  const egQ = 'במשק ״עין גדי״ ' + m('10') + ' חלקות א, ' + m('10') + ' חלקות ב ו-' + m('45') + ' עובדים. אחרי ההקצאה היעילה: ' + m('730') + ' ארגזים. <b>ארגז נמכר ב-' + m('5') + ' ש״ח.</b>';
+
+  /* ================= the map ================= */
+  S7({
+    id: 'g8map', kick: 'מפת השיעור', kc: 't', title: 'מהתפוקה לכסף: שש תחנות, כלי אחד', steps: 6,
+    build(root, ctx) {
+      root.appendChild(Q('בשיעור 7 שאלנו <b>כמה מייצרים</b>. היום: <b>מי מקבל את הכסף?</b> הכלי היחיד: טבלת ההקצאה, והעובד האחרון בה.'));
+      const C = [
+        ['I', '1. שכר', 'כמה מקבל כל עובד? מה שמכניס העובד האחרון: ' + m('W = VMP') + '.', 'g8w0'],
+        ['C', '2. רווח', 'כמה נשאר לבעל החלקה? הכנסות פחות שכר: ' + m('TP × P − L × W') + '.', 'g8p1'],
+        ['P', '3. מה משנה את השכר', 'מה קורה כשהמחיר עולה, וכשמגיעים או עוזבים עובדים?', 'g8c1'],
+        ['E', '4. שכר מינימום', 'מי מפוטר, ומי מרוויח? בודקים מול סף: ' + m('MP ≥ W / P'), 'g8m1'],
+        ['G', '5. שני מוצרים', 'אי אפשר לחבר קילוגרמים של מוצרים שונים. מקצים לפי שקלים: ' + m('VMP = MP × P') + '.', 'g8v1'],
+        ['N', '6. שכר נתון', 'כמה עובדים להעסיק? כל עוד ' + m('VMP ≥ W') + '.', 'g8v4']];
+      const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px' });
+      C.forEach((c, i) => g.appendChild(rv(card(c[0], c[1], c[2], [go(ctx, c[3], 'לתחנה')]), i + 1)));
+      root.appendChild(g);
+      root.appendChild(h('div.sln', { style: 'margin-top:10px', html: '<b>בסוף המצגת:</b> ריכוז נוסחאות לפי סוג השאלה, שתי שאלות שמזהות את סוג התרגיל, ותרגיל מסכם בהקלדה.' }));
+    }
+  });
+
+  /* ================= station 1: the wage ================= */
+  S7({
+    id: 'g8w0', kick: 'תחנה 1: שכר · שלב 1', kc: 'p', title: 'מארגזים לשקלים: ערך התפוקה השולית (VMP)', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RW); root.appendChild(RB.el);
+      const T = tab(['עובדים', 'חלקה · מקום', 'MP (ארגזים)', '× P', 'VMP (ש״ח)'], EG.slice(0, 5).map(([mp, cap, pl, seat], i) => {
+        const a = [1, 11, 21, 31, 41][i], b = [10, 20, 30, 40, 45][i];
+        return [m(String(a)) + ' עד ' + m(String(b)), [0, pl + ' · ' + seat, pl === 'א' ? 'ta' : 'tb'], [1, m(String(mp)), 'big'], [2, m('× 5'), ''], [i ? 5 : 4, m(mp + ' × 5 = ' + mp * 5), 'ok big']];
+      }));
+      const quiz = rv(qc(ctx, 'ארגז נמכר ב-4 ש״ח. מה ה-VMP של עובד שמוסיף 14 ארגזים?', [
+        { t: m('56') + ' ש״ח', ok: true, why: m('VMP = MP × P = 14 × 4 = 56') + ' ש״ח.' },
+        { t: m('70') + ' ש״ח', why: '70 הוא ה-VMP במחיר 5. המחיר השתנה ל-4.' },
+        { t: m('18') + ' ש״ח', why: 'חיברתם ' + m('14 + 4') + '. ערך הוא כמות כפול מחיר.' }]), 7);
+      root.appendChild(two([Q(egQ + ' כמה <b>כסף</b> מכניס כל עובד?'),
+        A(1, '<b>MP, תפוקה שולית</b> (Marginal Product): כמה ארגזים מוסיף העובד. מוכר משיעור 7: ' + m('24, 18, 14, 12, 10') + '.', 'N'),
+        A(2, '<b>P, מחיר</b> (Price): כמה שקלים מקבלים על ארגז אחד. כאן ' + m('P = 5') + '.', 'P'),
+        A(3, '<b>VMP, ערך התפוקה השולית</b> (Value of Marginal Product): כמה שקלים מכניס העובד. ארגזים כפול מחיר.' + mo('vmp', 'למה כופלים?') + '', 'I'),
+        A(4, '<b>הדגמה:</b> העובד במקום 1 בחלקה ב מוסיף ' + m('24') + ' ארגזים, וכל ארגז שווה ' + m('5') + ': ' + m('24 × 5 = 120') + ' ש״ח.', 'C'),
+        A(5, '<b>אותו חישוב בכל שורה:</b> ' + m('90, 70, 60, 50') + '.', 'C'),
+        A(6, '<b>מה רואים:</b> גם ה-VMP יורד מעובד לעובד. העובד האחרון, ה-45, מכניס ' + m('50') + ' ש״ח.', 'G')],
+        [T.el, rv(fxb('VMP = MP × P', 'ערך התפוקה השולית = תפוקה שולית כפול מחיר'), 3), quiz]));
+      live(ctx, 7, (k, anim) => { RB.set(k < 1 ? 0 : k < 3 ? 1 : 2); T.set(k, anim); T.R[4].forEach(td => td.classList.toggle('lastw', k >= 6)); });
+    }
+  });
+
+  S7({
+    id: 'g8w1', kick: 'תחנה 1: שכר · שלב 2', kc: 'p', title: 'כמה ירוויח עובד? מה שמכניס העובד האחרון', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RW); root.appendChild(RB.el);
+      const CH = stairs(132);
+      const quiz = rv(qc(ctx, 'מחיר ארגז עלה ל-6 ש״ח (אותם 45 עובדים). מה השכר?', [
+        { t: m('60') + ' ש״ח', ok: true, why: 'ההקצאה לא משתנה, והעובד האחרון עדיין מוסיף 10 ארגזים: ' + m('10 × 6 = 60') + '.' },
+        { t: m('50') + ' ש״ח', why: 'השכר תלוי במחיר: ' + m('W = MP × P = 10 × 6') + '.' },
+        { t: m('144') + ' ש״ח', why: 'זה ' + m('24 × 6') + ', מה שמכניס העובד הראשון. השכר נקבע לפי האחרון.' }]), 7);
+      root.appendChild(two([Q('כל העובדים זהים ועוברים בחופשיות בין החלקות, ולכן <b>כולם מקבלים אותו שכר</b>. מהו?'),
+        A(1, '<b>התמונה:</b> כל מדרגה היא קבוצת עובדים, לפי סדר ההקצאה. הגובה: כמה שקלים מכניס כל עובד בקבוצה.', 'N'),
+        A(2, '<b>ננסה שכר ' + m('60') + '.</b> חמשת העובדים האחרונים מכניסים ' + m('50') + ' ועולים ' + m('60') + '. המעסיק מפסיד ' + m('10') + ' על כל אחד מהם ומפטר אותם. השכר הזה לא מחזיק.', 'E'),
+        A(3, '<b>ננסה שכר ' + m('40') + '.</b> העובד האחרון מכניס ' + m('50') + ' ועולה ' + m('40') + '. מעסיק אחר ירוויח אם יציע לו ' + m('45') + ', ואחריו מישהו יציע ' + m('48') + '. התחרות מעלה את השכר.', 'I'),
+        A(4, '<b>השכר מתייצב על ' + m('50') + ':</b> בדיוק מה שמכניס העובד האחרון.', 'C'),
+        A(5, '<b>כולם מקבלים ' + m('50') + ',</b> גם העובדים הראשונים, שמכניסים ' + m('120') + '. ההפרש נשאר אצל בעל החלקה (התחנה הבאה).' + mo('last', 'למה לפי האחרון?') + '', 'G'),
+        A(6, '<b>שלבי העבודה:</b> 1. מוצאים בטבלת ההקצאה את ה-MP של העובד האחרון. 2. כופלים במחיר. 3. זה השכר של כל עובד.', 'P')],
+        [CH.el, rv(fxb('W = VMP = MP × P = 10 × 5 = 50', 'W, שכר (Wage): השכר של כל עובד, לפי העובד האחרון'), 4), quiz]));
+      live(ctx, 7, (k, anim) => { RB.set(k < 4 ? 1 : 3);
+        const lines = k === 2 ? [[60, 'ניסיון: שכר 60', '#dc2626', 1]] : k === 3 ? [[40, 'ניסיון: שכר 40', '#1d4ed8', 1]] : k >= 4 ? [[50, 'W = 50', '#15803d']] : [];
+        CH.draw({ groups: egGroups(45), shown: k >= 1 ? 5 : 0, lines, cut: k === 2 ? 60 : null });
+      });
+    }
+  });
+
+  /* ================= station 2: profit ================= */
+  const one = (vals, col) => vals.map((v, i) => ({ n: 1, v, col, top: 'עובד ' + (i + 1), lab: 'מקום ' + (i + 1) }));
+  S7({
+    id: 'g8p1', kick: 'תחנה 2: רווח · שלב 1', kc: 'p', title: 'כמה מרוויח בעל חלקה ב? הכנסות פחות שכר', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RP); root.appendChild(RB.el);
+      const CH = stairs(132, 270);
+      const T = tab(['שלב', 'מה מחשבים', 'חלקה ב'], [
+        [[1, '1', 'k'], [1, 'עובדים בחלקה, ' + m('L'), ''], [1, m('2'), 'big']],
+        [[2, '2', 'k'], [2, 'תפוקה, ' + m('TP'), ''], [2, m('24 + 12 = 36'), 'big']],
+        [[3, '3', 'k'], [3, 'הכנסות, ' + m('TP × P'), ''], [3, m('36 × 5 = 180'), 'big']],
+        [[4, '4', 'k'], [4, 'שכר, ' + m('L × W'), ''], [4, m('2 × 50 = 100'), 'big']],
+        [[5, '5', 'k'], [5, '<b>רווח</b>', ''], [5, m('180 − 100 = 80'), 'ok big']]], 'sm');
+      root.appendChild(two([Q('״עין גדי״: ארגז ' + m('5') + ' ש״ח, שכר ' + m('50') + ' ש״ח. בכל חלקה ב עובדים ' + m('2') + ' עובדים. <b>מה הרווח של בעל חלקה ב?</b>'),
+        A(1, '<b>שלב 1, כמה עובדים בחלקה:</b> מטבלת ההקצאה. ' + m('L') + ' (Labor) הוא מספר העובדים בחלקה: ' + m('L = 2') + '.', 'N'),
+        A(2, '<b>שלב 2, כמה החלקה מייצרת:</b> ' + m('TP(2) = 36') + ' ארגזים.', 'I'),
+        A(3, '<b>שלב 3, הכנסות:</b> כל הארגזים כפול המחיר, ' + m('36 × 5 = 180') + ' ש״ח.', 'C'),
+        A(4, '<b>שלב 4, שכר:</b> מספר העובדים כפול השכר, ' + m('2 × 50 = 100') + ' ש״ח.', 'E'),
+        A(5, '<b>שלב 5, רווח:</b> ' + m('180 − 100 = 80') + ' ש״ח.', 'G'),
+        A(6, '<b>דרך שנייה, מהתמונה:</b> כל עובד משאיר לבעל החלקה את מה שהוא מכניס מעל השכר. עובד 1: ' + m('120 − 50 = 70') + '. עובד 2: ' + m('60 − 50 = 10') + '. ביחד ' + m('80') + '.' + mo('profit2') + '', 'P'),
+        rv(fxb('TP × P − L × W', 'רווח של בעל חלקה = הכנסות פחות שכר. בקורס שלנו השכר הוא ההוצאה היחידה'), 7)],
+        [T.el, CH.el, rv(leg(LG), 6)], true));
+      live(ctx, 7, (k, anim) => { RB.set(k < 1 ? null : Math.min(k - 1, 4));
+        T.set(k, anim);
+        CH.draw({ groups: one([120, 60], '#d97706'), shown: k >= 2 ? 2 : 0, lines: k >= 4 ? [[50, 'שכר 50', '#15803d']] : [], split: k >= 6 ? 50 : null, plus: true, cap: 'חלקה ב אחת: כמה שקלים מכניס כל אחד משני העובדים שבה' });
+      });
+    }
+  });
+
+  S7({
+    id: 'g8p2', kick: 'תחנה 2: רווח · שלב 2', kc: 'p', title: 'חלקה א: 3 עובדים או 2, אותו רווח', steps: 5,
+    build(root, ctx) {
+      const RB = rib(RP); root.appendChild(RB.el);
+      const CH = stairs(132, 262);
+      const T = tab(['חלקה', m('L'), m('TP'), 'הכנסות', 'שכר', 'רווח'], [
+        [[0, '<b>ב</b>', 'k tb'], [0, m('2'), ''], [0, m('36'), ''], [0, m('180'), ''], [0, m('100'), ''], [0, m('80'), 'ok big']],
+        [[0, '<b>א</b>, עם 3', 'k ta'], [1, m('3'), ''], [1, m('42'), ''], [1, m('42 × 5 = 210'), ''], [1, m('3 × 50 = 150'), ''], [1, m('60'), 'ok big']],
+        [[0, '<b>א</b>, עם 2', 'k ta'], [2, m('2'), ''], [2, m('32'), ''], [2, m('32 × 5 = 160'), ''], [2, m('2 × 50 = 100'), ''], [2, m('60'), 'ok big']]], 'sm');
+      const quiz = rv(qc(ctx, 'מחיר ארגז 6 ש״ח, ולכן השכר 60. מה הרווח של בעל חלקה ב?', [
+        { t: m('96') + ' ש״ח', ok: true, why: 'הכנסות ' + m('36 × 6 = 216') + ', שכר ' + m('2 × 60 = 120') + '. רווח ' + m('216 − 120 = 96') + '.' },
+        { t: m('80') + ' ש״ח', why: '80 הוא הרווח במחיר 5. גם ההכנסות וגם השכר השתנו.' },
+        { t: m('156') + ' ש״ח', why: 'זה ' + m('216 − 60') + ': הורדתם שכר של עובד אחד, ובחלקה ב שני עובדים.' }]), 5);
+      root.appendChild(two([Q('בחמש חלקות א יש ' + m('3') + ' עובדים, ובחמש האחרות רק ' + m('2') + '. <b>איזה בעל חלקה מרוויח יותר?</b>'),
+        A(1, '<b>חלקה א עם 3 עובדים:</b> ' + m('TP(3) = 42') + '. הכנסות ' + m('210') + ', שכר ' + m('150') + ', רווח ' + m('210 − 150 = 60') + ' ש״ח.', 'I'),
+        A(2, '<b>חלקה א עם 2 עובדים:</b> ' + m('TP(2) = 32') + '. הכנסות ' + m('160') + ', שכר ' + m('100') + ', רווח ' + m('160 − 100 = 60') + ' ש״ח.', 'I'),
+        A(3, '<b>אותו רווח.</b> העובד השלישי מכניס ' + m('10 × 5 = 50') + ' ועולה ' + m('50') + '. הוא לא מוסיף לרווח ולא מוריד ממנו.', 'G'),
+        A(4, '<b>הכלל:</b> העובד האחרון מכניס בדיוק את השכר שלו. כל הרווח מגיע מהעובדים שלפניו: ' + m('40 + 20 + 0 = 60') + '.', 'C'), quiz],
+        [T.el, CH.el], true));
+      live(ctx, 5, (k, anim) => { RB.set(k < 3 ? 2 : 4);
+        T.set(k, anim);
+        CH.draw({ groups: one([90, 70, 50], '#0e7490'), shown: k >= 1 ? 3 : 0, lines: k >= 1 ? [[50, 'שכר 50', '#15803d']] : [], split: k >= 3 ? 50 : null, plus: true, cap: 'חלקה א אחת עם 3 עובדים: מה שכל עובד מכניס, ומה נשאר מעל השכר' });
+      });
+    }
+  });
+
+  S7({
+    id: 'g8p3', kick: 'תחנה 2: רווח · בדיקה', kc: 'p', title: 'בדיקה של כל המשק: כל שקל הולך לעובדים או לבעלים', steps: 5,
+    build(root, ctx) {
+      const RB = rib(RP); root.appendChild(RB.el);
+      const CH = stairs(132);
+      const bar = h('div.g8split', h('div.wg', { style: 'flex:2250' }, h('span', { html: m('2,250') }), h('small', 'שכר: 45 עובדים')), h('div.pf', { style: 'flex:1400' }, h('span', { html: m('1,400') }), h('small', 'רווח: 20 בעלי חלקות')));
+      root.appendChild(two([Q('האם החשבון נסגר? <b>ההכנסות של כל המשק צריכות להתחלק בדיוק בין העובדים לבעלי החלקות.</b>'),
+        A(1, '<b>הכנסות המשק:</b> ' + m('730 × 5 = 3,650') + ' ש״ח.', 'I'),
+        A(2, '<b>שכר לכל העובדים:</b> ' + m('45 × 50 = 2,250') + ' ש״ח. בתמונה: השטח הירוק, מתחת לקו השכר.', 'C'),
+        A(3, '<b>רווחי הבעלים:</b> ' + m('10 × 80 + 10 × 60 = 1,400') + ' ש״ח. בתמונה: השטח הצהוב, מעל קו השכר.', 'P'),
+        A(4, '<b>בדיקה:</b> ' + m('2,250 + 1,400 = 3,650') + ' ✓. אם הסכום לא יוצא, יש טעות באחד השלבים.', 'G'),
+        A(5, '<b>מה זוכרים:</b> העובד האחרון קובע את השכר של כולם. מה שהעובדים שלפניו מכניסים מעל השכר נשאר אצל בעלי החלקות.', 'N')],
+        [CH.el, rv(leg(LG), 2), rv(bar, 4), rv(fxb('TP × P = L × W + רווחים', 'הכנסות המשק = סך השכר + סך הרווחים'), 4)], true));
+      live(ctx, 5, (k, anim) => { RB.set(4); CH.draw({ groups: egGroups(45), lines: [[50, 'W = 50', '#15803d']], split: k >= 2 ? 50 : null, grey: k === 2, plus: k >= 3, cap: 'כל 45 העובדים: ירוק מתחת לקו השכר, צהוב מעליו' }); });
+    }
+  });
+
+  /* ================= station 3: what moves the wage ================= */
+  S7({
+    id: 'g8c1', kick: 'תחנה 3: מה משנה את השכר', kc: 'p', title: 'מה מזיז את השכר? מחיר, ומספר העובדים', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RC); root.appendChild(RB.el);
+      const CH = stairs(150, 268);
+      const T = tab(['המצב', 'MP של האחרון', 'שכר ' + m('W'), 'רווח חלקה ב', 'רווח חלקה א'], [
+        [[0, 'מוצא: 45 עובדים, מחיר 5', 'k'], [0, m('10'), ''], [0, m('50'), 'big'], [0, m('80'), ''], [0, m('60'), '']],
+        [[1, 'מחיר ' + m('6'), 'k'], [1, m('10'), ''], [1, m('10 × 6 = 60'), 'big ok'], [1, m('96'), 'ok'], [1, m('72'), 'ok']],
+        [[2, m('55') + ' עובדים', 'k'], [2, m('8'), ''], [3, m('8 × 5 = 40'), 'big no'], [3, m('100'), 'ok'], [3, m('90'), 'ok']],
+        [[4, m('35') + ' עובדים', 'k'], [4, m('12'), ''], [4, m('12 × 5 = 60'), 'big ok'], [4, m('60'), 'no'], [4, m('40'), 'no']]], 'sm');
+      const quiz = rv(qc(ctx, 'למשק נוספו 5 חלקות חדשות מסוג ב (אותם 45 עובדים, ארגז 5 ש״ח). מה יקרה לשכר?', [
+        { t: 'יעלה ל-' + m('60'), ok: true, why: 'יש עכשיו 15 מקומות של 24 ו-15 מקומות של 12. הסדר: 24 (15 עובדים), 18 (10), 14 (10), ו-10 האחרונים במקום של 12. ' + m('12 × 5 = 60') + '.' },
+        { t: 'יישאר ' + m('50'), why: 'נוספו מקומות טובים יותר ממקום 3 בחלקה א (10). העובדים האחרונים עוברים למקום של 12.' },
+        { t: 'יירד ל-' + m('40'), why: 'השכר יורד כשנוספים עובדים. כשנוספות חלקות, העובדים עוברים למקומות טובים יותר והשכר עולה.' }]), 6);
+      root.appendChild(two([Q('מצב המוצא ב״עין גדי״: ' + m('45') + ' עובדים, ארגז ' + m('5') + ' ש״ח, שכר ' + m('50') + '. <b>מה קורה לשכר ולרווח כשמשהו משתנה?</b>'),
+        A(1, '<b>המחיר עולה ל-' + m('6') + '.</b> ההקצאה לא משתנה. השכר: ' + m('10 × 6 = 60') + '. רווח בעל חלקה ב: ' + m('36 × 6 − 2 × 60 = 96') + '. השכר והרווח עלו באותו שיעור, פי ' + m('1.2') + '.' + mo('r-what') + '', 'I'),
+        A(2, '<b>מגיעים עוד 10 עובדים (' + m('55') + ').</b> הם נכנסים למקום הפנוי הטוב ביותר: מקום 3 בחלקות ב, שמוסיף ' + m('8') + '.', 'E'),
+        A(3, 'העובד האחרון מוסיף עכשיו ' + m('8') + ': <b>השכר יורד</b> ל-' + m('8 × 5 = 40') + '. <b>הרווח עולה:</b> חלקה ב ' + m('36 × 5 − 2 × 40 = 100') + ', חלקה א ' + m('42 × 5 − 3 × 40 = 90') + '.', 'E'),
+        A(4, '<b>עוזבים 10 עובדים (' + m('35') + ').</b> האחרון יושב במקום 2 בחלקה ב, ' + m('MP = 12') + ': השכר עולה ל-' + m('60') + ', והרווח יורד (חלקה ב: ' + m('180 − 120 = 60') + ').', 'C'),
+        A(5, '<b>הכלל:</b> יותר עובדים: העובד האחרון מוסיף פחות, השכר יורד, ורווח בעלי החלקות עולה. פחות עובדים: להפך. שינוי במחיר: השכר והרווח משתנים באותו שיעור.' + mo('more', 'למה?') + '', 'G')],
+        [T.el, CH.el, quiz], true));
+      live(ctx, 6, (k, anim) => { RB.set([0, 3, 1, 2, 2, 4, 4][k]);
+        T.set(k, anim);
+        const n = k >= 4 && k < 5 ? 35 : k >= 2 && k < 4 ? 55 : k >= 5 ? 45 : 45, P = k === 1 ? 6 : 5;
+        const g = egGroups(n, P), w = g[g.length - 1].v;
+        CH.draw({ groups: g, xmax: 55, ticks: [0, 50, 100, 150], lines: k === 2 ? [[50, 'השכר הקודם: 50', '#94a3b8', 1]] : [[w, 'W = ' + w, '#15803d']], split: k === 2 ? null : w,
+          cap: k === 1 ? '45 עובדים, מחיר 6: כל המדרגות גבוהות פי 1.2' : n === 55 ? '55 עובדים: נוספה מדרגה נמוכה, של 40' : n === 35 ? '35 עובדים: המדרגה האחרונה היא של 60' : '45 עובדים, מחיר 5: מצב המוצא' });
+      });
+    }
+  });
+
+  /* ================= station 4: minimum wage ================= */
+  S7({
+    id: 'g8m1', kick: 'תחנה 4: שכר מינימום · שלב 1', kc: 'p', title: 'שכר מינימום 65 ש״ח: מי מפוטר?', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RM); root.appendChild(RB.el);
+      const CH = stairs(132);
+      const quiz = rv(qc(ctx, 'ואם שכר המינימום היה 55 ש״ח, כמה עובדים היו מפוטרים?', [
+        { t: m('5'), ok: true, why: 'הסף: ' + m('55 / 5 = 11') + ' ארגזים. רק העובדים שמוסיפים 10 (חמישה) מתחת לסף.' },
+        { t: m('15'), why: 'העובדים שמוסיפים 12 מכניסים ' + m('12 × 5 = 60') + ', יותר מ-55. הם נשארים.' },
+        { t: m('0'), why: '55 גבוה מהשכר בשוק, 50. מי שמכניס רק 50 מפוטר.' }]), 7);
+      root.appendChild(two([Q('השכר בשוק ב״עין גדי״: ' + m('50') + ' ש״ח. <b>הממשלה קובעת שכר מינימום של ' + m('65') + ' ש״ח. כמה עובדים יפוטרו?</b>'),
+        A(1, '<b>שכר מינימום:</b> שכר שהממשלה קובעת, ואסור לשלם פחות ממנו. הוא משפיע רק כשהוא גבוה מהשכר בשוק.', 'N'),
+        A(2, '<b>הכלל של המעסיק:</b> לא משלמים לעובד יותר ממה שהוא מכניס. מעסיקים רק אם ' + m('VMP ≥ W') + '.', 'I'),
+        A(3, '<b>שלב 1, הסף בארגזים:</b> ' + m('MP × 5 ≥ 65') + ', כלומר ' + m('MP ≥ 65 / 5 = 13') + ' ארגזים.' + mo('thr', 'למה מחלקים?') + '', 'P'),
+        A(4, '<b>שלב 2, מי מתחת לסף:</b> מי שמוסיף ' + m('12') + ' (10 עובדים) ומי שמוסיף ' + m('10') + ' (5 עובדים).', 'E'),
+        A(5, '<b>שלב 3, סופרים:</b> ' + m('10 + 5 = 15') + ' מפוטרים. נשארים ' + m('30') + ' עובדים, בשכר ' + m('65') + '.', 'E'),
+        A(6, '<b>שלב 4, התפוקה החדשה:</b> ' + m('730 − 10 × 12 − 5 × 10 = 560') + ' ארגזים.', 'C')],
+        [CH.el, rv(fxb('MP ≥ W / P', 'הסף: מי שמוסיף פחות ממנו מפוטר. כאן 65 / 5 = 13 ארגזים'), 3), quiz]));
+      live(ctx, 7, (k, anim) => { RB.set(k < 3 ? null : [0, 1, 2, 3][k - 3]);
+        const lines = [[50, 'שכר בשוק: 50', k >= 2 ? '#94a3b8' : '#15803d', k >= 2 ? 1 : 0]]; if (k >= 2) lines.push([65, 'שכר מינימום: 65', '#dc2626']);
+        CH.draw({ groups: egGroups(45), lines, cut: k >= 4 ? 65 : null, cap: k >= 5 ? '15 מפוטרים: מי שמכניס פחות מ-65 ש״ח' : null });
+      });
+    }
+  });
+
+  S7({
+    id: 'g8m2', kick: 'תחנה 4: שכר מינימום · שלב 2', kc: 'p', title: 'לפני ואחרי שכר המינימום: מי מרוויח ומי מפסיד?', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RM); root.appendChild(RB.el); RB.set(3);
+      root.appendChild(Q('״עין גדי״, שכר מינימום ' + m('65') + ' ש״ח. אחרי הפיטורים: בחלקה ב נשאר עובד אחד (מקום 1), ובחלקה א שניים (מקומות 1 ו-2).'));
+      root.appendChild(h('div', { style: 'margin-top:8px' }, rules(['מה בודקים', 'לפני: שכר 50', 'אחרי: שכר מינימום 65', 'מה קרה'], [
+        ['N', 'עובדים מועסקים', m('45'), m('30'), m('15') + ' מובטלים'],
+        ['C', 'שכר לעובד', m('50'), m('65'), 'מי שנשאר מקבל ' + m('15') + ' יותר'],
+        ['I', 'סך השכר', m('45 × 50 = 2,250'), m('30 × 65 = 1,950'), 'ירד ב-' + m('300')],
+        ['P', 'תפוקה', m('730'), m('560'), 'ירדה ב-' + m('170') + ' ארגזים'],
+        ['E', 'רווח בעל חלקה ב', m('36 × 5 − 2 × 50 = 80'), m('24 × 5 − 1 × 65 = 55'), 'ירד ב-' + m('25')],
+        ['E', 'רווח בעל חלקה א', m('60'), m('32 × 5 − 2 × 65 = 30'), 'ירד ב-' + m('30')]])));
+      root.appendChild(rv(h('div.sla.f', { style: fv('G') + ';margin-top:8px', html: '<b>מה זוכרים:</b> שכר מינימום מעלה את השכר של מי שנשאר, ויוצר אבטלה. התפוקה יורדת, וגם רווחי הבעלים. בדיקה: ' + m('560 × 5 = 2,800 = 1,950 + 10 × 55 + 10 × 30') + ' ✓.' }), 7));
+    }
+  });
+
+  S7({
+    id: 'g8m3', kick: 'תחנה 4: שכר מינימום · שלב 3', kc: 'p', title: 'ארבעה גבהים של שכר מינימום: מתי אין פיטורים, ומתי יש', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RM); root.appendChild(RB.el);
+      const CH = stairs(132);
+      const T = tab(['שכר מינימום', 'הסף, ' + m('W / 5'), 'מי מתחת לסף', 'מפוטרים'], [
+        [[1, m('40'), 'k big'], [1, m('8'), ''], [1, 'אף אחד', ''], [1, m('0'), 'ok big']],
+        [[2, m('55'), 'k big'], [2, m('11'), ''], [2, 'מי שמוסיף ' + m('10'), ''], [2, m('5'), 'no big']],
+        [[3, m('65'), 'k big'], [3, m('13'), ''], [3, m('12') + ' ו-' + m('10'), ''], [3, m('15'), 'no big']],
+        [[4, m('75'), 'k big'], [4, m('15'), ''], [4, m('14') + ', ' + m('12') + ' ו-' + m('10'), ''], [4, m('25'), 'no big']]], 'sm');
+      const quiz = rv(qc(ctx, 'שכר מינימום של 90 ש״ח. כמה עובדים יישארו מועסקים?', [
+        { t: m('20'), ok: true, why: 'הסף: ' + m('90 / 5 = 18') + '. נשארים מי שמוסיפים 24 (10 עובדים) ומי שמוסיפים 18 (10 עובדים). מי שמכניס בדיוק את השכר נשאר.' },
+        { t: m('10'), why: 'מי שמוסיף 18 מכניס ' + m('18 × 5 = 90') + ', בדיוק השכר. לא מפסידים עליו, ולכן הוא נשאר.' },
+        { t: m('25'), why: '25 הוא מספר המפוטרים. נשארים ' + m('45 − 25 = 20') + '.' }]), 6);
+      root.appendChild(two([Q('אותו משק, ארבעה גבהים של שכר מינימום. <b>בכל שורה אותם שלושה שלבים: סף, מי מתחתיו, כמה מפוטרים.</b>'), T.el,
+        A(5, '<b>מה זוכרים:</b> שכר מינימום נמוך מהשכר בשוק (כאן ' + m('40') + ' מול ' + m('50') + ') לא משנה דבר: השכר נשאר ' + m('50') + ' ואין פיטורים. ככל ששכר המינימום גבוה יותר, הסף עולה, ויותר עובדים מתחתיו.' + mo('below', 'למה?') + '', 'G')],
+        [CH.el, quiz], true));
+      const MW = [0, 40, 55, 65, 75, 75, 75];
+      live(ctx, 6, (k, anim) => { RB.set(k < 1 ? null : k < 5 ? 2 : 3);
+        T.set(k, anim);
+        const lines = [[50, 'שכר בשוק: 50', '#94a3b8', 1]]; if (k >= 1) lines.push([MW[k], 'שכר מינימום: ' + MW[k], '#dc2626']);
+        CH.draw({ groups: egGroups(45), lines, cut: k >= 1 ? MW[k] : null, cap: k >= 1 ? 'שכר מינימום ' + MW[k] + ': המדרגות שמתחת לקו האדום מפוטרות' : null });
+      });
+    }
+  });
+
+  /* ================= station 5: two products ================= */
+  const nRow = (sM, sV, mark) => N7.TT.map((v, i) => [String(i + 1), [0, m(String(v)), ''], [sM, m(String(N7.MT[i])), ''], [sV, m(N7.MT[i] + ' × 2 = ' + N7.VT[i]), 'ta big'], [0, m(String(N7.TC[i])), ''], [sM, m(String(N7.MC[i])), ''], [sV, m(N7.MC[i] + ' × 3 = ' + N7.VC[i]), 'tb big']]);
+  const nHead = ['עובדים', 'TP עגבניות', 'MP', 'VMP ' + m('× 2'), 'TP מלפפונים', 'MP', 'VMP ' + m('× 3')];
+  const nPlots = extra => extra ? [{ name: 'עגבניות', cls: 'ta', mp: N7.VT }, { name: 'מלפפונים', cls: 'tb', mp: N7.VC }, { name: 'מלפפונים, חדשה', cls: 'tb', mp: N7.VC }] : [{ name: 'עגבניות · 2 ש״ח', cls: 'ta', mp: N7.VT }, { name: 'מלפפונים · 3 ש״ח', cls: 'tb', mp: N7.VC }];
+  S7({
+    id: 'g8v1', kick: 'תחנה 5: שני מוצרים · שלב 1', kc: 'p', title: 'שני מוצרים: משווים שקלים, לא קילוגרמים', steps: 5,
+    build(root, ctx) {
+      const RB = rib(RV); root.appendChild(RB.el);
+      const T = tab(nHead, nRow(2, 3), 'sm');
+      root.appendChild(two([Q(n7Story + ' בטבלה: התפוקה הכוללת (TP) של כל חלקה, בק״ג, לפי מספר העובדים בה. <b>לאיזו חלקה שולחים את העובד הראשון?</b>'),
+        A(1, '<b>הבעיה:</b> ק״ג עגבניות וק״ג מלפפונים הם מוצרים שונים. אי אפשר להשוות ' + m('12') + ' ק״ג עגבניות ל-' + m('9') + ' ק״ג מלפפונים, ואי אפשר לחבר אותם.', 'E'),
+        A(2, '<b>שלב 1, MP:</b> כמו תמיד, השורה פחות השורה שמעליה. עגבניות: ' + m('12, 10, 5, 2') + '. מלפפונים: ' + m('9, 6, 4, 2') + '.', 'N'),
+        A(3, '<b>שלב 2, VMP:</b> כופלים כל MP במחיר של המוצר שלו. עגבניות ' + m('× 2') + ', מלפפונים ' + m('× 3') + '. עכשיו הכול בשקלים.', 'I'),
+        A(4, '<b>הדגמה:</b> העובד הראשון בעגבניות מכניס ' + m('12 × 2 = 24') + ' ש״ח. העובד הראשון במלפפונים מכניס ' + m('9 × 3 = 27') + ' ש״ח.', 'C'),
+        A(5, '<b>מה רואים:</b> לפי קילוגרמים העגבניות קודמות (' + m('12') + ' מול ' + m('9') + '). לפי שקלים המלפפונים קודמים (' + m('27') + ' מול ' + m('24') + '). <b>כשיש מחירים, מקצים לפי VMP.</b>' + mo('kilo') + '', 'G')],
+        [T.el, rv(fxb('VMP = MP × P', 'לכל מוצר המחיר שלו'), 3)], true));
+      live(ctx, 5, (k, anim) => { RB.set(k < 3 ? 0 : k < 5 ? 1 : 2); T.set(k, anim); [T.R[0][3], T.R[0][6]].forEach(td => td.classList.toggle('now', k === 4 || k === 5)); });
+    }
+  });
+
+  const ORD = [[1, 0, 27], [0, 0, 24], [0, 1, 20], [1, 1, 18], [1, 2, 12], [0, 2, 10]];   /* plot, seat, VMP: the order of allocation in ״נטף״ */
+  S7({
+    id: 'g8v2', kick: 'תחנה 5: שני מוצרים · שלב 2', kc: 'p', title: 'מקצים לפי VMP: 5 עובדים, ומה השכר?', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RV); root.appendChild(RB.el);
+      const G = seats(nPlots(false), 4);
+      const tot = h('div.g7tot'), NB = nowBox(['בכל מקום: כמה שקלים מכניס העובד שיושב בו (VMP).', 'עובדים 1 ו-2: ' + m('27') + ' ואז ' + m('24') + '.', 'עובדים 3 ו-4: ' + m('20') + ' ואז ' + m('18') + '.', 'עובד 5: ' + m('12') + '. הוא העובד האחרון.']);
+      root.appendChild(two([Q('בחוות ״נטף״ <b>' + m('5') + ' עובדים</b>. איך מחלקים אותם בין שתי החלקות, ומה יהיה השכר?'),
+        A(1, '<b>שלב 3, מקצים לפי VMP יורד.</b> הגבוה ביותר: ' + m('27') + ' (מלפפונים, מקום 1). אחריו ' + m('24') + ' (עגבניות, מקום 1).', 'C'),
+        A(2, 'אחריהם: ' + m('20') + ' (עגבניות, מקום 2) ו-' + m('18') + ' (מלפפונים, מקום 2).', 'C'),
+        A(3, 'העובד החמישי: ' + m('12') + ' (מלפפונים, מקום 3), גבוה מ-' + m('10') + ' (עגבניות, מקום 3).', 'C'),
+        A(4, '<b>שלב 4, השכר:</b> ה-VMP של העובד האחרון, ' + m('W = 12') + ' ש״ח. לא כופלים שוב במחיר: ה-VMP כבר בשקלים.' + mo('wage2') + '', 'G'),
+        A(5, '<b>שלב 5, ערך התפוקה:</b> ' + m('27 + 24 + 20 + 18 + 12 = 101') + ' ש״ח. בדיקה לפי TP: ' + m('22 × 2 + 19 × 3 = 44 + 57 = 101') + ' ✓.', 'I'),
+        A(6, '<b>שלב 6, רווח החווה:</b> ' + m('101 − 5 × 12 = 41') + ' ש״ח. התוצאה: 2 עובדים בעגבניות, 3 במלפפונים.', 'P')],
+        [NB.el, G.el, tot], true));
+      live(ctx, 6, (k, anim) => { RB.set(k < 4 ? 2 : k < 5 ? 3 : 4);
+        const n = k >= 3 ? 5 : k >= 2 ? 4 : k >= 1 ? 2 : 0, L = [];
+        ORD.slice(0, n).forEach(([p, s], i) => L.push([p, s, 'on' + (anim && ((k === 1 && i < 2) || (k === 2 && i >= 2 && i < 4) || (k === 3 && i === 4)) ? ' now' : '') + (k >= 4 && i === 4 ? ' last' : ''), 'עובד ' + (i + 1)]));
+        if (n < 6 && n > 0) { const c = ORD[n]; L.push([c[0], c[1], 'cand', 'הבא בתור']); }
+        G.set(L); NB.set(Math.min(k, 3));
+        tot.innerHTML = k >= 5 ? 'ערך התפוקה: ' + m('101') + ' ש״ח · שכר: ' + m('12') + ' ש״ח' : k >= 4 ? 'שכר: ' + m('W = 12') + ' ש״ח' : 'מושיבים לפי הסכום הגבוה';
+      });
+    }
+  });
+
+  S7({
+    id: 'g8v3', kick: 'תחנה 5: שני מוצרים · שלב 3', kc: 'p', title: 'כמה שווה לחווה חלקת מלפפונים נוספת?', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RX); root.appendChild(RB.el);
+      const G = seats(nPlots(true), 4), tot = h('div.g7tot');
+      root.appendChild(two([Q('אותה חווה, אותם ' + m('5') + ' עובדים. מציעים לחווה חלקת מלפפונים נוספת. <b>מה הסכום המרבי שתסכים לשלם עליה?</b>'),
+        A(1, '<b>הרעיון:</b> חלקה שווה את מה שהיא מוסיפה לערך התפוקה. משווים: ערך התפוקה עם החלקה, פחות ערך התפוקה בלעדיה.', 'N'),
+        A(2, '<b>שלב 1, בלי החלקה:</b> ' + m('27 + 24 + 20 + 18 + 12 = 101') + ' ש״ח (מהשקף הקודם).', 'I'),
+        A(3, '<b>שלב 2, עם החלקה:</b> מקצים מחדש את 5 העובדים על שלוש חלקות. חמשת המקומות הטובים: ' + m('27, 27, 24, 20, 18') + '.', 'C'),
+        A(4, 'ערך התפוקה החדש: ' + m('27 + 27 + 24 + 20 + 18 = 116') + ' ש״ח.', 'C'),
+        A(5, '<b>שלב 3, ההפרש:</b> ' + m('116 − 101 = 15') + ' ש״ח. זה הסכום המרבי שהחווה תסכים לשלם.', 'G'),
+        A(6, '<b>דרך קצרה:</b> עובד אחד עבר ממקום של ' + m('12') + ' למקום של ' + m('27') + ': ' + m('27 − 12 = 15') + '. <b>טעות נפוצה:</b> לענות ' + m('27') + '. החלקה החדשה לא מביאה עובד חדש: היא מקבלת עובד שכבר הכניס ' + m('12') + '.' + mo('plot', 'למה לא 27?') + '', 'E')],
+        [G.el, tot], true));
+      live(ctx, 6, (k, anim) => { RB.set(k < 2 ? null : [0, 1, 2, 3, 3][k - 2]);
+        const L = [];
+        if (k >= 3) { [[1, 0], [0, 0], [0, 1], [1, 1]].forEach(([p, s]) => L.push([p, s, 'on', 'עובד'])); L.push([1, 2, 'gone', 'עזב']); L.push([2, 0, 'mv' + (anim && k === 3 ? ' now' : ''), 'עבר לכאן']); }
+        else ORD.slice(0, 5).forEach(([p, s]) => L.push([p, s, 'on', 'עובד']));
+        G.set(L, k < 3 ? 2 : -1);
+        tot.innerHTML = k >= 5 ? m('116 − 101 = 15') + ' ש״ח' : k >= 4 ? 'עם החלקה: ' + m('116') + ' ש״ח' : k >= 2 ? 'בלי החלקה: ' + m('101') + ' ש״ח' : 'שתי החלקות המקוריות, וחלקה שמציעים לחווה';
+      });
+    }
+  });
+
+  S7({
+    id: 'g8v4', kick: 'תחנה 6: שכר נתון', kc: 'p', title: 'השכר נתון, העובדים לא: כמה עובדים תעסיק החווה?', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RG); root.appendChild(RB.el);
+      const G = seats(nPlots(false), 4);
+      const T = tab(['', 'חישוב', 'ש״ח'], [
+        [[5, 'הכנסות', 'k'], [5, m('27 × 2 + 19 × 3'), ''], [5, m('111'), 'big']],
+        [[6, 'שכר', 'k'], [6, m('6 × 10'), ''], [6, m('60'), 'big']],
+        [[6, '<b>רווח</b>', 'k'], [6, m('111 − 60'), ''], [6, m('51'), 'ok big']]], 'sm');
+      const quiz = rv(qc(ctx, 'השכר עלה ל-15 ש״ח. כמה עובדים תעסיק החווה?', [
+        { t: m('4'), ok: true, why: 'מעסיקים כל עוד VMP לפחות 15: 27, 24, 20, 18. העובד הבא מכניס 12, פחות מ-15.' },
+        { t: m('6'), why: 'עובדים 5 ו-6 מכניסים 12 ו-10, פחות מ-15. החווה מפסידה על כל אחד מהם.' },
+        { t: m('5'), why: 'העובד החמישי מכניס 12 ועולה 15: הפסד של 3. לא מעסיקים אותו.' }]), 7);
+      root.appendChild(two([Q('חוות ״נטף״, שתי החלקות המקוריות. <b>אין הגבלה על מספר העובדים, והשכר בשוק ' + m('10') + ' ש״ח.</b> כמה עובדים תעסיק החווה, ומה הרווח?'),
+        A(1, '<b>הפעם הפוך:</b> עד עכשיו ידענו כמה עובדים, ומצאנו את השכר. עכשיו השכר נתון, ומחפשים כמה עובדים.', 'N'),
+        A(2, '<b>הכלל:</b> מעסיקים עובד כל עוד הוא מכניס לפחות את השכר שלו: ' + m('VMP ≥ W') + '.', 'I'),
+        A(3, '<b>שלב 1, עוברים לפי הסדר:</b> ' + m('27, 24, 20, 18, 12') + '. כולם מעל ' + m('10') + '.', 'C'),
+        A(4, '<b>העובד השישי</b> מכניס ' + m('10') + ', בדיוק השכר: מעסיקים אותו (לא מפסידים עליו). השביעי מכניס ' + m('6') + ': לא מעסיקים.' + mo('eq') + '', 'C'),
+        A(5, '<b>שלב 2, הכנסות:</b> 3 עובדים בעגבניות, ' + m('TP = 27') + ' ק״ג. 3 במלפפונים, ' + m('TP = 19') + ' ק״ג. ' + m('27 × 2 + 19 × 3 = 111') + ' ש״ח.', 'P'),
+        A(6, '<b>שלב 3, רווח:</b> ' + m('111 − 6 × 10 = 51') + ' ש״ח. בדיקה, מה שכל עובד מכניס מעל השכר: ' + m('17 + 14 + 10 + 8 + 2 + 0 = 51') + ' ✓.', 'G')],
+        [G.el, T.el, quiz], true));
+      live(ctx, 7, (k, anim) => { RB.set([0, 1, 1, 1, 2, 3, 4, 4][k]);
+        T.set(k, anim); const L = [], n = k >= 4 ? 6 : k >= 3 ? 5 : 0;
+        ORD.slice(0, n).forEach(([p, s], i) => L.push([p, s, 'on' + (anim && k === 4 && i === 5 ? ' now' : '') + (k >= 4 && i === 5 ? ' last' : ''), 'עובד ' + (i + 1)]));
+        if (k >= 4) { L.push([0, 3, 'gone', 'מתחת ל-10']); L.push([1, 3, 'gone', 'מתחת ל-10']); }
+        G.set(L);
+      });
+    }
+  });
+
+  /* ״ארבל״: minimum-wage claims with two products (the type of the notebook's claims exercise, new story and numbers) */
+  const AR = { TA: [9, 14, 17, 18], TM: [8, 15, 20, 22], PA: 6, PM: 4 };
+  AR.MA = AR.TA.map((v, i) => v - (i ? AR.TA[i - 1] : 0)); AR.MM = AR.TM.map((v, i) => v - (i ? AR.TM[i - 1] : 0));
+  AR.VA = AR.MA.map(v => v * AR.PA); AR.VM = AR.MM.map(v => v * AR.PM);   /* 54, 30, 18, 6 and 32, 28, 20, 8 */
+  S7({
+    id: 'g8v5', kick: 'תחנה 6: שכר נתון · בודקים טענות', kc: 'y', title: 'שכר מינימום בשני מוצרים: איזו טענה נכונה?', steps: 5,
+    build(root, ctx) {
+      const T = tab(['עובדים', 'TP אבוקדו', 'VMP ' + m('× 6'), 'TP מנגו', 'VMP ' + m('× 4')], AR.TA.map((v, i) => [String(i + 1), [0, m(String(v)), ''], [1, m(AR.MA[i] + ' × 6 = ' + AR.VA[i]), 'ta big'], [0, m(String(AR.TM[i])), ''], [1, m(AR.MM[i] + ' × 4 = ' + AR.VM[i]), 'tb big']]), 'sm');
+      const quiz = qc(ctx, 'איזו טענה נכונה?', [
+        { t: 'מינימום 20: 4 עובדים', why: 'בשכר 20 מעסיקים את כל מי שמכניס 20 ומעלה: 54, 32, 30, 28, 20. אלה 5 עובדים.' },
+        { t: 'מינימום 30: 5 עובדים', why: 'בשכר 30 רק שלושה מכניסים 30 ומעלה: 54, 32, 30. מי שמכניס 28 או 20 לא מועסק.' },
+        { t: 'מינימום 30: 3 עובדים', ok: true, why: 'מי שמכניס 30 ומעלה: 54, 32, 30. שלושה עובדים: שניים באבוקדו ואחד במנגו.' },
+        { t: 'מינימום 20: 6 עובדים', why: 'העובד השישי מכניס 18, פחות מ-20. מעסיקים 5.' }]);
+      root.appendChild(two([Q('למשק ״ארבל״ חלקת אבוקדו (ק״ג ב-' + m('6') + ' ש״ח) וחלקת מנגו (ק״ג ב-' + m('4') + ' ש״ח). המשק משלם לעובדיו שכר מינימום, ויכול להעסיק כמה עובדים שירצה.'), T.el, quiz],
+        [h('div.sln', { html: '<b>נסו קודם לבד.</b> אחר כך הפתרון, שלב אחר שלב.' }),
+          A(1, '<b>שלב 1, MP ו-VMP:</b> אבוקדו ' + m('9, 5, 3, 1') + ' כפול ' + m('6') + '. מנגו ' + m('8, 7, 5, 2') + ' כפול ' + m('4') + '.', 'N'),
+          A(2, '<b>שלב 2, מסדרים מהגבוה לנמוך:</b> ' + m('54, 32, 30, 28, 20, 18, 8, 6') + '.', 'I'),
+          A(3, '<b>שלב 3, שכר מינימום ' + m('20') + ':</b> מעסיקים את מי שמכניס ' + m('20') + ' ומעלה: ' + m('54, 32, 30, 28, 20') + '. <b>5 עובדים.</b>', 'C'),
+          A(4, '<b>שלב 4, שכר מינימום ' + m('30') + ':</b> מי שמכניס ' + m('30') + ' ומעלה: ' + m('54, 32, 30') + '. <b>3 עובדים.</b>', 'C'),
+          A(5, '<b>התשובה:</b> ״מינימום 30: 3 עובדים״. בשאלת טענות בודקים כל שכר בנפרד, עם אותה טבלת VMP.', 'G')], true));
+      live(ctx, 5, (k, anim) => {
+        T.set(k, anim);
+        const thr = k === 3 ? 20 : k >= 4 ? 30 : null;
+        T.R.forEach((r, i) => [[r[2], AR.VA[i]], [r[4], AR.VM[i]]].forEach(([td, v]) => { td.classList.toggle('pick', thr !== null && v >= thr); td.classList.toggle('drop', thr !== null && v < thr); }));
+      });
+    }
+  });
+
+  /* ״שקד״: three machines, one product, a given wage (the type of the notebook's factory exercise, new story and numbers) */
+  const SK = { T: [[40, 70, 90, 100], [35, 65, 85, 95], [45, 70, 85, 90]], P: 3, W: 60 };
+  SK.M = SK.T.map(t => t.map((v, i) => v - (i ? t[i - 1] : 0)));   /* 40 30 20 10 · 35 30 20 10 · 45 25 15 5 */
+  S7({
+    id: 'g8v6', kick: 'תחנה 6: שכר נתון · עכשיו אתם', kc: 'y', title: 'מפעל ״שקד״: שלוש מכונות, שכר נתון. כמה עובדים, ומה הרווח?', steps: 0,
+    build(root, ctx) {
+      const RB = rib(RG); root.appendChild(RB.el); RB.set(null);
+      const T = tab(['עובדים', 'TP מכונה א', 'MP', 'TP מכונה ב', 'MP', 'TP מכונה ג', 'MP'], [0, 1, 2, 3].map(i => [String(i + 1)].concat(...[0, 1, 2].map(j => [[0, m(String(SK.T[j][i])), ''], [0, m(String(SK.M[j][i])), SK.M[j][i] >= 20 ? 'pick' : '']]))), 'sm');
+      const hideMark = () => T.R.forEach(r => r.forEach(td => td.classList.remove('pick')));
+      const showMark = () => T.R.forEach((r, i) => [2, 4, 6].forEach((c, j) => r[c].classList.toggle('pick', SK.M[j][i] >= 20)));
+      if (!ctx.static) hideMark();
+      const chk = h('div.sla.f', { style: fv('G') + (ctx.static ? '' : ';visibility:hidden'), html: '<b>בדיקה בסוף:</b> מה שכל עובד מכניס מעל השכר: ' + m('60 + 30 + 0 + 45 + 30 + 0 + 75 + 15 = 255') + ' ✓.' });
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> מהו הסף: כמה צנצנות לפחות צריך עובד להוסיף?', unit: 'צנצנות', ans: 20,
+          ok: 'הסף: השכר חלקי המחיר, 60 / 3 = 20 צנצנות. מוצר אחד, ולכן אפשר לעבוד עם סף בצנצנות.', wrong: { 60: '60 הוא השכר בשקלים. מחלקים במחיר הצנצנת: 60 / 3.', 180: 'כפלתם. מחלקים את השכר במחיר: 60 / 3 = 20.', 3: '3 הוא מחיר הצנצנת. הסף: 60 / 3.' },
+          hint: 'מעסיקים עובד אם מה שהוא מוסיף, כפול 3 ש״ח, מגיע לפחות ל-60 ש״ח.', onOk: showMark }),
+        ask(ctx, { q: '<b>ב.</b> כמה עובדים יעסיק המפעל?', unit: 'עובדים', ans: 8,
+          ok: 'מכונה א: 40, 30, 20 (שלושה). מכונה ב: 35, 30, 20 (שלושה). מכונה ג: 45, 25 (שניים). 3 + 3 + 2 = 8.', wrong: { 5: 'גם מי שמוסיף בדיוק 20 נשאר: הוא מכניס 20 × 3 = 60, בדיוק השכר.', 9: 'העובד השלישי במכונה ג מוסיף 15, פחות מ-20.', 12: 'לא כל העובדים מעל הסף. סופרים רק MP של 20 ומעלה.' },
+          hint: 'סופרים בכל מכונה את העובדים שמוסיפים 20 צנצנות או יותר.' }),
+        ask(ctx, { q: '<b>ג.</b> מהן ההכנסות של המפעל?', unit: 'ש״ח', ans: 735,
+          ok: 'תפוקה: 90 + 85 + 70 = 245 צנצנות. הכנסות: 245 × 3 = 735 ש״ח.', wrong: { 245: '245 הן הצנצנות. כופלים במחיר, 3 ש״ח.', 855: 'לקחתם את התפוקה של 4 עובדים בכל מכונה. במכונות א ו-ב עובדים 3, ובמכונה ג 2.' },
+          hint: 'התפוקה הכוללת של 3 עובדים במכונה א, של 3 במכונה ב ושל 2 במכונה ג. מחברים וכופלים במחיר.' }),
+        ask(ctx, { q: '<b>ד.</b> מה הרווח של בעל המפעל?', unit: 'ש״ח', ans: 255,
+          ok: 'שכר: 8 × 60 = 480. רווח: 735 − 480 = 255 ש״ח.', wrong: { 480: '480 הוא השכר הכולל. רווח = הכנסות פחות שכר.', 675: 'הורדתם שכר של עובד אחד. במפעל 8 עובדים: 8 × 60.', 735: '735 הן ההכנסות. מורידים את השכר.' },
+          hint: 'רווח = הכנסות − מספר העובדים × השכר.', onOk: () => { chk.style.visibility = 'visible'; } })]);
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> במפעל ״שקד״ שלוש מכונות שמייצרות צנצנות ריבה. צנצנת נמכרת ב-' + m('3') + ' ש״ח. אפשר להעסיק כמה עובדים שרוצים, בשכר ' + m('60') + ' ש״ח לעובד.' }), ...qs],
+        [T.el, h('div.slcap', 'התפוקה הכוללת (TP) וה-MP של כל מכונה, בצנצנות, לפי מספר העובדים בה'),
+          h('div.sla.f', { style: fv('P'), html: '<b>שלבי העבודה:</b> 1. הסף ' + m('W / P') + '. 2. מסמנים בכל מכונה את מי שמעל הסף. 3. הכנסות, מהתפוקה הכוללת. 4. רווח.' }),
+          chk], true));
+    }
+  });
+
+  /* ================= formulas by work process ================= */
+  S7({
+    id: 'g8f1', kick: 'ריכוז נוסחאות', kc: 't', title: 'ריכוז נוסחאות: לכל סוג שאלה, מה נתון ומה עושים', steps: 8,
+    build(root, ctx) {
+      root.appendChild(rules(['סוג השאלה', 'מה נתון', 'הנוסחה והשלבים', 'הדגמה מהשיעור'], [
+        ['I', 'שכר בשוק חופשי', 'מספר העובדים, מחיר', m('W = MP × P') + ' של העובד האחרון בטבלת ההקצאה', m('10 × 5 = 50')],
+        ['C', 'רווח של בעל חלקה', 'שכר, מחיר, עובדים בחלקה', m('TP × P − L × W') + ', או סכום של ' + m('VMP − W') + ' על העובדים בחלקה', m('36 × 5 − 2 × 50 = 80')],
+        ['N', 'בדיקת המשק', 'תפוקה, שכר, רווחים', m('TP × P = L × W') + ' + רווחים', m('3,650 = 2,250 + 1,400')],
+        ['P', 'מה משנה את השכר', 'שינוי במחיר או בעובדים', 'מקצים מחדש, מוצאים את העובד האחרון החדש, ושוב ' + m('MP × P'), m('55') + ' עובדים: ' + m('8 × 5 = 40')],
+        ['E', 'שכר מינימום', 'שכר מינימום, מחיר', 'סף ' + m('MP ≥ W / P') + '. מי שמתחת מפוטר. תפוקה חדשה: מורידים את מה שייצרו', m('65 / 5 = 13') + ', ' + m('15') + ' מפוטרים'],
+        ['G', 'שני מוצרים', 'TP ומחיר לכל מוצר', m('VMP = MP × P') + ' לכל מוצר. מקצים לפי VMP. שכר = VMP של האחרון', m('27, 24, 20, 18, 12')],
+        ['N', 'שכר נתון: כמה להעסיק', 'שכר, אין הגבלת עובדים', 'מעסיקים כל עוד ' + m('VMP ≥ W') + '. רווח = הכנסות פחות שכר', m('6') + ' עובדים, ' + m('111 − 60 = 51')],
+        ['C', 'ערך של חלקה נוספת', 'אותם עובדים, חלקה נוספת', 'ערך התפוקה עם החלקה פחות ערך התפוקה בלעדיה', m('116 − 101 = 15')]]));
+    }
+  });
+
+  S7({
+    id: 'g8f2', kick: 'ריכוז נוסחאות · זיהוי', kc: 't', title: 'לפני שמתחילים: שתי שאלות שמזהות את סוג התרגיל', steps: 5,
+    build(root, ctx) {
+      const cell = (k, f, t, html) => rv(h('div.sla.f', { style: fv(f) }, h('h4', t), h('div', { html })), k);
+      root.appendChild(Q('<b>שאלה 1:</b> מה נתון, מספר העובדים או השכר? <b>שאלה 2:</b> מוצר אחד, או כמה מוצרים במחירים שונים?'));
+      root.appendChild(h('div.g8grid', { style: 'margin-top:10px' },
+        h('div'), h('div.hd', 'מוצר אחד'), h('div.hd', 'שני מוצרים, מחיר לכל אחד'),
+        h('div.hd.q', { html: 'נתון מספר העובדים<br>מחפשים שכר' }),
+        cell(1, 'I', 'מקצים לפי MP', 'השכר: ' + m('W = MP × P') + ' של העובד האחרון.<br>״עין גדי״: ' + m('10 × 5 = 50') + '.'),
+        cell(2, 'G', 'מקצים לפי VMP', 'קודם כופלים כל MP במחיר שלו. השכר: ה-VMP של העובד האחרון.<br>״נטף״, 5 עובדים: ' + m('W = 12') + '.'),
+        h('div.hd.q', { html: 'נתון השכר<br>מחפשים כמה עובדים' }),
+        cell(3, 'E', 'סף בארגזים', 'מעסיקים את מי ש-' + m('MP ≥ W / P') + '.<br>שכר מינימום ' + m('65') + ': סף ' + m('13') + '. ״שקד״: סף ' + m('20') + '.'),
+        cell(4, 'C', 'סף בשקלים', 'מעסיקים את מי ש-' + m('VMP ≥ W') + '.<br>״נטף״, שכר ' + m('10') + ': 6 עובדים. ״ארבל״, שכר ' + m('30') + ': 3.')));
+      root.appendChild(rv(h('div.sln', { style: 'margin-top:10px', html: '<b>ובכל ארבעת המקרים:</b> רווח = הכנסות פחות שכר, ' + m('TP × P − L × W') + '. מי שמכניס <b>בדיוק</b> את השכר מועסק.' }), 5));
+    }
+  });
+
+  /* ================= the summary exercise, typed ================= */
+  S7({
+    id: 'g8x1', kick: 'תרגיל מסכם · בהקלדה', kc: 'y', title: 'עכשיו אתם: חוות ״להב״, מהשכר ועד שכר המינימום', steps: 0,
+    build(root, ctx) {
+      const qs = askChain(ctx, [
+        ask(ctx, { q: '<b>א.</b> מהו השכר בשוק חופשי?', unit: 'ש״ח', ans: 40,
+          ok: 'העובד האחרון, ה-22, יושב במקום 3 בחלקה א ומוסיף 10 ארגזים. השכר: 10 × 4 = 40 ש״ח.', wrong: { 10: '10 הוא מה שמוסיף העובד האחרון, בארגזים. השכר בשקלים: כופלים במחיר, 4.', 80: 'זה 20 × 4, מה שמכניס העובד הראשון. השכר נקבע לפי האחרון.', 48: 'זה 12 × 4. עובדים 16 עד 20 מוסיפים 12, אבל האחרון, ה-22, מוסיף 10.' },
+          hint: 'מי העובד האחרון בסדר ההקצאה, וכמה ארגזים הוא מוסיף? כפלו במחיר.' }),
+        ask(ctx, { q: '<b>ב.</b> מה הרווח של בעל חלקה ב? (בכל חלקה ב 2 עובדים.)', unit: 'ש״ח', ans: 32,
+          ok: 'הכנסות: 28 × 4 = 112. שכר: 2 × 40 = 80. רווח: 112 − 80 = 32 ש״ח.', wrong: { 112: '112 הן ההכנסות. מורידים את השכר של שני העובדים.', 72: 'הורדתם שכר של עובד אחד. בחלקה ב שני עובדים: 2 × 40.', 80: '80 הוא השכר שבעל החלקה משלם.' },
+          hint: 'שני עובדים בחלקה ב מייצרים 28 ארגזים. הכנסות פחות השכר של שניהם.' }),
+        ask(ctx, { q: '<b>ג.</b> מה הרווח של בעל חלקה א שבה 3 עובדים?', unit: 'ש״ח', ans: 56,
+          ok: 'הכנסות: 44 × 4 = 176. שכר: 3 × 40 = 120. רווח: 56 ש״ח. גם בחלקה א עם 2 עובדים: 34 × 4 − 80 = 56.', wrong: { 176: '176 הן ההכנסות. מורידים 3 × 40.', 96: 'הורדתם שכר של 2 עובדים. בחלקה הזאת 3.', 136: 'הורדתם שכר של עובד אחד. בחלקה 3 עובדים.' },
+          hint: 'שלושה עובדים בחלקה א מייצרים 44 ארגזים. הכנסות פחות השכר של שלושתם.' }),
+        ask(ctx, { q: '<b>ד.</b> הממשלה קובעת שכר מינימום של 50 ש״ח. כמה עובדים יפוטרו?', unit: 'עובדים', ans: 7,
+          ok: 'הסף: 50 / 4 = 12.5 ארגזים. מתחת לסף: מי שמוסיף 12 (5 עובדים) ומי שמוסיף 10 (2 עובדים). 5 + 2 = 7.', wrong: { 2: 'גם מי שמוסיף 12 מתחת לסף: 12 × 4 = 48, פחות מ-50.', 5: 'גם שני העובדים שמוסיפים 10 מפוטרים.', 12: 'מי שמוסיף 14 מכניס 14 × 4 = 56, יותר מ-50. הוא נשאר.' },
+          hint: 'הסף בארגזים: 50 / 4. מי מוסיף פחות ממנו?' }),
+        ask(ctx, { q: '<b>ה.</b> חוזרים למצב המוצא. אין הגבלה על מספר העובדים, והשכר 30 ש״ח. כמה עובדים יועסקו?', unit: 'עובדים', ans: 30,
+          ok: 'הסף: 30 / 4 = 7.5 ארגזים. חלקה א: 20, 14, 10 (שלושה מקומות). חלקה ב: 16, 12, 8 (שלושה). 3 × 5 + 3 × 5 = 30 עובדים.', wrong: { 22: '22 הוא מספר העובדים במצב המוצא. בשכר 30 כדאי להעסיק גם את מי שמוסיף 8: 8 × 4 = 32.', 25: 'גם מקום 3 בחלקות ב, שמוסיף 8, מעל הסף 7.5.', 40: 'מקום 4 מוסיף 6 בחלקה א ו-4 בחלקה ב, פחות מהסף 7.5.' },
+          hint: 'הסף: 30 / 4 ארגזים. כמה מקומות בכל חלקה מעל הסף, וכמה חלקות יש מכל סוג?' })]);
+      const T = tab(['עובדים בחלקה', 'TP חלקה א', 'MP', 'TP חלקה ב', 'MP'], [[20, 20, 16, 16], [34, 14, 28, 12], [44, 10, 36, 8], [50, 6, 40, 4]].map((r, i) => [String(i + 1), [0, m(String(r[0])), ''], [0, m(String(r[1])), 'ta big'], [0, m(String(r[2])), ''], [0, m(String(r[3])), 'tb big']]), 'sm');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> בחוות ״להב״ ' + m('5') + ' חלקות א ו-' + m('5') + ' חלקות ב, ו-' + m('22') + ' עובדים. מגדלים מוצר אחד, וארגז נמכר ב-' + m('4') + ' ש״ח.' }), ...qs],
+        [T.el, h('div.sla.f', { style: fv('C'), html: '<b>סדר ההקצאה:</b> ' + m('20') + ' (5 עובדים), ' + m('16') + ' (5), ' + m('14') + ' (5), ' + m('12') + ' (5), ואז ' + m('10') + ' (2 עובדים). התפוקה: ' + m('100 + 80 + 70 + 60 + 20 = 330') + ' ארגזים.' }),
+          h('div.sla.f', { style: fv('P'), html: '<b>תזכורת:</b> שכר ' + m('W = MP × P') + ' של האחרון. רווח ' + m('TP × P − L × W') + '. סף ' + m('MP ≥ W / P') + '.' })], true));
+    }
+  });
+  return { tab, stairs, egGroups, rib, mo, MORE, nowBox, fxb, leg, LG, one, RW, RP, RC, RM, RV, RG, RX };
+})();
+
+/* ===== lesson 8, the homework solved gradually (15.12.2026). Shay asked that the solution of the homework be given not only as a written
+   file but also as a gradual solution at the end of the deck, click by click, with the stages of the work and an explanation one click away.
+   h80: how to use it. h81 to h86: exercises 8.1 to 8.6 of homework-lesson-8.pdf (data from ch8_content.py; every number is checked there).
+   ״גבעת עוז״: 6 plots א (TP 20, 36, 48, 56, 60), 4 plots ב (TP 30, 44, 54, 60, 63), 30 workers, crate 4 NIS. ״נווה״: strawberries 6, lettuce 4.
+   ״דקל״: three machines, jar 3 NIS, wage 90. ===== */
+(function () {
+  const { S7, go, card, rules, seats } = G7;
+  const { Q, A, N, two, live, fv } = SLW;
+  const { tab, stairs, rib, mo, MORE, nowBox, fxb, leg, LG, RW, RP, RM, RV, RG, RX } = G8;
+  const PDF = '../../materials/homework-lesson-8.pdf?v=20261215';
+  const KH = n => 'פתרון תרגילי הבית · תרגיל ' + n;
+  /* ״גבעת עוז״: the order of allocation [MP, how many, plot, place] */
+  const GZ = [[30, 4, 'ב', 1, '#d97706'], [20, 6, 'א', 1, '#0e7490'], [16, 6, 'א', 2, '#0891b2'], [14, 4, 'ב', 2, '#f59e0b'], [12, 6, 'א', 3, '#22a3b8'], [10, 4, 'ב', 3, '#fbbf24'], [8, 6, 'א', 4, '#67c5d6']];
+  const gz = (n, P) => { const out = []; let left = n; GZ.forEach(([mp, cap, pl, seat, col]) => { if (left <= 0) return; const k = Math.min(cap, left); left -= k; out.push({ n: k, v: mp * P, col, top: k + ' עובדים', short: String(k), lab: pl + ' · מקום ' + seat, slab: pl + ' · ' + seat }); }); return out; };
+  const gzData = 'בחוות ״גבעת עוז״ ' + m('6') + ' חלקות א, ' + m('4') + ' חלקות ב ו-' + m('30') + ' עובדים. ההקצאה היעילה: ' + m('3') + ' עובדים בכל חלקה, ' + m('504') + ' ארגזים ביום.';
+  const gzTab = () => tab(['עובדים בחלקה', 'TP חלקה א', 'MP א', 'TP חלקה ב', 'MP ב'], [[20, 20, 30, 30], [36, 16, 44, 14], [48, 12, 54, 10], [56, 8, 60, 6]].map((r, i) => [String(i + 1), [0, m(String(r[0])), ''], [0, m(String(r[1])), 'ta big'], [0, m(String(r[2])), ''], [0, m(String(r[3])), 'tb big']]), 'sm');
+  Object.assign(MORE, {
+    'h-how': ['איך עובדים עם הפתרון ההדרגתי', '<ol><li>פותחים את קובץ תרגילי הבית, קוראים את השאלה ומנסים לבד.</li><li>נתקעים? עוברים לשקף של התרגיל, ולוחצים ״הבא״ לחיצה אחר לחיצה. כל לחיצה פותחת שלב אחד.</li><li>הפס הצהוב למעלה מראה באיזה שלב של התהליך אתם. לחיצה על שלב בפס מסבירה מה עושים בו.</li><li>בסוף משווים לפתרון הכתוב בקובץ.</li></ol>'],
+    'h-4th': ['למה לא כדאי עובד רביעי?', 'העובד הרביעי בחלקה א מוסיף ' + m('56 − 48 = 8') + ' ארגזים, כלומר ' + m('8 × 4 = 32') + ' ש״ח. הוא עולה ' + m('40') + '. בעל החלקה ישלם ' + m('40') + ' ויקבל ' + m('32') + ': הרווח יירד ב-' + m('8') + '.'],
+    'h-pct': ['איך מחשבים שינוי באחוזים?', 'השינוי חלקי הערך הקודם, כפול ' + m('100') + '.<div class="ex">שכר: ' + m('(50 − 40) / 40 = 0.25') + ', כלומר ' + m('25%') + '. רווח חלקה ב: ' + m('(120 − 96) / 96 = 0.25') + '. אותו שיעור, כי כל המדרגות גדלו פי ' + m('5 / 4 = 1.25') + '.</div>'],
+    'h-two': ['למה חלקת התותים שווה יותר?', 'חלקת חסה חדשה מעבירה עובד אחד ממקום של ' + m('36') + ' למקום של ' + m('56') + ': ' + m('+20') + '. חלקת תותים חדשה מעבירה שני עובדים: ממקום של ' + m('36') + ' למקום של ' + m('60') + ' (' + m('+24') + '), וממקום של ' + m('40') + ' למקום של ' + m('48') + ' (' + m('+8') + '). ביחד ' + m('+32') + '.']
+  });
+
+  /* ---------- h80: how to use this part ---------- */
+  S7({
+    id: 'h80', kick: 'פתרון תרגילי הבית', kc: 'y', title: 'פתרון תרגילי הבית של שיעור 8, שלב אחר שלב', steps: 0,
+    build(root, ctx) {
+      root.appendChild(Q('פתרון תרגילי הבית מוגש כאן <b>לא רק בקובץ הכתוב</b>, אלא גם <b>כפתרון הדרגתי, לחיצה אחר לחיצה</b>. מומלץ לעבור על שניהם יחד: הקובץ לצד המצגת.' + mo('h-how', 'איך עובדים עם זה?')));
+      const C = [
+        ['I', 'תרגיל 8.1: שכר ורווח', '״גבעת עוז״, ארגז ' + m('4') + ' ש״ח. השכר, הרווח של כל בעל חלקה, בדיקה של כל החווה, ועובד רביעי.', 'h81'],
+        ['E', 'תרגיל 8.2: שכר מינימום', 'שכר מינימום ' + m('50') + ': הסף, מי מפוטר, טבלת לפני ואחרי, ושכר מינימום ' + m('45') + ' ו-' + m('36') + '.', 'h82'],
+        ['G', 'תרגיל 8.3: שני גידולים', '״נווה״, תותים וחסה: הקצאה לפי VMP, שכר ורווח, ואז שכר נתון של ' + m('20') + '.', 'h83'],
+        ['P', 'תרגיל 8.4: מה משנה את השכר', 'מחיר ' + m('5') + ', ' + m('36') + ' עובדים, ' + m('24') + ' עובדים: השכר והרווח בכל מצב, ומסקנה.', 'h84'],
+        ['C', 'תרגיל 8.5: חלקה נוספת', 'כמה שווה חלקת חסה נוספת, וכמה חלקת תותים. ובדיקת טענות על שכר מינימום.', 'h85'],
+        ['N', 'תרגיל 8.6: מפעל עם שלוש מכונות', '״דקל״, שכר ' + m('90') + ': הסף, כמה עובדים, הכנסות, רווח, בדיקה, ושכר ' + m('110') + '.', 'h86']];
+      const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px' });
+      C.forEach(c => g.appendChild(card(c[0], c[1], c[2], [go(ctx, c[3], 'לפתרון')])));
+      root.appendChild(g);
+      root.appendChild(h('div.sla.f', { style: fv('P') + ';margin-top:10px', html: '<b>בכל שקף:</b> הנתונים למעלה, הפס הצהוב מראה את שלבי העבודה ואת השלב הנוכחי, וכל לחיצה פותחת שלב אחד. כפתור 🔍 פותח הסבר נוסף.' + (ctx.static ? '' : ' <a class="lk6" style="font-weight:800" target="_blank" rel="noopener" href="' + PDF + '">לקובץ תרגילי הבית (PDF)</a>') }));
+    }
+  });
+
+  /* ---------- 8.1 ---------- */
+  S7({
+    id: 'h81', kick: KH('8.1') + ' · חלק 1', kc: 'y', title: '8.1: מה השכר, ומה הרווח של כל בעל חלקה?', steps: 7,
+    build(root, ctx) {
+      const RB = rib([['העובד האחרון: MP', 'r-last'], ['VMP = MP × P', 'vmp'], ['השכר W', 'last'], ['רווח: חלקה ב', 'profit2'], ['רווח: חלקה א', 'profit2']]); root.appendChild(RB.el);
+      const CH = stairs(132, 300);
+      const T = tab(['חלקה', m('L'), m('TP'), 'הכנסות', 'שכר', 'רווח'], [
+        [[0, '<b>ב</b>', 'k tb'], [4, m('3'), ''], [4, m('54'), ''], [4, m('54 × 4 = 216'), ''], [4, m('3 × 40 = 120'), ''], [4, m('96'), 'ok big']],
+        [[0, '<b>א</b>', 'k ta'], [5, m('3'), ''], [5, m('48'), ''], [5, m('48 × 4 = 192'), ''], [5, m('3 × 40 = 120'), ''], [5, m('72'), 'ok big']]], 'sm');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ' + gzData + ' ארגז ענבים נמכר ב-' + m('4') + ' ש״ח. כל העובדים מקבלים אותו שכר.' }),
+        A(1, '<b>שלב 1, העובד האחרון:</b> העובד ה-30 יושב במקום 3 בחלקה ב, ומוסיף ' + m('MP = 10') + ' ארגזים.', 'N'),
+        A(2, '<b>שלב 2, לשקלים:</b> ' + m('VMP = MP × P = 10 × 4 = 40') + ' ש״ח.', 'I'),
+        A(3, '<b>שלב 3, השכר:</b> ' + m('W = 40') + ' ש״ח ליום, לכל עובד.' + mo('last', 'למה?'), 'C'),
+        A(4, '<b>שלב 4, חלקה ב:</b> 3 עובדים, ' + m('TP = 54') + '. ' + m('216 − 120 = 96') + ' ש״ח.', 'P'),
+        A(5, '<b>שלב 5, חלקה א:</b> 3 עובדים, ' + m('TP = 48') + '. ' + m('192 − 120 = 72') + ' ש״ח.', 'P'),
+        A(6, '<b>בדיקה מהתמונה:</b> חלקה ב: ' + m('80 + 16 + 0 = 96') + '. חלקה א: ' + m('40 + 24 + 8 = 72') + '.' + mo('profit2'), 'G')],
+        [CH.el, rv(leg(LG), 6), T.el], true));
+      live(ctx, 7, (k, anim) => {
+        RB.set(k < 1 ? null : Math.min(k - 1, 4)); T.set(k, anim);
+        CH.draw({ groups: gz(30, 4), lines: k >= 3 ? [[40, 'W = 40', '#15803d']] : [], split: k >= 6 ? 40 : null, plus: k >= 6, cap: 'כמה שקלים מכניס כל אחד מ-30 העובדים, לפי סדר ההקצאה' });
+        CH.el.querySelectorAll('rect').forEach((r, i, all) => { if (k >= 1 && k < 6 && r === all[all.length - 1]) r.setAttribute('stroke', '#111'), r.setAttribute('stroke-width', '4'); });
+      });
+    }
+  });
+  S7({
+    id: 'h81b', kick: KH('8.1') + ' · חלק 2', kc: 'y', title: '8.1: בדיקה של כל החווה, ועובד רביעי בחלקה א', steps: 6,
+    build(root, ctx) {
+      const RB = rib([['הכנסות החווה', 'r-rev'], ['שכר כל העובדים', 'r-cost'], ['רווחי כל הבעלים', 'profit2'], ['בודקים: שווה?', 'r-value'], ['עובד רביעי: VMP מול W', 'h-4th']]); root.appendChild(RB.el);
+      const bar = h('div.g8split', h('div.wg', { style: 'flex:1200' }, h('span', { html: m('1,200') }), h('small', 'שכר: 30 עובדים')), h('div.pf', { style: 'flex:816' }, h('span', { html: m('816') }), h('small', 'רווחים: 10 בעלים')));
+      const CH = stairs(132, 250);
+      root.appendChild(two([h('div.sld', { html: '<b>מסעיף א:</b> שכר ' + m('40') + ', רווח ' + m('96') + ' לבעל חלקה ב ו-' + m('72') + ' לבעל חלקה א. ' + m('4') + ' חלקות ב, ' + m('6') + ' חלקות א.' }),
+        A(1, '<b>שלב 1, הכנסות החווה:</b> ' + m('504 × 4 = 2,016') + ' ש״ח.', 'I'),
+        A(2, '<b>שלב 2, שכר כל העובדים:</b> ' + m('30 × 40 = 1,200') + ' ש״ח.', 'C'),
+        A(3, '<b>שלב 3, רווחי כל הבעלים:</b> ' + m('4 × 96 + 6 × 72 = 384 + 432 = 816') + ' ש״ח.', 'P'),
+        A(4, '<b>שלב 4, בודקים:</b> ' + m('1,200 + 816 = 2,016') + ' ✓. כל שקל הולך לעובדים או לבעלים.', 'G'),
+        A(5, '<b>סעיף ד, עובד רביעי בחלקה א:</b> מוסיף ' + m('56 − 48 = 8') + ' ארגזים, ' + m('VMP = 8 × 4 = 32') + '.', 'E'),
+        A(6, '<b>מסקנה:</b> ' + m('32 < 40') + '. לא כדאי: הרווח יירד ב-' + m('8') + ' ש״ח.' + mo('h-4th', 'למה?'), 'E')],
+        [rv(bar, 4), rv(fxb('TP × P = L × W + רווחים', 'הכנסות = סך השכר + סך הרווחים'), 4), rv(CH.el, 5)], true));
+      live(ctx, 6, (k, anim) => {
+        RB.set(k < 1 ? null : k < 5 ? k - 1 : 4);
+        CH.draw({ groups: [{ n: 1, v: 80, col: '#0e7490', top: 'עובד 1', lab: 'מקום 1' }, { n: 1, v: 64, col: '#0e7490', top: 'עובד 2', lab: 'מקום 2' }, { n: 1, v: 48, col: '#0e7490', top: 'עובד 3', lab: 'מקום 3' }, { n: 1, v: 32, col: '#94a3b8', top: 'עובד 4?', lab: 'מקום 4' }],
+          lines: [[40, 'שכר 40', '#15803d']], cut: k >= 6 ? 40 : null, cap: 'חלקה א אחת: מה שמכניס כל עובד, והעובד הרביעי' });
+      });
+    }
+  });
+
+  /* ---------- 8.2 ---------- */
+  S7({
+    id: 'h82', kick: KH('8.2') + ' · חלק 1', kc: 'y', title: '8.2: שכר מינימום 50 ש״ח. מי מפוטר?', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RM); root.appendChild(RB.el);
+      const CH = stairs(132, 300);
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ' + gzData + ' ארגז ' + m('4') + ' ש״ח, השכר בשוק ' + m('40') + '. <b>שכר מינימום: ' + m('50') + ' ש״ח.</b>' }),
+        A(1, '<b>שלב 1, הסף:</b> ' + m('MP ≥ W / P = 50 / 4 = 12.5') + ' ארגזים.' + mo('thr', 'למה מחלקים?'), 'P'),
+        A(2, '<b>שלב 2, מי מתחת לסף:</b> מקום 3 בחלקות א (' + m('12') + ', 6 עובדים) ומקום 3 בחלקות ב (' + m('10') + ', 4 עובדים).', 'E'),
+        A(3, '<b>מי נשאר:</b> מי שמוסיף ' + m('14') + ' ומעלה. עובד שמוסיף ' + m('14') + ' מכניס ' + m('14 × 4 = 56') + ', יותר מ-' + m('50') + '.', 'C'),
+        A(4, '<b>שלב 3, כמה מפוטרים:</b> ' + m('6 + 4 = 10') + '. נשארים ' + m('20') + ' עובדים.', 'E'),
+        A(5, '<b>שלב 4, התפוקה:</b> ' + m('504 − 6 × 12 − 4 × 10 = 504 − 72 − 40 = 392') + ' ארגזים.', 'I')],
+        [CH.el, rv(fxb('MP ≥ W / P = 50 / 4 = 12.5', 'מי שמוסיף פחות מ-12.5 ארגזים מפוטר'), 1)], true));
+      live(ctx, 6, (k, anim) => {
+        RB.set(k < 1 ? null : k < 2 ? 0 : k < 4 ? 1 : k < 5 ? 2 : 3);
+        const lines = [[40, 'שכר בשוק: 40', '#94a3b8', 1]]; if (k >= 1) lines.push([50, 'שכר מינימום: 50', '#dc2626']);
+        CH.draw({ groups: gz(30, 4), lines, cut: k >= 2 ? 50 : null, cap: k >= 4 ? '10 מפוטרים: המדרגות המקווקוות' : 'כמה שקלים מכניס כל עובד, לפי סדר ההקצאה' });
+      });
+    }
+  });
+  S7({
+    id: 'h82b', kick: KH('8.2') + ' · חלק 2', kc: 'y', title: '8.2: לפני ואחרי, ושכר מינימום של 45 או 36', steps: 9,
+    build(root, ctx) {
+      const RB = rib(RM); root.appendChild(RB.el); RB.set(3);
+      root.appendChild(rules(['מה בודקים', 'לפני: שכר 40', 'אחרי: שכר מינימום 50', 'מה קרה'], [
+        ['N', 'עובדים מועסקים', m('30'), m('20'), m('10') + ' מובטלים'],
+        ['C', 'שכר לעובד', m('40'), m('50'), 'מי שנשאר מקבל ' + m('10') + ' יותר'],
+        ['I', 'סך השכר', m('30 × 40 = 1,200'), m('20 × 50 = 1,000'), 'ירד ב-' + m('200')],
+        ['P', 'תפוקה', m('504'), m('392'), 'ירדה ב-' + m('112') + ' ארגזים'],
+        ['E', 'רווח בעל חלקה ב', m('96'), m('44 × 4 − 2 × 50 = 76'), 'ירד ב-' + m('20')],
+        ['E', 'רווח בעל חלקה א', m('72'), m('36 × 4 − 2 × 50 = 44'), 'ירד ב-' + m('28')]]));
+      root.appendChild(h('div.slg.even', { style: 'margin-top:8px' },
+        rv(h('div.sla.f', { style: fv('G'), html: '<b>בדיקה:</b> ' + m('392 × 4 = 1,568 = 1,000 + 4 × 76 + 6 × 44') + ' ✓.' }), 7),
+        h('div.stack.l2-tight',
+          rv(h('div.sla.f', { style: fv('P'), html: '<b>שכר מינימום 45:</b> סף ' + m('45 / 4 = 11.25') + '. רק מי שמוסיף ' + m('10') + ' מתחת: <b>' + m('4') + ' מפוטרים.</b>' }), 8),
+          rv(h('div.sla.f', { style: fv('C'), html: '<b>שכר מינימום 36:</b> נמוך מהשכר בשוק, ' + m('40') + '. <b>אין פיטורים, ושום דבר לא משתנה.</b>' + mo('below', 'למה?') }), 9))));
+    }
+  });
+
+  /* ---------- 8.3 ---------- */
+  const NV = { S: [60, 48, 36, 18], L: [56, 40, 24, 12] };
+  const NVO = [[0, 0, 60], [1, 0, 56], [0, 1, 48], [1, 1, 40], [0, 2, 36], [1, 2, 24]];
+  const nvData = 'בחווה ״נווה״ חלקת תותים (ק״ג ב-' + m('6') + ' ש״ח) וחלקת חסה (ק״ג ב-' + m('4') + ' ש״ח). TP תותים: ' + m('10, 18, 24, 27, 28') + '. TP חסה: ' + m('14, 24, 30, 33, 34') + '.';
+  const nvTab = (s1, s2) => tab(['עובד בחלקה', 'MP תותים', 'VMP ' + m('× 6'), 'MP חסה', 'VMP ' + m('× 4')], [[10, 60, 14, 56], [8, 48, 10, 40], [6, 36, 6, 24], [3, 18, 3, 12], [1, 6, 1, 4]].map((r, i) => [String(i + 1), [s1, m(String(r[0])), ''], [s2, m(r[0] + ' × 6 = ' + r[1]), 'ta big'], [s1, m(String(r[2])), ''], [s2, m(r[2] + ' × 4 = ' + r[3]), 'tb big']]), 'sm');
+  S7({
+    id: 'h83', kick: KH('8.3') + ' · חלק 1', kc: 'y', title: '8.3: תותים וחסה, 5 עובדים. איך מקצים, ומה השכר?', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RV); root.appendChild(RB.el);
+      const T = nvTab(1, 2), G = seats([{ name: 'תותים · 6 ש״ח', cls: 'ta', mp: NV.S }, { name: 'חסה · 4 ש״ח', cls: 'tb', mp: NV.L }], 4), tot = h('div.g7tot');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ' + nvData + ' <b>בחווה 5 עובדים.</b>' }),
+        A(1, '<b>שלב 1, MP:</b> השורה פחות השורה שמעליה. תותים ' + m('10, 8, 6, 3, 1') + '. חסה ' + m('14, 10, 6, 3, 1') + '.', 'N'),
+        A(2, '<b>שלב 2, VMP:</b> תותים כפול ' + m('6') + ', חסה כפול ' + m('4') + '.' + mo('kilo', 'למה?'), 'I'),
+        A(3, '<b>שלב 3, מקצים:</b> ' + m('60') + ' (תותים), ' + m('56') + ' (חסה), ' + m('48') + ' (תותים), ' + m('40') + ' (חסה), ' + m('36') + ' (תותים).', 'C'),
+        A(4, '<b>שלב 4, השכר:</b> ה-VMP של העובד החמישי, ' + m('W = 36') + ' ש״ח.' + mo('wage2', 'למה לא כופלים?'), 'G'),
+        A(5, '<b>שלב 5, ערך:</b> ' + m('60 + 56 + 48 + 40 + 36 = 240') + '. בדיקה: ' + m('24 × 6 + 24 × 4 = 240') + ' ✓.', 'P'),
+        A(6, '<b>רווח:</b> ' + m('240 − 5 × 36 = 60') + ' ש״ח. 3 עובדים בתותים, 2 בחסה.', 'P'),
+        A(7, '<b>טעות נפוצה:</b> להקצות לפי MP: החסה (' + m('14') + ' ק״ג) לפני התותים (' + m('10') + '). בשקלים התותים קודמים: ' + m('60') + ' מול ' + m('56') + '.', 'E')],
+        [T.el, G.el, tot], true));
+      live(ctx, 7, (k, anim) => {
+        RB.set(k < 1 ? null : k < 2 ? 0 : k < 3 ? 1 : k < 4 ? 2 : k < 5 ? 3 : 4); T.set(k, anim);
+        const L = []; if (k >= 3) NVO.slice(0, 5).forEach(([p, s], i) => L.push([p, s, 'on' + (k >= 4 && i === 4 ? ' last' : ''), 'עובד ' + (i + 1)]));
+        G.set(L); tot.innerHTML = k >= 6 ? 'שכר ' + m('36') + ' · ערך ' + m('240') + ' · רווח ' + m('60') : k >= 4 ? 'שכר: ' + m('W = 36') + ' ש״ח' : 'בכל מקום: ה-VMP שלו, בשקלים';
+      });
+    }
+  });
+  S7({
+    id: 'h83b', kick: KH('8.3') + ' · חלק 2', kc: 'y', title: '8.3: השכר 20 ש״ח, אין הגבלה על עובדים. כמה עובדים, ומה הרווח?', steps: 6,
+    build(root, ctx) {
+      const RB = rib(RG); root.appendChild(RB.el);
+      const G = seats([{ name: 'תותים · 6 ש״ח', cls: 'ta', mp: NV.S }, { name: 'חסה · 4 ש״ח', cls: 'tb', mp: NV.L }], 4);
+      const T = tab(['', 'חישוב', 'ש״ח'], [[[4, 'הכנסות', 'k'], [4, m('24 × 6 + 30 × 4'), ''], [4, m('264'), 'big']], [[5, 'שכר', 'k'], [5, m('6 × 20'), ''], [5, m('120'), 'big']], [[5, '<b>רווח</b>', 'k'], [5, m('264 − 120'), ''], [5, m('144'), 'ok big']]], 'sm');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> אותה חווה. VMP תותים ' + m('60, 48, 36, 18, 6') + ', חסה ' + m('56, 40, 24, 12, 4') + '. <b>השכר ' + m('20') + ' ש״ח.</b>' }),
+        A(1, '<b>שלב 1, הכלל:</b> מעסיקים כל עוד ' + m('VMP ≥ 20') + '.' + mo('eq'), 'I'),
+        A(2, '<b>שלב 2, מי מעל:</b> ' + m('60, 56, 48, 40, 36, 24') + '. הבא, ' + m('18') + ', מתחת ל-' + m('20') + '.', 'C'),
+        A(3, '<b>שלב 3, סופרים:</b> ' + m('6') + ' עובדים: 3 בתותים, 3 בחסה.', 'C'),
+        A(4, '<b>שלב 4, הכנסות:</b> 3 עובדים בתותים מייצרים ' + m('24') + ' ק״ג, 3 בחסה ' + m('30') + ' ק״ג. ' + m('144 + 120 = 264') + '.', 'P'),
+        A(5, '<b>שלב 5, רווח:</b> ' + m('264 − 6 × 20 = 144') + ' ש״ח.', 'G'),
+        A(6, '<b>בדיקה:</b> מעל השכר: ' + m('40 + 36 + 28 + 20 + 16 + 4 = 144') + ' ✓.', 'G')],
+        [G.el, T.el], true));
+      live(ctx, 6, (k, anim) => {
+        RB.set(k < 1 ? null : [1, 1, 2, 3, 4, 4][k - 1]); T.set(k, anim);
+        const L = []; if (k >= 2) { NVO.forEach(([p, s], i) => L.push([p, s, 'on' + (anim && k === 2 ? ' now' : ''), 'עובד ' + (i + 1)])); L.push([0, 3, 'gone', 'מתחת ל-20']); L.push([1, 3, 'gone', 'מתחת ל-20']); }
+        G.set(L);
+      });
+    }
+  });
+
+  /* ---------- 8.4 ---------- */
+  S7({
+    id: 'h84', kick: KH('8.4'), kc: 'y', title: '8.4: מחיר 5, 36 עובדים, 24 עובדים. מה קורה לשכר ולרווח?', steps: 7,
+    build(root, ctx) {
+      const RB = rib([['מה השתנה?', 'r-what'], ['מקצים מחדש', 'r-realloc'], ['העובד האחרון', 'r-last'], ['שכר', 'last'], ['רווח', 'profit2']]); root.appendChild(RB.el);
+      const CH = stairs(160, 268);
+      const T = tab(['המצב', 'האחרון', 'שכר', 'רווח ב', 'רווח א', 'סך השכר'], [
+        [[0, 'מוצא: 30, מחיר 4', 'k'], [0, m('10'), ''], [0, m('40'), 'big'], [0, m('96'), ''], [0, m('72'), ''], [0, m('1,200'), '']],
+        [[1, 'מחיר ' + m('5'), 'k'], [1, m('10'), ''], [2, m('50'), 'big ok'], [2, m('120'), 'ok'], [2, m('90'), 'ok'], [2, m('1,500'), '']],
+        [[3, m('36') + ' עובדים', 'k'], [3, m('8'), ''], [4, m('32'), 'big no'], [4, m('120'), 'ok'], [4, m('96'), 'ok'], [4, m('1,152'), '']],
+        [[5, m('24') + ' עובדים', 'k'], [5, m('12'), ''], [6, m('48'), 'big ok'], [6, m('80'), 'no'], [6, m('48'), 'no'], [6, m('1,152'), '']]], 'sm');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ' + gzData + ' מצב המוצא (8.1): ארגז ' + m('4') + ', שכר ' + m('40') + '. כל סעיף מתחיל ממצב המוצא.' }),
+        A(1, '<b>א. מחיר 5:</b> ההקצאה לא משתנה, האחרון מוסיף ' + m('10') + '.', 'I'),
+        A(2, 'שכר ' + m('10 × 5 = 50') + '. רווח ב ' + m('54 × 5 − 150 = 120') + ', רווח א ' + m('48 × 5 − 150 = 90') + '. הכול עלה ב-' + m('25%') + '.' + mo('h-pct', 'איך באחוזים?'), 'I'),
+        A(3, '<b>ב. 36 עובדים:</b> 6 החדשים נכנסים למקום 4 בחלקות א, ' + m('MP = 8') + '.', 'E'),
+        A(4, 'שכר ' + m('8 × 4 = 32') + '. רווח ב ' + m('216 − 3 × 32 = 120') + ', רווח א (4 עובדים) ' + m('224 − 4 × 32 = 96') + '.' + mo('more', 'למה השכר יורד?'), 'E'),
+        A(5, '<b>ג. 24 עובדים:</b> עוזבים 4 ממקום 3 בחלקות ב ו-2 ממקום 3 בחלקות א. האחרון: מקום 3 בחלקה א, ' + m('MP = 12') + '.', 'C'),
+        A(6, 'שכר ' + m('12 × 4 = 48') + '. רווח ב ' + m('176 − 96 = 80') + ', רווח א ' + m('48') + ' (עם 3 או עם 2 עובדים).', 'C'),
+        A(7, '<b>מסקנה:</b> מחיר עולה: השכר והרווח עולים באותו שיעור. יותר עובדים: השכר יורד, הרווח עולה. פחות עובדים: להפך.', 'G')],
+        [T.el, CH.el], true));
+      live(ctx, 7, (k, anim) => {
+        RB.set(k < 1 ? null : [0, 3, 1, 3, 2, 4, 4][k - 1]); T.set(k, anim);
+        const n = k >= 5 && k < 7 ? 24 : k >= 3 && k < 5 ? 36 : 30, P = k >= 1 && k < 3 ? 5 : 4, g = gz(n, P), w = g[g.length - 1].v;
+        CH.draw({ groups: g, xmax: 36, ticks: [0, 50, 100, 150], lines: [[w, 'W = ' + w, '#15803d']], split: w, cap: n + ' עובדים, ארגז ' + P + ' ש״ח: ירוק = שכר, צהוב = רווח' });
+      });
+    }
+  });
+
+  /* ---------- 8.5 ---------- */
+  S7({
+    id: 'h85', kick: KH('8.5') + ' · חלק 1', kc: 'y', title: '8.5: כמה שווה חלקת חסה נוספת? וחלקת תותים נוספת?', steps: 7,
+    build(root, ctx) {
+      const RB = rib(RX); root.appendChild(RB.el);
+      const mk = extra => seats([{ name: 'תותים', cls: 'ta', mp: NV.S }, { name: 'חסה', cls: 'tb', mp: NV.L }, extra === 'L' ? { name: 'חסה, חדשה', cls: 'tb', mp: NV.L } : { name: 'תותים, חדשה', cls: 'ta', mp: NV.S }], 3);
+      const GL = mk('L'), GS = mk('S'), box = h('div', GL.el), tot = h('div.g7tot');
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ״נווה״, 5 עובדים: 3 בתותים, 2 בחסה. ערך התפוקה: ' + m('240') + ' ש״ח. VMP תותים ' + m('60, 48, 36') + ', חסה ' + m('56, 40, 24') + '.' }),
+        A(1, '<b>שלב 1, בלי חלקה נוספת:</b> ' + m('240') + ' ש״ח (מ-8.3).', 'N'),
+        A(2, '<b>חסה נוספת, שלב 2:</b> חמשת המקומות הטובים: ' + m('60, 56, 56, 48, 40') + '. העובד ממקום 3 בתותים (' + m('36') + ') עובר לחלקת החסה החדשה.', 'C'),
+        A(3, '<b>שלבים 3 ו-4:</b> ' + m('60 + 56 + 56 + 48 + 40 = 260') + '. ההפרש: ' + m('260 − 240 = 20') + ' ש״ח.', 'G'),
+        A(4, '<b>תותים נוספת, שלב 2:</b> המקומות הטובים: ' + m('60, 60, 56, 48, 48') + '. שני עובדים עוברים לחלקה החדשה.', 'C'),
+        A(5, '<b>שלבים 3 ו-4:</b> ' + m('60 + 60 + 56 + 48 + 48 = 272') + '. ההפרש: ' + m('272 − 240 = 32') + ' ש״ח.', 'G'),
+        A(6, '<b>תשובה:</b> חלקת תותים שווה יותר: ' + m('32') + ' מול ' + m('20') + '.' + mo('h-two', 'למה?'), 'P')],
+        [box, tot], true));
+      live(ctx, 7, (k, anim) => {
+        RB.set(k < 1 ? null : [0, 1, 3, 1, 3, 3, 3][k - 1]);
+        const useS = k >= 4; if (box.firstChild !== (useS ? GS.el : GL.el)) box.replaceChildren(useS ? GS.el : GL.el);
+        if (!useS) {
+          const L = [[0, 0, 'on', 'עובד'], [0, 1, 'on', 'עובד'], [1, 0, 'on', 'עובד'], [1, 1, 'on', 'עובד']];
+          if (k >= 2) { L.push([0, 2, 'gone', 'עזב']); L.push([2, 0, 'mv' + (anim && k === 2 ? ' now' : ''), 'עבר לכאן']); } else L.push([0, 2, 'on', 'עובד']);
+          GL.set(L, k < 2 ? 2 : -1);
+          tot.innerHTML = k >= 3 ? 'חסה נוספת: ' + m('260 − 240 = 20') + ' ש״ח' : 'בלי חלקה נוספת: ' + m('240') + ' ש״ח';
+        } else {
+          GS.set([[0, 0, 'on', 'עובד'], [0, 1, 'on', 'עובד'], [1, 0, 'on', 'עובד'], [0, 2, 'gone', 'עזב'], [1, 1, 'gone', 'עזב'], [2, 0, 'mv' + (anim && k === 4 ? ' now' : ''), 'עבר לכאן'], [2, 1, 'mv' + (anim && k === 4 ? ' now' : ''), 'עבר לכאן']]);
+          tot.innerHTML = k >= 5 ? 'תותים נוספת: ' + m('272 − 240 = 32') + ' ש״ח' : 'חלקת תותים נוספת: מקצים מחדש';
+        }
+      });
+    }
+  });
+  S7({
+    id: 'h85b', kick: KH('8.5') + ' · חלק 2', kc: 'y', title: '8.5: שכר מינימום בשני גידולים. איזו טענה נכונה?', steps: 6,
+    build(root, ctx) {
+      const RB = rib([['VMP לכל מקום', 'kilo'], ['מסדרים מהגבוה לנמוך', 'r-order'], ['בודקים כל שכר', 'eq'], ['סופרים ומשווים לטענה', 'r-count']]); root.appendChild(RB.el);
+      const T = nvTab(0, 0); const VS = [60, 48, 36, 18, 6], VL = [56, 40, 24, 12, 4];
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ״נווה״, שתי החלקות המקוריות. החווה יכולה להעסיק כמה עובדים שתרצה, ומשלמת שכר מינימום.' }),
+        h('div.sla', { html: '<b>הטענות:</b> 1. מינימום ' + m('30') + ': 6 עובדים. 2. מינימום ' + m('45') + ': 3 עובדים. 3. מינימום ' + m('45') + ': 4 עובדים. 4. מינימום ' + m('30') + ': 4 עובדים.' }),
+        A(1, '<b>שלב 2, מסדרים:</b> ' + m('60, 56, 48, 40, 36, 24, 18, 12, 6, 4') + '.', 'I'),
+        A(2, '<b>שכר ' + m('30') + ':</b> מי שמכניס ' + m('30') + ' ומעלה: ' + m('60, 56, 48, 40, 36') + '. <b>5 עובדים.</b> טענות 1 ו-4 שגויות.', 'C'),
+        A(4, '<b>שכר ' + m('45') + ':</b> ' + m('60, 56, 48') + '. <b>3 עובדים.</b> טענה 2 נכונה, טענה 3 שגויה.', 'C'),
+        A(6, '<b>התשובה: טענה 2.</b> בשאלת טענות בודקים כל שכר בנפרד, עם אותה טבלת VMP.', 'G')],
+        [T.el], true));
+      live(ctx, 6, (k, anim) => {
+        RB.set(k < 1 ? 0 : k < 2 ? 1 : k < 6 ? (k % 2 ? 3 : 2) : 3);
+        const thr = k >= 2 && k < 4 ? 30 : k >= 4 ? 45 : null;
+        T.R.forEach((r, i) => [[r[2], VS[i]], [r[4], VL[i]]].forEach(([td, v]) => { td.classList.toggle('pick', thr !== null && v >= thr); td.classList.toggle('drop', thr !== null && v < thr); }));
+      });
+    }
+  });
+
+  /* ---------- 8.6 ---------- */
+  const DK = { A: [60, 40, 30, 15], B: [50, 45, 25, 15], C: [70, 35, 20, 10] };
+  const dkTab = s => tab(['עובדים', 'MP א', 'VMP א', 'MP ב', 'VMP ב', 'MP ג', 'VMP ג'], [0, 1, 2, 3].map(i => [String(i + 1)].concat(...['A', 'B', 'C'].map(j => [[0, m(String(DK[j][i])), ''], [s, m(String(DK[j][i] * 3)), 'big']]))), 'sm');
+  const dkMark = (T, thr) => T.R.forEach((r, i) => ['A', 'B', 'C'].forEach((j, c) => { const td = r[2 + 2 * c], v = DK[j][i] * 3; td.classList.toggle('pick', thr != null && v >= thr); td.classList.toggle('drop', thr != null && v < thr); }));
+  const dkData = 'במפעל ״דקל״ שלוש מכונות. TP מכונה א: ' + m('60, 100, 130, 145') + '. מכונה ב: ' + m('50, 95, 120, 135') + '. מכונה ג: ' + m('70, 105, 125, 135') + '. צנצנת ' + m('3') + ' ש״ח, שכר ' + m('90') + ' ש״ח, אפשר להעסיק כמה עובדים שרוצים.';
+  S7({
+    id: 'h86', kick: KH('8.6') + ' · חלק 1', kc: 'y', title: '8.6: מפעל ״דקל״. כמה עובדים, ומה הרווח?', steps: 6,
+    build(root, ctx) {
+      const RB = rib([['MP ו-VMP', 'vmp'], ['הסף: W / P', 'thr'], ['סופרים ליד כל מכונה', 'r-count'], ['הכנסות', 'r-rev'], ['רווח', 'profit2']]); root.appendChild(RB.el);
+      const T = dkTab(1);
+      root.appendChild(two([h('div.sld', { html: '<b>הנתונים:</b> ' + dkData }),
+        A(1, '<b>שלב 1, MP ו-VMP:</b> השורה פחות השורה שמעליה, ואז כפול ' + m('3') + '.', 'N'),
+        A(2, '<b>שלב 2, הסף:</b> ' + m('90 / 3 = 30') + ' צנצנות. בשקלים: ' + m('VMP ≥ 90') + '.' + mo('thr', 'למה מחלקים?'), 'P'),
+        A(3, '<b>שלב 3, סופרים:</b> מכונה א: ' + m('60, 40, 30') + ' (3). מכונה ב: ' + m('50, 45') + ' (2). מכונה ג: ' + m('70, 35') + ' (2). <b>' + m('7') + ' עובדים.</b>', 'C'),
+        A(4, '<b>שלב 4, הכנסות:</b> תפוקה ' + m('130 + 95 + 105 = 330') + ' צנצנות. ' + m('330 × 3 = 990') + ' ש״ח.', 'I'),
+        A(5, '<b>שלב 5, רווח:</b> שכר ' + m('7 × 90 = 630') + '. רווח ' + m('990 − 630 = 360') + ' ש״ח.', 'G'),
+        A(6, '<b>שימו לב:</b> העובד השלישי במכונה א מוסיף בדיוק ' + m('30') + ', ומכניס בדיוק ' + m('90') + '. מעסיקים אותו.' + mo('eq'), 'E')],
+        [T.el, rv(fxb('MP ≥ W / P = 90 / 3 = 30', 'מוצר אחד: אפשר לעבוד עם סף ביחידות'), 2)], true));
+      live(ctx, 6, (k, anim) => { RB.set(k < 1 ? null : Math.min(k - 1, 4)); T.set(k, anim); dkMark(T, k >= 3 ? 90 : null); });
+    }
+  });
+  S7({
+    id: 'h86b', kick: KH('8.6') + ' · חלק 2', kc: 'y', title: '8.6: בדיקה בדרך שנייה, והשכר עולה ל-110', steps: 5,
+    build(root, ctx) {
+      const RB = rib([['מעל השכר, לכל עובד', 'profit2'], ['סף חדש', 'thr'], ['סופרים מחדש', 'r-count'], ['רווח חדש', 'profit2']]); root.appendChild(RB.el);
+      const T = dkTab(0);
+      root.appendChild(two([h('div.sld', { html: '<b>מחלק 1:</b> ' + m('7') + ' עובדים, הכנסות ' + m('990') + ', רווח ' + m('360') + '.' }),
+        A(1, '<b>בדיקה, מה שכל עובד מכניס מעל ' + m('90') + ':</b> מכונה א ' + m('90 + 30 + 0 = 120') + ', מכונה ב ' + m('60 + 45 = 105') + ', מכונה ג ' + m('120 + 15 = 135') + '. ' + m('120 + 105 + 135 = 360') + ' ✓.', 'G'),
+        A(2, '<b>שכר 110, הסף:</b> ' + m('110 / 3 ≈ 36.67') + ' צנצנות. בשקלים: ' + m('VMP ≥ 110') + '.', 'P'),
+        A(3, '<b>סופרים:</b> מכונה א ' + m('180, 120') + ' (2), מכונה ב ' + m('150, 135') + ' (2), מכונה ג ' + m('210') + ' (1). <b>' + m('5') + ' עובדים.</b>', 'C'),
+        A(4, '<b>רווח:</b> הכנסות ' + m('(100 + 95 + 70) × 3 = 795') + '. שכר ' + m('5 × 110 = 550') + '. רווח ' + m('795 − 550 = 245') + ' ש״ח.', 'I'),
+        A(5, '<b>מסקנה:</b> שכר גבוה יותר: פחות עובדים (' + m('7') + ' ← ' + m('5') + ') ורווח נמוך יותר (' + m('360') + ' ← ' + m('245') + ').', 'E')],
+        [T.el], true));
+      live(ctx, 5, (k, anim) => { RB.set(k < 1 ? null : [0, 1, 2, 3, 3][k - 1]); dkMark(T, k >= 3 ? 110 : k >= 1 && k < 2 ? 90 : k >= 2 ? null : null); });
+    }
+  });
+})();
+
 /* ===== lesson 8 (DRAFT for 15.12.2026): wages and profit. On 08.12.2026 Shay taught lesson 7 up to slide 26 (efficient allocation),
-   so the wage slides of lesson 7 (w1 to w3, v1 to v3, q7b) move here unchanged. Built from the lesson 7 file list; this file adds
-   the cover, a two-slide recap from lesson 7 (arul, a2), the summary and the end, and keeps only these slides. ===== */
+   so wages moved here. On 15.12.2026 the wage part was rebuilt and extended in l8_g.js (gradual layer, staged solutions, staircase charts,
+   formulas by work process); of the old wage slides only v3 (live sheet) and q7b (four questions) remain. This file adds the cover,
+   a two-slide recap from lesson 7 (arul, a2), the summary and the end, and keeps only the lesson 8 slides in their order. ===== */
 slide({
   id: 'cover8', kick: '', title: 'שיעור 8: שכר ורווח', steps: 0,
   build(root, ctx) {
     ctx.container.classList.add('cv');
     const pg = ctx.container.parentElement; if (pg && pg.classList.contains('pslide')) pg.classList.add('cv');
-    const chips = ['🔁 חזרה: הקצאה יעילה', '💰 שכר = ערך התפוקה השולית', '🏡 רווח של בעל חלקה', '⚖️ שכר מינימום', '🍅 שני מוצרים, שני מחירים'];
+    const chips = ['🔁 חזרה: הקצאה יעילה', '💰 שכר = ערך התפוקה השולית', '🏡 רווח של בעל חלקה', '📈 מה משנה את השכר', '⚖️ שכר מינימום', '🍅 שני מוצרים, שני מחירים', '🧮 ריכוז נוסחאות'];
     root.appendChild(h('div.cvw', h('div.orb.o1'), h('div.orb.o2'), h('div.orb.o3'),
-      h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 8 · 15.12.2026 <span class="draft7">טיוטה</span>' }),
+      h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 8 · 15.12.2026' }),
       h('h1', 'שכר ורווח', h('span.ac', 'כל עובד מקבל את מה שמוסיף העובד האחרון')),
-      h('div.st', 'ממשיכים מההקצאה היעילה של שיעור 7. מה ששווה העובד האחרון קובע את השכר של כולם, ומכאן הרווח של בעלי החלקות, שכר מינימום, ושני מוצרים במחירים שונים.'),
+      h('div.st', 'ממשיכים מההקצאה היעילה של שיעור 7. מה שמכניס העובד האחרון קובע את השכר של כולם. מכאן: הרווח של בעלי החלקות, מה משנה את השכר, שכר מינימום, שני מוצרים במחירים שונים, וכמה עובדים להעסיק בשכר נתון.'),
       h('div.chips', { style: 'max-width:66%' }, chips.map(c => h('span', c))),
       h('div.tw', h('div.mmt', 'כמה שווה עובד?'), h('div', { html: '<svg viewBox="0 0 160 160" aria-hidden="true">' + ART.sweat + '</svg>' }), h('div.mmb', 'כמו האחרון שנכנס')),
       h('div.ft', { html: '<b>ד״ר שי צבאן</b> · המרכז האקדמי רופין · סמסטר א׳ תשפ״ז' })));
@@ -6024,16 +7012,18 @@ slide({
 (function () {
   const { S7, go, card } = G7;
   S7({
-    id: 'sum8', kick: 'סיכום', kc: 't', title: 'סיכום שיעור 8: שכר ורווח בשקף אחד', steps: 6,
+    id: 'sum8', kick: 'סיכום', kc: 't', title: 'סיכום שיעור 8: שכר ורווח בשקף אחד', steps: 8,
     build(root, ctx) {
       const C = [
         ['N', 'מאיפה מגיע ה-MP', 'מההקצאה היעילה של שיעור 7: ה-MP של העובד האחרון בטבלת ההקצאה.', '״עין גדי״: ' + m('45') + ' עובדים, ' + m('730') + ' ארגזים, האחרון מוסיף ' + m('10') + '.', 'a2', 'לטבלת ההקצאה'],
-        ['P', 'שכר בשוק חופשי', m('W = VMP = MP × P') + ' של העובד האחרון. כל העובדים מקבלים אותו שכר.', m('10 × 5 = 50') + ' ש״ח.', 'w1', 'לשכר'],
-        ['I', 'רווח של בעל חלקה', 'הכנסות פחות שכר: ' + m('TP × P − L × W') + '.', 'חלקה ב, 2 עובדים: ' + m('36 × 5 − 2 × 50 = 80') + ' ש״ח.', 'w2', 'לרווח'],
-        ['E', 'שכר מינימום', 'מעסיקים עובד רק אם ' + m('MP × P ≥ W') + '. מי שמוסיף פחות מ-' + m('W / P') + ' מפוטר.', 'מינימום 65: ' + m('65 / 5 = 13') + ' ארגזים.', 'w3', 'לשכר מינימום'],
-        ['G', 'שני מוצרים', 'אי אפשר לחבר קילוגרמים של מוצרים שונים. מקצים לפי ' + m('VMP = MP × P') + ', כלומר לפי שקלים.', '״נטף״: מלפפון ראשון ' + m('9 × 3 = 27') + ', עגבנייה ראשונה ' + m('12 × 2 = 24') + '.', 'v1', 'לשני מוצרים'],
-        ['C', 'כמה עובדים להעסיק', 'כשהשכר נתון ואין הגבלה על עובדים: מעסיקים כל עוד ' + m('VMP ≥ W') + '.', '״נטף״, שכר ' + m('10') + ': ' + m('6') + ' עובדים, רווח ' + m('111 − 60 = 51') + ' ש״ח.', 'v2', 'לשכר נתון']];
-      const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr))' });
+        ['I', 'שכר בשוק חופשי', m('W = VMP = MP × P') + ' של העובד האחרון. כל העובדים מקבלים אותו שכר.', m('10 × 5 = 50') + ' ש״ח.', 'g8w1', 'לשכר'],
+        ['C', 'רווח של בעל חלקה', 'הכנסות פחות שכר: ' + m('TP × P − L × W') + '. העובד האחרון מכניס בדיוק את שכרו.', 'חלקה ב: ' + m('36 × 5 − 2 × 50 = 80') + ' ש״ח.', 'g8p1', 'לרווח'],
+        ['P', 'מה משנה את השכר', 'יותר עובדים: השכר יורד והרווח עולה. פחות עובדים: להפך. שינוי במחיר: שניהם משתנים באותו שיעור.', m('55') + ' עובדים: ' + m('8 × 5 = 40') + ' ש״ח.', 'g8c1', 'לשינויים'],
+        ['E', 'שכר מינימום', 'סף: ' + m('MP ≥ W / P') + '. מי שמתחת לסף מפוטר. שכר מינימום נמוך מהשכר בשוק לא משנה דבר.', 'מינימום ' + m('65') + ': סף ' + m('13') + ', ' + m('15') + ' מפוטרים.', 'g8m1', 'לשכר מינימום'],
+        ['G', 'שני מוצרים', 'אי אפשר לחבר קילוגרמים של מוצרים שונים. מקצים לפי ' + m('VMP = MP × P') + ', והשכר הוא ה-VMP של האחרון.', '״נטף״: ' + m('27, 24, 20, 18, 12') + '. שכר ' + m('12') + '.', 'g8v1', 'לשני מוצרים'],
+        ['C', 'ערך של חלקה נוספת', 'ערך התפוקה עם החלקה, פחות ערך התפוקה בלעדיה. אותם עובדים, מוקצים מחדש.', m('116 − 101 = 15') + ' ש״ח.', 'g8v3', 'לחלקה נוספת'],
+        ['N', 'שכר נתון: כמה להעסיק', 'כשהשכר נתון ואין הגבלה על עובדים: מעסיקים כל עוד ' + m('VMP ≥ W') + '.', '״נטף״, שכר ' + m('10') + ': ' + m('6') + ' עובדים, רווח ' + m('51') + ' ש״ח.', 'g8v4', 'לשכר נתון']];
+      const g = h('div.g7sum');
       C.forEach((c, i) => g.appendChild(rv(card(c[0], c[1], c[2] + '<div class="ex">' + c[3] + '</div>', [go(ctx, c[4], c[5])]), i + 1)));
       root.appendChild(g);
     }
@@ -6046,9 +7036,9 @@ slide({
     const go = (id, t) => ctx.static ? h('span.chip', t) : h('span.chip', { role: 'button', style: 'cursor:pointer', onclick: () => Deck.go(id) }, t);
     const lk = (href, t) => ctx.static ? null : h('a.lk6', { href, target: '_blank', rel: 'noopener', style: 'font-weight:700' }, t);
     root.appendChild(h('div.t6map', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
-      h('div.card.l2-subm', h('h3', '📮 מטלות להגשה'), h('div', { html: '<b>עד 15.12.2026:</b> מטלה 6, סחר בינלאומי, 6.16 עד 6.25.<br><b>עד 22.12.2026:</b> מטלה 7, עקומה משותפת והקצאה יעילה, 7.17 עד 7.26.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' })),
-      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'גיליון חי, ארבע שאלות אמריקאיות, ותרגילי הבית של שיעור 8 עם פתרון מפורט.' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('v3', 'גיליון: שכר ורווח'), go('q7b', 'שאלות: שכר'), lk('../../materials/homework-lesson-8.pdf?v=20261208', 'תרגילי בית 8 (PDF)'))),
+      h('div.card.l2-subm', h('h3', '📮 מטלות להגשה'), h('div', { html: '<b>עד 15.12.2026:</b> מטלה 6, סחר בינלאומי, 6.16 עד 6.25.<br><b>עד 22.12.2026:</b> מטלה 7, עקומה משותפת והקצאה יעילה, 7.17 עד 7.26.<br><b>מטלה 8,</b> שכר ורווח, 8.13 עד 8.22: מועד ההגשה יפורסם בשיעור ובמודל.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' })),
+      h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: 'תרגיל מסכם בהקלדה, גיליון חי, ארבע שאלות אמריקאיות, ותרגילי הבית של שיעור 8 עם פתרון מפורט בשלבים.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('h80', 'פתרון הדרגתי של תרגילי הבית'), go('g8x1', 'תרגיל מסכם'), go('v3', 'גיליון: שכר ורווח'), go('q7b', 'שאלות: שכר'), go('g8f1', 'ריכוז נוסחאות'), lk('../../materials/homework-lesson-8.pdf?v=20261215', 'תרגילי בית 8 (PDF)'), lk('../../materials/lesson8-mcq.pdf?v=20261215', 'מטלה 8 (PDF)'))),
       h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'כל העובדים מקבלים את מה שמוסיף העובד האחרון, כפול המחיר. מה שמוסיפים העובדים שלפניו נשאר אצל בעלי החלקות.' })),
       h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div', { html: 'הנושא הבא במחברת: עקומת היצע ופונקציית ייצור.' }))));
   }
@@ -6056,11 +7046,13 @@ slide({
 
 /* ---------- lesson 8 keeps only its own slides, in this order ---------- */
 (function () {
-  const ORDER = ['cover8', 'arul', 'a2', 'w1', 'w2', 'w3', 'v1', 'v2', 'v3', 'q7b', 'sum8', 'end8'];
+  const ORDER = ['cover8', 'g8map', 'arul', 'a2', 'g8w0', 'g8w1', 'g8p1', 'g8p2', 'g8p3', 'g8c1', 'g8m1', 'g8m2', 'g8m3',
+    'g8v1', 'g8v2', 'g8v3', 'v3', 'g8v4', 'g8v5', 'g8v6', 'g8f1', 'g8f2', 'g8x1', 'q7b', 'sum8', 'end8',
+    'h80', 'h81', 'h81b', 'h82', 'h82b', 'h83', 'h83b', 'h84', 'h85', 'h85b', 'h86', 'h86b'];
   const S = Deck.slides;
   for (let i = S.length - 1; i >= 0; i--) if (!ORDER.includes(S[i].id)) S.splice(i, 1);
   S.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-  const K = { arul: 'חזרה משיעור 7 · הכללים', a2: 'חזרה משיעור 7 · ״עין גדי״', w1: 'תחנה 1: שכר', w2: 'תחנה 2: רווח', w3: 'תחנה 3: שכר מינימום', v1: 'תחנה 4: שני מוצרים', v2: 'תחנה 4: שני מוצרים', q7b: 'תרגול' };
+  const K = { arul: 'חזרה משיעור 7 · הכללים', a2: 'חזרה משיעור 7 · ״עין גדי״', v3: 'תחנה 5: שני מוצרים · בגיליון', q7b: 'תרגול · שאלות אמריקאיות' };
   S.forEach(s => { if (K[s.id]) s.kick = K[s.id]; });
   ['w2', 'v2'].forEach(id => {
     const d = S.find(x => x.id === id); if (!d || d.__fit7) return; d.__fit7 = true; const b = d.build;
@@ -6074,6 +7066,8 @@ slide({
     };
   });
   if (GLOSS.mp7) GLOSS.mp7.slide = 'a2';
+  if (GLOSS.vmp7) GLOSS.vmp7.slide = 'g8w0';
+  if (GLOSS.minw7) GLOSS.minw7.slide = 'g8m1';
   Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !ORDER.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
 })();
 
