@@ -6731,6 +6731,71 @@ const G9 = (() => {
   .xsg:has(.n9mark) .xlhost .xl-g td,.xsg:has(.n9mark) .xlhost .xl-g th.xl-rn{height:23px!important;font-size:15px}
   .g9cart{display:flex;gap:8px;align-items:center;justify-content:center;font-size:44px;line-height:1}
   .g9cart span{display:inline-block}
+  /* motion: new chart elements draw, pop, sweep or grow; old ones stay still */
+  .g9ch svg .g9l{animation:g9draw .8s cubic-bezier(.3,.7,.4,1) both}
+  @keyframes g9draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+  .g9ch svg .g9p{transform-box:fill-box;transform-origin:center;animation:g9pop .45s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes g9pop{from{transform:scale(0);opacity:0}}
+  .g9ch svg .g9f{animation:g9fade .5s ease-out both}
+  @keyframes g9fade{from{opacity:0}}
+  .g9ch svg .g9s{transform-box:fill-box;transform-origin:0 50%;animation:g9sx .6s ease-out both}
+  @keyframes g9sx{from{transform:scaleX(0)}}
+  .g9ch svg .g9u{transform-box:fill-box;transform-origin:50% 100%;animation:g9sy .6s cubic-bezier(.3,.8,.4,1) both}
+  .g9ch svg .g9dn{transform-box:fill-box;transform-origin:50% 0;animation:g9sy .5s ease-out both}
+  @keyframes g9sy{from{transform:scaleY(0)}}
+  .slz .sla.rv.on,.slz .sln.rv.on{animation:g9in .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes g9in{from{opacity:0;transform:translateX(26px)}}
+  table.g8t td.now>span{display:inline-block;animation:g9pop .45s cubic-bezier(.3,1.6,.5,1) both}
+  table.g8t td.now{animation:g9glow 1.2s ease-out both}
+  @keyframes g9glow{from{background:#fff1b8}}
+  .pslide .g9ch svg *,.pslide .slz .rv.on,.pslide table.g8t td,.pslide table.g8t td>span,.pslide .g9mood,.pslide .g9mood *{animation:none!important}
+  @media (prefers-reduced-motion:reduce){.g9ch svg *,.slz .rv.on,table.g8t td,table.g8t td>span{animation:none!important}}
+  /* guess first: the class commits to an answer, and the stages check it */
+  .g9gs{border:2px dashed #8b5cf6;background:#faf5ff;border-radius:12px;padding:5px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15.5px;line-height:1.35}
+  .g9gs .gq{font-weight:600}.g9gs .gq b{color:#6d28d9}
+  .g9gs .gbs{display:flex;gap:6px;flex-wrap:wrap}
+  .g9gs .gb{font:700 15px Rubik,Heebo,sans-serif;border:1.5px solid #c4b5fd;background:#fff;color:#4c1d95;border-radius:99px;padding:2px 12px;cursor:pointer}
+  .g9gs .gb:hover:not(:disabled){background:#ede9fe}
+  .g9gs .gb.pick{background:#7c3aed;color:#fff;border-color:#7c3aed}
+  .g9gs .gb.ok{background:#dcfce7;border-color:#15803d;color:#14532d}.g9gs .gb.ok::after{content:' ✓'}
+  .g9gs .gb.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;text-decoration:line-through}
+  .g9gs .gb:disabled{cursor:default}
+  .g9gs .gm{flex:1 1 100%;font-size:14.5px;color:#475569}.g9gs .gm b{color:#16213a}
+  .g9gs.shown{border-style:solid;border-color:#86d0a3;background:#f0fdf4}.g9gs.shown .gq b{color:#15803d}
+  .g9gs.shown .gm{animation:g9fade .5s both}
+  /* the cart's mood in the header */
+  .sh{position:relative}.sh:has(>.g9mood){padding-left:316px}
+  .g9mood{position:absolute;left:0;top:-6px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:2px 12px 2px 6px;max-width:300px;box-shadow:0 2px 8px rgba(22,33,58,.08)}
+  .g9mood svg{width:46px;height:46px;flex:none}
+  .g9mood div{font-size:14.5px;font-weight:700;line-height:1.3;color:#16213a}
+  .g9mood.ok{border-color:#86d0a3;background:#f0fdf4}.g9mood.meh{border-color:#f0b429;background:#fffbeb}.g9mood.sad{border-color:#fca5a5;background:#fef2f2}
+  .g9mood.bump{animation:g9bump .55s ease-out}
+  @keyframes g9bump{35%{transform:scale(1.1)}}
+  .g9mug .stm{animation:g9steam 1.8s ease-in-out infinite}
+  @keyframes g9steam{50%{transform:translateY(-5px);opacity:.45}}
+  /* each station has its own colour and icon in the header, as on the map */
+  .sh .kick.s1{background:#a16207}.sh .kick.s2{background:#475569}.sh .kick.s3{background:#1d4ed8}.sh .kick.s4{background:#dc2626}.sh .kick.s5{background:#15803d}.sh .kick.s6{background:#be185d}
+  .sh:has(>.kick.s1){--sc:#a16207}.sh:has(>.kick.s2){--sc:#475569}.sh:has(>.kick.s3){--sc:#1d4ed8}.sh:has(>.kick.s4){--sc:#dc2626}.sh:has(>.kick.s5){--sc:#15803d}.sh:has(>.kick.s6){--sc:#be185d}
+  .sh:has(>.kick[class*=" s"]){padding-bottom:7px;background:linear-gradient(to left,var(--sc) 0,var(--sc) 22%,transparent 80%) bottom/100% 3px no-repeat}
+  /* the price lab */
+  .g9lab .g9ch{cursor:ns-resize;touch-action:none;user-select:none}
+  .g9ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .g9ctl button{font:700 15px Rubik,Heebo,sans-serif;border:1.5px solid #cbd5e1;background:#fff;color:#16213a;border-radius:10px;padding:3px 10px;cursor:pointer}
+  .g9ctl button:hover{background:#eef4ff}
+  .g9ctl button.on{background:#16213a;color:#fff;border-color:#16213a}
+  .g9ctl .pv{font:900 22px Rubik,Heebo,sans-serif;min-width:92px;text-align:center;color:#16213a}
+  .g9ctl .sep{width:1px;height:26px;background:#cbd5e1;margin:0 4px}
+  .g9dash{border-radius:14px;border:2px solid #cbd5e1;background:#fff;padding:6px 12px;display:flex;flex-direction:column;gap:4px}
+  .g9dash .hd{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;line-height:1.35;min-height:58px}
+  .g9dash .hd svg{width:54px;height:54px;flex:none}
+  .g9dash .rw{font-size:15.5px;line-height:1.4;min-height:2.8em;border-top:1px dashed #e2e8f0;padding-top:3px}
+  .g9dash.z0{border-color:#fca5a5;background:#fffafa}.g9dash.z1{border-color:#f0b429;background:#fffdf5}.g9dash.z2{border-color:#86d0a3;background:#f7fdf9}
+  .g9task{display:flex;flex-direction:column;gap:4px}
+  .g9task div{font-size:15px;line-height:1.38;border-radius:10px;padding:4px 10px;background:#f1f3f8;border-inline-start:4px solid #94a3b8;min-height:2.75em}
+  .g9task div.done{background:#e6f7ec;border-color:#15803d}
+  .g9task div.done::before{content:'✓ ';color:#15803d;font-weight:900}
+  .g9task div.done{animation:g9bump .5s ease-out}
+  .g9leg{font-size:14px;color:#475569;line-height:1.4;margin-top:4px}
   `;
   document.head.appendChild(st);
 
@@ -6747,43 +6812,95 @@ const G9 = (() => {
   function cchart(o) {
     const AR = 'g9ar' + (++CC);
     const W = 620, H = o.H || 330, L = 50, R = 104, T = 16, B = 46, XM = o.xmax || 7.6, YM = o.ymax || 34;
-    const sx = q => L + q / XM * (W - L - R), sy = v => H - B - v / YM * (H - T - B);
+    const sx = q => L + q / XM * (W - L - R), sy = v => H - B - v / YM * (H - T - B), inv = y => (H - B - y) / (H - T - B) * YM;
     const el = h('div.g9ch');
     const tx = (x, y, s, a, c, fs) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '" fill="' + (c || '#16213a') + '" font-size="' + (fs || 15) + '" stroke="#fff" stroke-width="3" paint-order="stroke">' + s + '</text>';
+    /* every element has a key; an element whose key was not in the previous drawing is new, and only new elements move */
+    let seen = new Set(), seenN = {};
     function draw(s) {
+      const an = !s.still, now = new Set(), nowN = {};
+      const fresh = key => { now.add(key); return an && !seen.has(key); };
+      const C = (f, cls, d) => f ? ' class="' + cls + '"' + (d ? ' style="animation-delay:' + d.toFixed(2) + 's"' : '') : '';
       let g = '';
       for (let v = 0; v <= YM; v += (o.gs || 5)) g += '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (W - R) + '" y2="' + sy(v) + '" stroke="#eef1f6" stroke-width="1.2"/>' + tx(L - 8, sy(v) + 5, v, 'end', '#64748b', 13);
       for (let q = 0; q <= Math.floor(XM); q++) g += '<line x1="' + sx(q) + '" y1="' + (H - B) + '" x2="' + sx(q) + '" y2="' + (H - B + 5) + '" stroke="#16213a" stroke-width="1.6"/>' + tx(sx(q), H - B + 20, q, 'middle', '#16213a', 14);
       g += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R + 6) + '" y2="' + (H - B) + '" stroke="#16213a" stroke-width="2.2"/><line x1="' + L + '" y1="' + (H - B) + '" x2="' + L + '" y2="' + (T - 4) + '" stroke="#16213a" stroke-width="2.2"/>';
       g += tx(W - R + 4, H - 8, o.xl || ('Q, ' + QL), 'end', '#44506b', 13.5) + tx(L + 6, T + 4, o.yl || 'ש״ח', 'start', '#44506b', 13.5);
-      (s.bands || []).forEach(([a, b, c]) => { g += '<rect x="' + L + '" y="' + sy(b) + '" width="' + (W - R - L) + '" height="' + (sy(a) - sy(b)) + '" fill="' + c + '" opacity=".55"/>'; });
+      (s.bands || []).forEach(([a, b, c]) => { g += '<rect' + C(fresh('b' + a + b), 'g9f') + ' x="' + L + '" y="' + sy(b) + '" width="' + (W - R - L) + '" height="' + (sy(a) - sy(b)) + '" fill="' + c + '" opacity=".55"/>'; });
       let top = '';
-      /* areas: [q, from, to, fill, stroke, label]: a rectangle from Q = 0 to q, between two heights (revenue, cost, profit) */
+      /* areas: [q, from, to, fill, stroke, label]: a rectangle from Q = 0 to q, between two heights (revenue, cost, profit); it grows from its lower edge */
       (s.rects || []).forEach(([q, a, b, f, c, lab, lx]) => {
-        const y0 = sy(Math.max(a, b)), y1 = sy(Math.min(a, b));
-        g += '<rect x="' + L + '" y="' + y0 + '" width="' + (sx(q) - L) + '" height="' + (y1 - y0) + '" fill="' + f + '" stroke="' + c + '" stroke-width="2"/>';
-        if (lab) top += tx(lx != null ? sx(lx) : (L + sx(q)) / 2, (y0 + y1) / 2 + 5, lab, 'middle', c, 15);
+        const y0 = sy(Math.max(a, b)), y1 = sy(Math.min(a, b)), nw = fresh('r' + q + ',' + a + ',' + b + f);
+        g += '<rect' + C(nw, 'g9u') + ' x="' + L + '" y="' + y0 + '" width="' + (sx(q) - L) + '" height="' + (y1 - y0) + '" fill="' + f + '" stroke="' + c + '" stroke-width="2"/>';
+        if (lab) top += '<g' + C(fresh('rl' + q + a + b + lab), 'g9f', nw ? .35 : 0) + '>' + tx(lx != null ? sx(lx) : (L + sx(q)) / 2, (y0 + y1) / 2 + 5, lab, 'middle', c, 15) + '</g>';
       });
-      (s.prices || []).forEach(([p, lab, c]) => { g += '<line x1="' + L + '" y1="' + sy(p) + '" x2="' + (W - R + 4) + '" y2="' + sy(p) + '" stroke="' + c + '" stroke-width="2.6" stroke-dasharray="8 5"/>' + tx(W - R + 8, sy(p) + 5, lab, 'start', c, 15); });
+      (s.prices || []).forEach(([p, lab, c]) => { const nw = fresh('p' + p + lab); g += '<line' + C(nw, 'g9s') + ' x1="' + L + '" y1="' + sy(p) + '" x2="' + (W - R + 4) + '" y2="' + sy(p) + '" stroke="' + c + '" stroke-width="2.6" stroke-dasharray="8 5"/><g' + C(nw, 'g9f', .4) + '>' + tx(W - R + 8, sy(p) + 5, lab, 'start', c, 15) + '</g>'; });
+      /* a series is drawn point by point: the part drawn before stays, the new part draws itself and its points pop in order */
       (s.series || []).forEach(se => {
-        const pts = se.pts.slice(0, se.n == null ? 99 : se.n).filter(p => p[1] <= YM + 0.01);
-        if (pts.length > 1) g += '<polyline fill="none" stroke="' + se.c + '" stroke-width="' + (se.w || 3.4) + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + ' points="' + pts.map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ') + '"/>';
-        if (se.dots !== false) pts.forEach(p => { g += '<circle cx="' + sx(p[0]) + '" cy="' + sy(p[1]) + '" r="' + (se.r || 5) + '" fill="' + se.c + '" stroke="#fff" stroke-width="2"/>'; });
-        if (se.lab && pts.length === se.pts.filter(p => p[1] <= YM + 0.01).length && pts.length) { const p = pts[pts.length - 1]; g += tx(sx(p[0]) + 9, sy(p[1]) + (se.dy || 5), se.lab, 'start', se.c, 16); }
+        const K = se.k || se.lab || (se.c + se.pts[0]);
+        const pts = se.pts.slice(0, se.n == null ? 99 : se.n).filter(p => p[1] <= YM + 0.01), n = pts.length;
+        const pn = an ? Math.min(seenN[K] || 0, n) : n, a0 = Math.max(pn - 1, 0), seg = pts.slice(a0);
+        nowN[K] = n;
+        const dur = Math.min(0.9, 0.3 + 0.12 * Math.max(seg.length - 1, 0));
+        const P = p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1);
+        const at = ' fill="none" stroke="' + se.c + '" stroke-width="' + (se.w || 3.4) + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '');
+        if (se.line !== false) {
+          const old = pts.slice(0, Math.min(pn, n));
+          if (old.length > 1) g += '<polyline' + at + ' points="' + old.map(P).join(' ') + '"/>';
+          if (n > pn && seg.length > 1) g += '<polyline' + at + (se.dash ? ' class="g9f"' : ' pathLength="1" class="g9l" style="animation-duration:' + dur.toFixed(2) + 's"') + ' points="' + seg.map(P).join(' ') + '"/>';
+        }
+        if (se.dots !== false) pts.forEach((p, i) => { const nw = an && i >= pn, d = seg.length > 1 ? dur * (i - a0) / (seg.length - 1) : 0; g += '<circle' + C(nw, 'g9p', d) + ' cx="' + sx(p[0]) + '" cy="' + sy(p[1]) + '" r="' + (se.r || 5) + '" fill="' + se.c + '" stroke="#fff" stroke-width="2"/>'; });
+        if (se.lab && n === se.pts.filter(p => p[1] <= YM + 0.01).length && n) { const p = pts[n - 1]; g += '<g' + C(fresh('L' + K), 'g9f', n > pn ? dur : 0) + '>' + tx(sx(p[0]) + 9, sy(p[1]) + (se.dy || 5), se.lab, 'start', se.c, 16) + '</g>'; }
       });
       /* drops: [q, v, color, label]: a dashed line from the point down to the quantity axis */
-      (s.drops || []).forEach(([q, v, c, lab]) => { g += '<line x1="' + sx(q) + '" y1="' + sy(v) + '" x2="' + sx(q) + '" y2="' + (H - B) + '" stroke="' + c + '" stroke-width="2.4" stroke-dasharray="5 4"/>' + (lab ? tx(sx(q), H - B - 7, lab, 'middle', c, 14) : ''); });
+      (s.drops || []).forEach(([q, v, c, lab]) => { g += '<g' + C(fresh('d' + q + ',' + v), 'g9dn') + '><line x1="' + sx(q) + '" y1="' + sy(v) + '" x2="' + sx(q) + '" y2="' + (H - B) + '" stroke="' + c + '" stroke-width="2.4" stroke-dasharray="5 4"/>' + (lab ? tx(sx(q), H - B - 7, lab, 'middle', c, 14) : '') + '</g>'; });
       /* gaps: [q, from, to, color, label]: a two-headed arrow between two curves at the same quantity */
-      (s.gaps || []).forEach(([q, a, b, c, lab, anc]) => { g += '<line x1="' + sx(q) + '" y1="' + sy(a) + '" x2="' + sx(q) + '" y2="' + sy(b) + '" stroke="' + c + '" stroke-width="2.6" marker-start="url(#' + AR + c.slice(1) + ')" marker-end="url(#' + AR + c.slice(1) + ')"/>' + (anc === 'below' ? tx(sx(q), sy(Math.min(a, b)) + 20, lab, 'middle', c, 14.5) : tx(sx(q) + (anc === 'end' ? -8 : 8), (sy(a) + sy(b)) / 2 + 5, lab, anc || 'start', c, 14.5)); });
+      (s.gaps || []).forEach(([q, a, b, c, lab, anc]) => { g += '<g' + C(fresh('g' + q + ',' + a + ',' + b), 'g9p') + '><line x1="' + sx(q) + '" y1="' + sy(a) + '" x2="' + sx(q) + '" y2="' + sy(b) + '" stroke="' + c + '" stroke-width="2.6" marker-start="url(#' + AR + c.slice(1) + ')" marker-end="url(#' + AR + c.slice(1) + ')"/>' + (anc === 'below' ? tx(sx(q), sy(Math.min(a, b)) + 20, lab, 'middle', c, 14.5) : tx(sx(q) + (anc === 'end' ? -8 : 8), (sy(a) + sy(b)) / 2 + 5, lab, anc || 'start', c, 14.5)) + '</g>'; });
       /* checks: [q, v, ok]: is this unit worth making? a green tick or a red cross beside the point */
-      (s.checks || []).forEach(([q, v, ok]) => { const c = ok ? '#15803d' : '#dc2626'; g += '<circle cx="' + sx(q) + '" cy="' + sy(v) + '" r="9" fill="none" stroke="' + c + '" stroke-width="3"/>' + tx(sx(q) - 2, sy(v) - 14, ok ? '✓' : '✗', 'middle', c, 17); });
-      (s.marks || []).forEach(([q, v, lab, c, dy, anc]) => { g += '<circle cx="' + sx(q) + '" cy="' + sy(v) + '" r="10" fill="none" stroke="' + c + '" stroke-width="3"/>' + (lab ? tx(sx(q) + (anc === 'end' ? -14 : anc === 'start' ? 14 : 0), sy(v) + (dy || -16), lab, anc || 'middle', c, 15) : ''); });
-      (s.notes || []).forEach(([q, v, t, c, anc]) => { g += tx(sx(q), sy(v), t, anc || 'middle', c || '#16213a', 14); });
+      (s.checks || []).forEach(([q, v, ok]) => { const c = ok ? '#15803d' : '#dc2626'; g += '<g' + C(fresh('c' + q + ',' + v + ok), 'g9p') + '><circle cx="' + sx(q) + '" cy="' + sy(v) + '" r="9" fill="none" stroke="' + c + '" stroke-width="3"/>' + tx(sx(q) - 2, sy(v) - 14, ok ? '✓' : '✗', 'middle', c, 17) + '</g>'; });
+      (s.marks || []).forEach(([q, v, lab, c, dy, anc]) => { g += '<g' + C(fresh('m' + q + ',' + v + c), 'g9p') + '><circle cx="' + sx(q) + '" cy="' + sy(v) + '" r="10" fill="none" stroke="' + c + '" stroke-width="3"/>' + (lab ? tx(sx(q) + (anc === 'end' ? -14 : anc === 'start' ? 14 : 0), sy(v) + (dy || -16), lab, anc || 'middle', c, 15) : '') + '</g>'; });
+      (s.notes || []).forEach(([q, v, t, c, anc]) => { g += '<g' + C(fresh('n' + t), 'g9f') + '>' + tx(sx(q), sy(v), t, anc || 'middle', c || '#16213a', 14) + '</g>'; });
+      /* the price handle of the lab: a round knob on the price axis */
+      if (s.handle) { const [p, c] = s.handle; g += '<circle cx="' + L + '" cy="' + sy(p) + '" r="12" fill="' + c + '" stroke="#fff" stroke-width="3"/><path d="M' + (L - 5) + ' ' + (sy(p) - 2) + 'l5 -6l5 6zM' + (L - 5) + ' ' + (sy(p) + 2) + 'l5 6l5 -6z" fill="#fff"/>'; }
       const cols = [...new Set((s.gaps || []).map(x => x[3]))];
       const defs = '<defs>' + cols.map(c => '<marker id="' + AR + c.slice(1) + '" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + c + '"/></marker>').join('') + '</defs>';
       el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.aria || 'עקומות עלות') + '">' + defs + g + top + '</svg>';
+      seen = now; seenN = nowN;
     }
-    return { el, draw, sx, sy };
+    return { el, draw, sx, sy, inv, H };
+  }
+  /* guess first: q = the question, opts = the answers, right = the index of the right one, why = one line shown when the stages reach it */
+  function guess(ctx, q, opts, right, why) {
+    let pick = null, shown = false;
+    const msg = h('div.gm');
+    const bs = opts.map((t, i) => h('button.gb', { type: 'button', html: t, onclick: ev => { ev.stopPropagation(); if (shown) return; pick = i; paint(); } }));
+    const el = h('div.g9gs', h('div.gq', { html: '<b>🤔 נחשו לפני שממשיכים:</b> ' + q }), h('div.gbs', bs), msg);
+    function paint() {
+      el.classList.toggle('shown', shown);
+      bs.forEach((b, i) => { b.classList.toggle('pick', !shown && i === pick); b.classList.toggle('ok', shown && i === right); b.classList.toggle('no', shown && i === pick && i !== right); b.disabled = shown; });
+      msg.innerHTML = !shown ? (pick == null ? 'בחרו תשובה. השלבים הבאים יבדקו אותה.' : 'בחרתם. השלבים הבאים יבדקו את הניחוש.')
+        : (pick == null ? '' : pick === right ? '<b>ניחשתם נכון.</b> ' : '<b>התשובה אחרת.</b> ') + why;
+    }
+    paint();
+    return { el, set: on => { shown = !!on || !!ctx.static; paint(); } };
+  }
+  /* the cart's mug: md = q (undecided), sad (closed), meh (open today only), ok (open in both runs) */
+  const MUG = md => '<g class="g9mug"><path d="M34 50h80v72q0 22-22 22H56q-22 0-22-22z" fill="#fff" stroke="#1b2d55" stroke-width="6"/>' +
+    (md === 'sad' ? '' : '<path d="M40 62h68" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>') +
+    '<path d="M114 66q26 0 26 22t-26 22" fill="none" stroke="#1b2d55" stroke-width="8"/><circle cx="62" cy="88" r="6" fill="#111"/><circle cx="88" cy="88" r="6" fill="#111"/>' +
+    '<path d="' + (md === 'ok' ? 'M58 106q17 16 34 0' : md === 'sad' ? 'M58 118q17-14 34 0' : md === 'meh' ? 'M60 112h30' : 'M62 112q13-6 26 0') + '" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>' +
+    (md === 'sad' ? '<path d="M94 96q6 10 0 14q-6-4 0-14z" fill="#58b8e0"/>' : '<g class="stm" stroke="#b8c6e8" stroke-width="5" stroke-linecap="round" fill="none"><path d="M56 40q-8-12 0-24M76 40q-8-12 0-24M96 40q-8-12 0-24"/></g>') +
+    (md === 'q' ? '<text x="124" y="44" font-size="46" font-weight="900" fill="#7c3aed" font-family="Rubik,sans-serif">?</text>' : '') + '</g>';
+  /* the mug in the slide header, with one line on the cart's state */
+  function mood(root) {
+    let el = null, last = '';
+    return { set(md, html) {
+      if (!el) { const head = root.parentElement && root.parentElement.querySelector(':scope > .sh'); if (!head) return; el = h('div.g9mood'); head.appendChild(el); }
+      if (last === md + html) return;
+      const bump = last !== '' && !last.startsWith(md); last = md + html;
+      el.className = 'g9mood ' + md; el.innerHTML = '<svg viewBox="0 0 160 160" aria-hidden="true">' + MUG(md) + '</svg><div>' + html + '</div>';
+      if (bump) { void el.offsetWidth; el.classList.add('bump'); }
+    } };
   }
   const pts = (arr, from) => arr.map((v, q) => [q, v]).filter(p => p[1] != null && p[0] >= (from || 1));
   const SMC = n => ({ pts: pts(MC), c: '#16213a', lab: 'MC', n });
@@ -6860,7 +6977,7 @@ const G9 = (() => {
         ['I', '3. ממוצעים ועלות שולית', 'כמה עולה יחידה בממוצע, וכמה עולה עוד יחידה: ' + m('ATC, AVC, MC') + '.', 'n9f2'],
         ['E', '4. האם לייצר', 'טווח קצר: ' + m('P ≥ min AVC') + '. טווח ארוך: ' + m('P ≥ min ATC') + '.', 'n9d0'],
         ['C', '5. כמה לייצר, ומה הרווח', 'בחלק העולה של ה-MC, כל עוד ' + m('MC ≤ P') + '. רווח בטווח הקצר: ' + m('P × Q − VC') + '. בטווח הארוך: פחות גם FC.', 'n9d2'],
-        ['G', '6. עקומת ההיצע', 'כמה ייצר היצרן בכל מחיר: החלק העולה של ה-MC, מעל הסף.', 'n9s1']];
+        ['G', '6. עקומת ההיצע', 'כמה ייצר היצרן בכל מחיר: החלק העולה של ה-MC, מעל הסף. ובמעבדה: גוררים את המחיר ובונים אותה.', 'n9s1']];
       const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px' });
       C.forEach((c, i) => g.appendChild(rv(card(c[0], c[1], c[2], [go(ctx, c[3], 'לתחנה')]), i + 1)));
       root.appendChild(g);
@@ -6910,7 +7027,8 @@ const G9 = (() => {
       const NB = nowBox(['', m('FC = TC(0) = 28'), m('FC = 28') + ' בכל שורה', m('VC(1) = 44 − 28 = 16'), m('VC(2) = 52 − 28 = 24'), m('VC(0) = 28 − 28 = 0') + ', וכן הלאה', m('TC(2) = 28 + 24 = 52')]);
       const CH = cchart({ H: 215, ymax: 160, gs: 40, aria: 'עלות כוללת, קבועה ומשתנה לפי כמות' });
       const all = arr => arr.map((v, q) => [q, v]);
-      root.appendChild(two([Q(STORY + ' <b>מאילו עלויות מורכבת ה-TC?</b>'),
+      const GS = guess(ctx, 'כשמכינים יותר כוסות, מה קורה לעלות הקבועה?', ['עולה', 'נשארת ' + m('28'), 'יורדת'], 1, 'היא לא תלויה בכמות: ' + m('28') + ' בכל שורה.');
+      root.appendChild(two([Q(STORY + ' <b>מאילו עלויות מורכבת ה-TC?</b>'), GS.el,
         A(1, '<b>כמה עולה שעה בלי להכין אף כוס?</b> ' + m('TC(0) = 28') + ' ש״ח: שכירות המקום. זו <t k="fc9">העלות הקבועה</t>, ' + m('FC') + ' (Fixed Cost).' + mo('t-fc'), 'N'),
         A(2, '<b>קבועה, כי היא לא תלויה בכמות:</b> אותם ' + m('28') + ' בכל שורה, בין שמכינים כוס אחת ובין שמכינים שבע.', 'N'),
         A(3, '<b>כל השאר הוא <t k="vc9">העלות המשתנה</t>, ' + m('VC') + ' (Variable Cost):</b> פולים, חלב, כוסות ושעות עבודה. ' + m('VC = TC − FC') + '.' + mo('t-vc'), 'I'),
@@ -6919,7 +7037,7 @@ const G9 = (() => {
         rv(fxb('TC = FC + VC', 'עלות כוללת = עלות קבועה + עלות משתנה'), 6)],
         [T.el, NB.el, CH.el], true));
       live(ctx, 6, (k, anim) => {
-        RB.set(k < 3 ? 0 : 1); T.set(k, anim); NB.set(k);
+        RB.set(k < 3 ? 0 : 1); T.set(k, anim); NB.set(k); GS.set(k >= 2);
         CH.draw({ series: [{ pts: all(TC), c: '#16213a', lab: 'TC', dy: 2 }, k >= 2 ? { pts: all(TC.map(() => FC)), c: '#7c3aed', lab: 'FC', r: 4 } : null,
           k >= 3 ? { pts: all(VC), c: '#15803d', lab: 'VC', n: k === 3 ? 2 : k === 4 ? 3 : 8, dy: 14 } : null].filter(Boolean),
           marks: k === 1 ? [[0, 28, 'FC = TC(0) = 28', '#7c3aed', -16, 'start']] : [],
@@ -6938,7 +7056,8 @@ const G9 = (() => {
       const T = ctab(['Q', 'TC', 'VC', 'ATC', 'AVC'], { ATC: q => q === 1 ? 1 : q === 2 ? 2 : 3, AVC: q => q === 1 ? 4 : q === 2 ? 5 : 6 }, R, 'xs',
         (c, q) => (c === 'AVC' && (q === 2 || q === 3)) || (c === 'ATC' && (q === 4 || q === 5)) ? 'mn' : '');
       const NB = nowBox(['', m('ATC(1) = 44 / 1 = 44'), m('ATC(2) = 52 / 2 = 26'), m('ATC(3) = 64 / 3 = 21.33') + ', וכן הלאה', m('AVC(1) = 16 / 1 = 16'), m('AVC(2) = 24 / 2 = 12'), m('AVC(3) = 36 / 3 = 12') + ', וכן הלאה', m('min AVC = 12') + ' · ' + m('min ATC = 20')]);
-      root.appendChild(two([Q('ממשיכים עם עגלת הקפה. <b>כמה עולה כוס אחת, בממוצע?</b> שתי תשובות: לפי כל העלויות, ולפי העלויות המשתנות בלבד.'),
+      const GS = guess(ctx, 'בכל כמות, איזה ממוצע גבוה יותר?', [m('ATC'), m('AVC'), 'תלוי בכמות'], 0, m('ATC = AVC + AFC') + ', וה-AFC חיובי. בשתי כוסות: ' + m('26') + ' מול ' + m('12') + '.');
+      root.appendChild(two([Q('ממשיכים עם עגלת הקפה. <b>כמה עולה כוס אחת, בממוצע?</b> שתי תשובות: לפי כל העלויות, ולפי העלויות המשתנות בלבד.'), GS.el,
         A(1, '<b><t k="atc9">עלות כוללת ממוצעת</t>, ' + m('ATC') + ':</b> העלות הכוללת חלקי מספר היחידות, ' + m('ATC = TC / Q') + '. כוס אחת: ' + m('44 / 1 = 44') + '.' + mo('t-atc'), 'I'),
         A(2, '<b>שתי כוסות:</b> ' + m('52 / 2 = 26') + ' ש״ח לכוס. ה-FC מתחלק על יותר כוסות, ולכן הממוצע יורד מהר.', 'I'),
         A(4, '<b><t k="avc9">עלות משתנה ממוצעת</t>, ' + m('AVC') + ':</b> רק העלות המשתנה, חלקי מספר היחידות. ' + m('AVC = VC / Q') + '. כוס אחת: ' + m('16') + '.' + mo('t-avc'), 'C'),
@@ -6947,7 +7066,7 @@ const G9 = (() => {
         A(7, '<b>מה רואים:</b> שני הממוצעים יורדים ואחר כך עולים. <b>המינימום</b> שלהם יהיה הסף של ההחלטה: ' + m('min AVC = 12') + ', ' + m('min ATC = 20') + '.' + mo('d-min'), 'P')],
         [T.el, NB.el, CH.el, h('div.sld', { html: 'באפס כוסות אין ממוצע: לא מחלקים באפס. לכן הטבלה מתחילה מכוס אחת.' })], true));
       live(ctx, 7, (k, anim) => {
-        RB.set(k < 4 ? 2 : 3); T.set(k, anim); NB.set(k); T.el.querySelectorAll('td.mn').forEach(td => td.classList.toggle('min', k >= 7));
+        RB.set(k < 4 ? 2 : 3); T.set(k, anim); NB.set(k); GS.set(k >= 5); T.el.querySelectorAll('td.mn').forEach(td => td.classList.toggle('min', k >= 7));
         CH.draw({ series: [{ pts: pts(ATC), c: '#b45309', lab: 'ATC', dy: -4, n: k < 1 ? 0 : k === 1 ? 1 : k === 2 ? 2 : 7 }, { pts: pts(AVC), c: '#0e7490', lab: 'AVC', dy: 14, n: k < 4 ? 0 : k === 4 ? 1 : k === 5 ? 2 : 7 }],
           gaps: k >= 6 ? [[2, 12, 26, '#7c3aed', 'AFC = 14'], [4, 13, 20, '#7c3aed', 'AFC = 7', 'below']] : [],
           marks: k >= 7 ? [[3, 12, 'min AVC = 12', '#0e7490', 30], [5, 20, 'min ATC = 20', '#b45309', -18]] : [] });
@@ -6963,7 +7082,8 @@ const G9 = (() => {
       const T = ctab(['Q', 'TC', 'VC', 'MC'], { MC: q => q === 1 ? 2 : q === 2 ? 3 : 4 }, QN, 'xs', (c, q) => c === 'MC' && q ? (q <= 1 ? 'fl' : 'rs') : '');
       const CH = cchart({ H: 205 });
       const NB = nowBox(['', m('MC = TC(Q) − TC(Q − 1)'), m('MC(1) = 44 − 28 = 16'), m('MC(2) = 52 − 44 = 8'), m('MC(3) = 64 − 52 = 12') + ', וכן הלאה', m('VC: 24 − 16 = 8') + ', אותה תוצאה', 'יורדת עד 2 כוסות, ואז עולה', m('MC = ΔTC / ΔQ')]);
-      root.appendChild(two([Q('<b>כמה מוסיפה לעלות הכוס הבאה?</b> זו השאלה שתקבע כמה כוסות להכין.'),
+      const GS = guess(ctx, 'הכוס השנייה מוסיפה לעלות יותר מהראשונה, או פחות?', ['יותר', 'פחות', 'אותו דבר'], 1, m('MC(1) = 16') + ', ' + m('MC(2) = 8') + ': בהתחלה כל כוס זולה מהקודמת.');
+      root.appendChild(two([Q('<b>כמה מוסיפה לעלות הכוס הבאה?</b> זו השאלה שתקבע כמה כוסות להכין.'), GS.el,
         A(1, '<b><t k="mc9">עלות שולית</t>, ' + m('MC') + ' (Marginal Cost):</b> בכמה עולה העלות הכוללת כשמייצרים עוד יחידה אחת. השורה פחות השורה שמעליה.' + mo('t-mc'), 'I'),
         A(2, '<b>הכוס הראשונה:</b> ' + m('44 − 28 = 16') + '. <b>השנייה:</b> ' + m('52 − 44 = 8') + '.', 'I'),
         A(5, '<b>אותה תוצאה מ-VC:</b> ' + m('24 − 16 = 8') + '. ה-FC לא משתנה בין השורות, ולכן ההפרש זהה.', 'N'),
@@ -6972,7 +7092,7 @@ const G9 = (() => {
         rv(fxb('MC = TC(Q) − TC(Q − 1)', 'עלות שולית = כמה מוסיפה היחידה האחרונה לעלות הכוללת'), 1)],
         [T.el, NB.el, CH.el], true));
       live(ctx, 7, (k, anim) => {
-        RB.set(4); T.set(k, anim); NB.set(k);
+        RB.set(4); T.set(k, anim); NB.set(k); GS.set(k >= 2);
         T.el.querySelectorAll('td.fl').forEach(td => td.classList.toggle('fall', k >= 6)); T.el.querySelectorAll('td.rs').forEach(td => td.classList.toggle('rise', k >= 6));
         CH.draw({ series: [SMC(k < 2 ? 0 : k === 2 ? 1 : k === 3 ? 2 : 7)], notes: k >= 6 ? [[1.5, 21, 'יורד', '#94a3b8'], [5.6, 30, 'עולה', '#1d4ed8']] : [] });
       });
@@ -7035,7 +7155,8 @@ const G9 = (() => {
     build(root, ctx) {
       const RB = rib(RD); root.appendChild(RB.el);
       const CH = cchart({ H: 380 });
-      root.appendChild(two([Q('מחיר כוס קפה בשוק: ' + m('10') + ' ש״ח. <b>האם לייצר? אם כן, כמה?</b>'),
+      const GS = guess(ctx, 'במחיר ' + m('10') + ': לפתוח את העגלה היום?', ['כן, כדי למכור משהו', 'לא, לסגור'], 1, m('10 < 12 = min AVC') + ': המחיר לא מכסה אפילו את העלות המשתנה.'), MD = mood(root);
+      root.appendChild(two([Q('מחיר כוס קפה בשוק: ' + m('10') + ' ש״ח. <b>האם לייצר? אם כן, כמה?</b>'), GS.el,
         A(1, '<b>שלב 1, הספים:</b> ' + m('min AVC = 12') + ', ' + m('min ATC = 20') + '.', 'N'),
         A(2, '<b>טווח קצר:</b> ' + m('10 < 12') + '. המחיר לא מכסה אפילו את העלות המשתנה. <b>לא מייצרים.</b>', 'E'),
         A(3, '<b>טווח ארוך:</b> ' + m('10 < 20') + '. <b>לא מייצרים.</b>', 'E'),
@@ -7043,7 +7164,8 @@ const G9 = (() => {
         A(5, '<b>הרווח:</b> בטווח הקצר העגלה סגורה ומפסידה את כל העלות הקבועה: ' + m('−28') + '. בטווח הארוך לא מחדשים את החוזה, והרווח ' + m('0') + '.', 'G')],
         [CH.el]));
       live(ctx, 5, (k, anim) => {
-        RB.set(k < 2 ? 0 : k < 3 ? 1 : k < 5 ? 2 : 4);
+        RB.set(k < 2 ? 0 : k < 3 ? 1 : k < 5 ? 2 : 4); GS.set(k >= 2);
+        if (k < 2) MD.set('q', 'מחיר ' + m('10') + ': לפתוח היום?'); else if (k < 5) MD.set('sad', 'מחיר ' + m('10') + ': העגלה סגורה, גם היום'); else MD.set('sad', 'סגורה: היום ' + m('−28') + ', בטווח הארוך ' + m('0'));
         CH.draw({ series: [SAVC(7), SATC(7), SMC(7)], prices: [[10, 'P = 10', '#dc2626']], marks: [k >= 1 ? [3, 12, 'min AVC = 12', '#0e7490', 30] : null, k >= 1 ? [5, 20, 'min ATC = 20', '#b45309', -18] : null].filter(Boolean),
           notes: k >= 2 ? [[5.4, 6, 'המחיר מתחת לכל ה-AVC', '#dc2626']] : [] });
       });
@@ -7051,12 +7173,13 @@ const G9 = (() => {
   });
 
   S7({
-    id: 'n9d2', kick: 'תחנה 5: כמה לייצר · מחיר 16', kc: 'p', title: 'מחיר כוס 16 ש״ח: לייצר בטווח הקצר, וכמה?', steps: 9,
+    id: 'n9d2', kick: 'תחנה 5: כמה לייצר · מחיר 16', kc: 'p', title: 'מחיר כוס 16 ש״ח: האם לייצר, וכמה?', steps: 9,
     build(root, ctx) {
       const RB = rib(RD); root.appendChild(RB.el);
-      const CH = cchart({ H: 250 });
+      const CH = cchart({ H: 212 });
       /* one decision per click: the falling part, then 8 and 12, then the tie at 16, then the first unit above the price */
       const T = mcTab(16, q => q <= 1 ? 3 : q <= 3 ? 4 : q === 4 ? 5 : 6);
+      const GS = guess(ctx, 'במחיר ' + m('16') + ': כמה כוסות בשעה?', ['1', '3', '4', '5'], 2, m('MC(4) = 16 ≤ 16') + ', ' + m('MC(5) = 20 > 16') + '.'), MD = mood(root);
       root.appendChild(two([Q('מחיר כוס: ' + m('16') + ' ש״ח. <b>האם לייצר בטווח הקצר ובטווח הארוך? אם כן, כמה?</b>'),
         A(1, '<b>טווח קצר:</b> ' + m('16 ≥ 12 = min AVC') + '. <b>מייצרים.</b>', 'C'),
         A(2, '<b>טווח ארוך:</b> ' + m('16 < 20 = min ATC') + '. <b>בטווח הארוך סוגרים.</b>', 'E'),
@@ -7067,9 +7190,10 @@ const G9 = (() => {
         A(7, '<b>רווח בטווח הקצר:</b> הכנסות פחות העלות המשתנה, ' + m('16 × 4 − 52 = 64 − 52 = 12') + '. הייצור מכסה את כל ה-VC, ונשארים ' + m('12') + ' ש״ח לכיסוי חלק מה-FC.' + mo('d-pr', 'שני רווחים'), 'P'),
         A(8, '<b>אחרי ה-FC:</b> ' + m('12 − 28 = −16') + '. זה הרווח בטווח הארוך, אם ממשיכים. ובכל זאת היום פותחים: סגורה, העגלה מפסידה ' + m('28') + '. פתוחה, ' + m('16') + ' בלבד.' + mo('loss9', 'בפירוט'), 'G'),
         A(9, '<b>ולכן בטווח הארוך סוגרים:</b> לא מחדשים את החוזה, והרווח ' + m('0') + '. עדיף על הפסד של ' + m('16') + '.', 'E')],
-        [T.el, CH.el], true));
+        [GS.el, T.el, CH.el], true));
       live(ctx, 9, (k, anim) => {
-        RB.set(k < 1 ? 1 : k < 3 ? 2 : k < 7 ? 3 : 4); T.set(k, anim);
+        RB.set(k < 1 ? 1 : k < 3 ? 2 : k < 7 ? 3 : 4); T.set(k, anim); GS.set(k >= 6);
+        MD.set(...(k < 1 ? ['q', 'מחיר ' + m('16') + ': לפתוח היום?'] : k < 6 ? ['meh', 'פתוחה היום. כמה כוסות?'] : k < 8 ? ['meh', 'פתוחה היום: 4 כוסות בשעה'] : k < 9 ? ['meh', 'רווח בטווח הקצר ' + m('12') + ', אחרי ה-FC ' + m('−16')] : ['meh', 'היום פתוחה, בחודש הבא סוגרת']));
         const ck = [k >= 4 ? [2, 8, 1] : null, k >= 4 ? [3, 12, 1] : null, k >= 5 ? [4, 16, 1] : null, k >= 6 ? [5, 20, 0] : null].filter(Boolean);
         CH.draw({ series: [Object.assign(SAVC(7), { dy: -6 }), SATC(7), SMC(7)], prices: [[16, 'P = 16', '#a16207']], checks: ck,
           marks: k === 3 ? [[1, 16, 'חלק יורד', '#94a3b8', -16]] : [], drops: k >= 6 ? [[4, 16, '#15803d', 'Q = 4']] : [] });
@@ -7097,12 +7221,13 @@ const G9 = (() => {
   });
 
   S7({
-    id: 'n9d3', kick: 'תחנה 5: כמה לייצר · מחיר 22', kc: 'p', title: 'מחיר כוס 22 ש״ח: מייצרים בשני הטווחים. כמה?', steps: 7,
+    id: 'n9d3', kick: 'תחנה 5: כמה לייצר · מחיר 22', kc: 'p', title: 'מחיר כוס 22 ש״ח: האם לייצר, וכמה?', steps: 7,
     build(root, ctx) {
       const RB = rib(RD); root.appendChild(RB.el);
       const CH = cchart({ H: 250 });
       const T = mcTab(22, q => q <= 5 ? 3 : 4);
-      root.appendChild(two([Q('מחיר כוס: ' + m('22') + ' ש״ח. <b>האם לייצר, וכמה? ומה הרווח?</b>'),
+      const GS = guess(ctx, 'במחיר ' + m('22') + ': כמה כוסות בשעה?', ['4', '5', '6'], 1, m('MC(5) = 20 ≤ 22') + ', ' + m('MC(6) = 25 > 22') + '.'), MD = mood(root);
+      root.appendChild(two([Q('מחיר כוס: ' + m('22') + ' ש״ח. <b>האם לייצר, וכמה? ומה הרווח?</b>'), GS.el,
         A(1, '<b>טווח קצר:</b> ' + m('22 ≥ 12') + '. <b>מייצרים.</b>', 'C'),
         A(2, '<b>טווח ארוך:</b> ' + m('22 ≥ 20') + '. <b>מייצרים גם בטווח הארוך.</b> הכמות זהה בשני הטווחים.', 'C'),
         A(3, '<b>כמה: בחלק העולה,</b> ' + m('8, 12, 16, 20') + ' לא גבוהים מ-' + m('22') + ' ✓.', 'I'),
@@ -7112,7 +7237,8 @@ const G9 = (() => {
         A(7, '<b>בדיקה:</b> כוס שישית מוסיפה הכנסה ' + m('22') + ' ועלות ' + m('25') + '. שני הרווחים היו יורדים ב-' + m('3') + ': ל-' + m('35') + ' ול-' + m('7') + '.', 'G')],
         [T.el, CH.el], true));
       live(ctx, 7, (k, anim) => {
-        RB.set(k < 1 ? 1 : k < 3 ? 2 : k < 6 ? 3 : 4); T.set(k, anim);
+        RB.set(k < 1 ? 1 : k < 3 ? 2 : k < 6 ? 3 : 4); T.set(k, anim); GS.set(k >= 4);
+        MD.set(...(k < 2 ? ['q', 'מחיר ' + m('22') + ': לפתוח?'] : k < 4 ? ['ok', 'פתוחה בשני הטווחים. כמה כוסות?'] : k < 6 ? ['ok', 'פתוחה: 5 כוסות בשעה'] : ['ok', 'רווח ' + m('38') + ' בטווח הקצר, ' + m('10') + ' בטווח הארוך']));
         const ck = k >= 3 ? [[2, 8, 1], [3, 12, 1], [4, 16, 1], [5, 20, 1]].concat(k >= 4 ? [[6, 25, 0]] : []) : [];
         CH.draw({ series: [SAVC(7), SATC(7), SMC(7)], prices: [[22, 'P = 22', '#15803d']], checks: ck, drops: k >= 4 ? [[5, 20, '#15803d', 'Q = 5']] : [] });
       });
@@ -7125,7 +7251,8 @@ const G9 = (() => {
     build(root, ctx) {
       const RB = rib(RD); root.appendChild(RB.el);
       const CH = cchart({ H: 430, aria: 'הכנסות, עלויות ורווח כמלבנים בגרף העלויות' });
-      root.appendChild(two([Q('במחיר ' + m('22') + ' העגלה מכינה 5 כוסות (השקף הקודם). <b>איפה רואים בגרף את ההכנסות, את העלויות ואת שני הרווחים?</b>'),
+      const GS = guess(ctx, 'במחיר ' + m('22') + ': איזה רווח גדול יותר?', ['בטווח הקצר', 'בטווח הארוך', 'שווים'], 0, m('38 > 10') + ': ההפרש הוא ה-FC, ' + m('28') + '.'), MD = mood(root);
+      root.appendChild(two([Q('במחיר ' + m('22') + ' העגלה מכינה 5 כוסות (השקף הקודם). <b>איפה רואים בגרף את ההכנסות, את העלויות ואת שני הרווחים?</b>'), GS.el,
         A(1, '<b>הכנסות = ' + m('P × Q') + ':</b> מלבן ברוחב הכמות ובגובה המחיר. ' + m('22 × 5 = 110') + '.', 'P'),
         A(2, '<b>עלות משתנה = ' + m('AVC × Q') + ':</b> מ-' + m('AVC = VC / Q') + ' יוצא ' + m('VC = AVC × Q') + '. בחמש כוסות: ' + m('14.4 × 5 = 72') + '. מלבן בגובה ה-AVC.', 'N'),
         A(3, '<b>רווח בטווח הקצר = הפער בין שני המלבנים:</b> ' + m('P × Q − VC = (P − AVC) × Q = (22 − 14.4) × 5 = 38') + '.', 'C'),
@@ -7137,8 +7264,9 @@ const G9 = (() => {
       const REV = ['#dbeafe', '#1d4ed8'], VCC = ['#e2e8f0', '#475569'], GRN = ['#bbf7d0', '#15803d'], FCC = ['#ede9fe', '#7c3aed'], RED = ['#fecaca', '#b91c1c'];
       const r = (q, a, b, c, lab, lx) => [q, a, b, c[0], c[1], lab, lx == null ? 3 : lx];
       live(ctx, 7, (k, anim) => {
-        RB.set(4);
+        RB.set(4); GS.set(k >= 5);
         const hi = k < 6;
+        MD.set(...(hi ? ['ok', 'מחיר ' + m('22') + ': רווח בשני הטווחים'] : ['meh', 'מחיר ' + m('16') + ': רווח בטווח הקצר, הפסד בטווח הארוך']));
         const rects = !k ? [] : k === 1 ? [r(5, 0, 22, REV, 'הכנסות: 110')]
           : k === 2 ? [r(5, 14.4, 22, REV, ''), r(5, 0, 14.4, VCC, 'VC = 72')]
           : k === 3 ? [r(5, 0, 14.4, VCC, 'VC = 72'), r(5, 14.4, 22, GRN, 'רווח בטווח הקצר: 38')]
@@ -7178,7 +7306,8 @@ const G9 = (() => {
         [[3, m('20'), 'k'], [3, m('5'), 'big'], [3, m('5'), 'big']],
         [[3, m('25'), 'k'], [3, m('6'), 'big'], [3, m('6'), 'big']],
         [[3, m('30'), 'k'], [3, m('7'), 'big'], [3, m('7'), 'big']]], 'xs');
-      root.appendChild(two([Q('מפעילים את אותו כלל בכל מחיר, וכותבים כמה כוסות תציע העגלה. <b>הקשר בין המחיר לכמות הוא <t k="sup9">עקומת ההיצע</t> של היצרן.</b>'),
+      const GS = guess(ctx, 'מאיזה מחיר העגלה מתחילה להציע קפה בטווח הקצר?', ['8', '12', '16', '20'], 1, m('min AVC = 12') + '. מתחתיו לא מייצרים.');
+      root.appendChild(two([Q('מפעילים את אותו כלל בכל מחיר, וכותבים כמה כוסות תציע העגלה. <b>הקשר בין המחיר לכמות הוא <t k="sup9">עקומת ההיצע</t> של היצרן.</b>'), GS.el,
         A(1, '<b>מתחת ל-' + m('12') + ':</b> לא מייצרים בכלל. ' + m('Q = 0') + '.', 'E'),
         A(2, '<b>במחיר ' + m('12') + ' ו-' + m('16') + ':</b> מייצרים 3 ו-4 כוסות, אבל רק בטווח הקצר.', 'P'),
         A(3, '<b>מ-' + m('20') + ' ומעלה:</b> 5, 6, 7 כוסות, בשני הטווחים. כל נקודה יושבת על ה-MC.', 'C'),
@@ -7188,7 +7317,7 @@ const G9 = (() => {
         A(7, '<b>בשפה פשוטה:</b> ככל שהמחיר עולה, כדאי לייצר יותר. אבל מתחת לסף לא מייצרים בכלל.', 'G')],
         [T.el, CH.el], true));
       live(ctx, 7, (k, anim) => {
-        T.set(k, anim);
+        T.set(k, anim); GS.set(k >= 1);
         const sr = [[3, 12], [4, 16], [5, 20], [6, 25], [7, 30]], lr = [[5, 20], [6, 25], [7, 30]];
         CH.draw({ series: [{ pts: pts(MC), c: '#cbd5e1', lab: 'MC', dots: true, r: 4, w: 2.4 },
           k >= 4 ? { pts: sr, c: '#1d4ed8', w: 6, r: 6 } : null, k >= 5 ? { pts: lr, c: '#dc2626', w: 4, r: 5, dash: '10 6' } : null,
@@ -7196,6 +7325,67 @@ const G9 = (() => {
           marks: [k >= 2 ? [3, 12, 'min AVC', '#1d4ed8', 30, 'start'] : null, k >= 3 ? [5, 20, 'min ATC', '#dc2626', -16, 'end'] : null].filter(Boolean),
           notes: [k >= 4 ? [3.2, 33, 'כחול: היצע בטווח הקצר', '#1d4ed8', 'start'] : null, k >= 5 ? [3.2, 30.5, 'אדום: היצע בטווח הארוך', '#dc2626', 'start'] : null].filter(Boolean) });
       });
+    }
+  });
+
+  /* ================= station 6, the lab: drag the price, the cart decides, and every price tried leaves a point ================= */
+  S7({
+    id: 'n9lab', kick: 'תחנה 6: מעבדה', kc: 'p', title: 'מזיזים את המחיר, והעגלה מחליטה: עקומת ההיצע נבנית', steps: 0,
+    build(root, ctx) {
+      const LO = 6, HI = 30;
+      const qOf = P => { if (P < 12) return 0; let q = 2; for (let x = 2; x <= 7; x++) if (MC[x] <= P) q = x; return q; };
+      let P = 16, run = 's', first = true;
+      const tried = new Set(ctx.static ? Array.from({ length: HI - LO + 1 }, (_, i) => LO + i) : [16]);
+      const CH = cchart({ H: 400, aria: 'מעבדה: קו מחיר שאפשר לגרור, הכמות, הרווח ועקומת ההיצע' });
+      const pv = h('div.pv'), runB = {};
+      const ctl = h('div.g9ctl',
+        h('button', { type: 'button', onclick: () => setP(P + 1, true) }, '▲ +1'), pv, h('button', { type: 'button', onclick: () => setP(P - 1, true) }, '▼ −1'), h('span.sep'),
+        [10, 12, 16, 20, 22, 25, 30].map(v => h('button', { type: 'button', onclick: () => setP(v, true) }, String(v))));
+      const rctl = h('div.g9ctl', h('b', { style: 'font-size:15px' }, 'המלבן בגרף:'),
+        ['s', 'l'].map(r => (runB[r] = h('button', { type: 'button', onclick: () => { run = r; paint(); } }, r === 's' ? 'רווח בטווח הקצר' : 'רווח בטווח הארוך'))));
+      const hd = h('div.hd'), r1 = h('div.rw'), r2 = h('div.rw'), r3 = h('div.rw');
+      const dash = h('div.g9dash', hd, r1, r2, r3);
+      const TASKS = [[12, 'מהו המחיר הנמוך ביותר שבו העגלה פתוחה היום?', m('12 = min AVC') + '. מתחתיו המחיר לא מכסה אפילו את העלות המשתנה.'],
+        [20, 'מהו המחיר הנמוך ביותר שבו העגלה ממשיכה גם בטווח הארוך?', m('20 = min ATC') + '. בו הרווח בטווח הארוך הוא ' + m('0') + '.'],
+        [22, 'באיזה מחיר הרווח בטווח הארוך הוא בדיוק ' + m('10') + ' ש״ח?', m('22') + ': חמש כוסות, ' + m('110 − 100 = 10') + '.']];
+      const done = new Set(ctx.static ? TASKS.map(t => t[0]) : []);
+      const tk = TASKS.map(() => h('div'));
+      const tasks = h('div.g9task', tk);
+      root.appendChild(two([Q('<b>גררו את קו המחיר בגרף למעלה ולמטה</b>, או לחצו על מחיר. העגלה מחליטה מיד: האם לפתוח, כמה כוסות, ומה הרווח. כל מחיר שבדקתם נשאר בגרף כנקודה כחולה, וכך נבנית עקומת ההיצע.'),
+        ctl, dash, h('div', { style: 'font-weight:800;font-size:15.5px;color:#6d28d9' }, 'שלוש משימות: עצרו על המחיר הנכון'), tasks],
+        [CH.el, rctl, h('div.g9leg', { html: 'קו כחול מקווקו: המחיר. נקודות כחולות: הכמות בטווח הקצר בכל מחיר שבדקתם. מלבן ירוק: רווח, אדום: הפסד. רוחבו ' + m('Q') + ', וגובהו המרחק בין המחיר לעלות הממוצעת.' })]));
+      root.classList.add('g9lab');
+      function paint(settled) {
+        const q = qOf(P), lr = P >= 20, zc = P < 12 ? 'z0' : P < 20 ? 'z1' : 'z2', md = P < 12 ? 'sad' : P < 20 ? 'meh' : 'ok';
+        const col = P < 12 ? '#dc2626' : P < 20 ? '#a16207' : '#15803d';
+        pv.innerHTML = m('P = ' + P);
+        dash.className = 'g9dash ' + zc;
+        hd.innerHTML = '<svg viewBox="0 0 160 160" aria-hidden="true">' + MUG(md) + '</svg><div>' + (P < 12 ? 'מתחת ל-' + m('min AVC = 12') + ': העגלה סגורה, גם היום.' : P < 20 ? 'בין ' + m('12') + ' ל-' + m('20') + ': פתוחה היום, ובטווח הארוך סוגרת.' : 'מעל ' + m('min ATC = 20') + ': פתוחה בשני הטווחים.') + '</div>';
+        r1.innerHTML = '<b>טווח קצר:</b> ' + (q ? m(P + ' ≥ 12') + ' ✓. <b>' + q + ' כוסות</b>: ' + m('MC(' + q + ') = ' + MC[q] + ' ≤ ' + P) + (q < 7 ? ', ' + m('MC(' + (q + 1) + ') = ' + MC[q + 1] + ' > ' + P) : '') + '.' : m(P + ' < 12') + ' ✗. לא מייצרים.');
+        r2.innerHTML = '<b>רווח בטווח הקצר:</b> ' + (q ? m(P + ' × ' + q + ' − ' + VC[q] + ' = ' + sg(P * q - VC[q])) + ' (הכנסות פחות ' + m('VC') + ').' : 'העגלה סגורה ומשלמת את ה-FC: ' + m('−28') + '.');
+        r3.innerHTML = '<b>טווח ארוך:</b> ' + (lr ? m(P + ' ≥ 20') + ' ✓. רווח: ' + m(P + ' × ' + q + ' − ' + TC[q] + ' = ' + sg(P * q - TC[q])) + '.' : m(P + ' < 20') + ' ✗. לא מחדשים את החוזה, הרווח ' + m('0') + (q ? '. אילו המשיכו: ' + m(sg(P * q - VC[q]) + ' − 28 = ' + sg(P * q - TC[q])) : '') + '.');
+        if (settled) TASKS.forEach(t => { if (t[0] === P) done.add(P); });
+        TASKS.forEach((t, i) => { const d = done.has(t[0]); tk[i].className = d ? 'done' : ''; tk[i].innerHTML = (i + 1) + '. ' + t[1] + (d ? ' <b>' + t[2] + '</b>' : ''); });
+        Object.entries(runB).forEach(([r, b]) => b.classList.toggle('on', r === run));
+        const base = run === 's' ? AVC[q] : ATC[q], gain = P >= base;
+        const rects = q ? [[q, base, P, gain ? '#bbf7d0' : '#fecaca', gain ? '#15803d' : '#b91c1c', '']] : [];
+        const trail = [...tried].sort((a, b) => a - b).map(p => [qOf(p), p]);
+        CH.draw({ still: !first, rects, series: [SAVC(7), SATC(7), SMC(7), { k: 'trail', pts: trail, c: '#1d4ed8', line: false, r: 5 }],
+          prices: [[P, 'P = ' + P, col]], handle: ctx.static ? null : [P, col], drops: q ? [[q, P, col, 'Q = ' + q]] : [], marks: [[q, P, '', col]] });
+        first = false;
+      }
+      function setP(v, settled) { P = Math.max(LO, Math.min(HI, Math.round(v))); tried.add(P); paint(settled); }
+      paint(true);
+      if (!ctx.static) {
+        const at = ev => { const sv = CH.el.querySelector('svg'), r = sv.getBoundingClientRect(); return CH.inv((ev.clientY - r.top) / r.height * CH.H); };
+        let drag = false;
+        CH.el.addEventListener('pointerdown', ev => { drag = true; CH.el.setPointerCapture(ev.pointerId); setP(at(ev)); ev.preventDefault(); });
+        CH.el.addEventListener('pointermove', ev => { if (drag) setP(at(ev)); });
+        const up = () => { if (drag) { drag = false; paint(true); } };
+        CH.el.addEventListener('pointerup', up); CH.el.addEventListener('pointercancel', up);
+        /* the lab's own clicks do not refit the slide: its rows keep their height */
+        root.addEventListener('click', ev => { if (ev.target.closest('.g9ctl,.g9ch')) ev.stopImmediatePropagation(); });
+      }
     }
   });
 
@@ -7637,7 +7827,7 @@ slide({
     root.appendChild(h('div.t6map', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
       h('div.card.l2-subm', h('h3', '📮 מטלות להגשה'), h('div', { html: '<b>עד 29.12.2026:</b> מטלה 9, עלויות ועקומת ההיצע, 9.13 עד 9.22.<br><b>ההגשה במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' })),
       h('div.card.ok', h('h3', '✍️ לתרגל את הנושאים של היום'), h('div', { html: '12 שאלות אמריקאיות ממבחנים קודמים, עם פתרון מלא בשלבים. ״הייטק הקטנה״ בשישה מחירים, עוד ארבע שאלות אמריקאיות, תרגיל בהקלדה, גיליון ״הנקניק וחבריו״, ותרגילי הבית של שיעור 9 עם פתרון מפורט בשלבים.' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('x9a', '12 שאלות אמריקאיות בשלבים'), go('n9h1', '״הייטק הקטנה״'), go('n9q1', 'ארבע שאלות על ״שיבולת״'), go('n9x1', 'תרגיל בהקלדה'), go('n9v1', 'גיליון: ״הנקניק וחבריו״'), go('n9q', 'סדר העבודה'), lk('../../materials/homework-lesson-9.pdf?v=20261215', 'תרגילי בית 9 (PDF)'), lk('../../materials/lesson9-mcq.pdf?v=20261215b', 'מטלה 9 (PDF)'))),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('x9a', '12 שאלות אמריקאיות בשלבים'), go('n9h1', '״הייטק הקטנה״'), go('n9q1', 'ארבע שאלות על ״שיבולת״'), go('n9x1', 'תרגיל בהקלדה'), go('n9lab', 'מעבדה: גוררים את המחיר'), go('n9v1', 'גיליון: ״הנקניק וחבריו״'), go('n9q', 'סדר העבודה'), lk('../../materials/homework-lesson-9.pdf?v=20261215', 'תרגילי בית 9 (PDF)'), lk('../../materials/lesson9-mcq.pdf?v=20261215b', 'מטלה 9 (PDF)'))),
       h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'מייצרים אם המחיר מכסה את העלות שאי אפשר לבטל (בטווח הקצר: המשתנה, בטווח הארוך: הכול), ואז מייצרים כל יחידה שעולה לא יותר מהמחיר.' })),
       h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div', { html: 'הנושא הבא במחברת: ביקוש.' }))));
   }
@@ -7645,11 +7835,14 @@ slide({
 
 /* ---------- lesson 9 keeps only its own slides, in this order ---------- */
 (function () {
-  const ORDER = ['cover9', 'map9', 'n9o', 'n9c', 'n9f1', 'x9a', 'n9f2', 'n9f3', 'n9f4', 'x9b', 'n9d0', 'n9d1', 'x9c', 'n9d2', 'n9d2x', 'n9d3', 'n9d4', 'x9d', 'x9e', 'n9q', 'x9f', 'n9s1', 'x9g',
+  const ORDER = ['cover9', 'map9', 'n9o', 'n9c', 'n9f1', 'x9a', 'n9f2', 'n9f3', 'n9f4', 'x9b', 'n9d0', 'n9d1', 'x9c', 'n9d2', 'n9d2x', 'n9d3', 'n9d4', 'x9d', 'x9e', 'n9q', 'x9f', 'n9s1', 'n9lab', 'x9g',
     'n9h1', 'n9h2', 'n9q1', 'n9x1', 'n9v1', 'n9s2', 'sum9', 'end9'];
   const S = Deck.slides;
   for (let i = S.length - 1; i >= 0; i--) if (!ORDER.includes(S[i].id)) S.splice(i, 1);
   S.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  /* the station slides carry the station's colour and icon, as on the map and the cover */
+  const ST = { n9c: 1, n9f1: 2, n9f2: 3, n9f3: 3, n9f4: 3, n9d0: 4, n9d1: 4, n9d2: 5, n9d2x: 5, n9d3: 5, n9d4: 5, n9s1: 6, n9lab: 6 }, EM = ['', '🏷️', '🧾', '➗', '🚦', '☕', '📈'];
+  S.forEach(s => { const n = ST[s.id]; if (n) { s.kc = 's' + n; if (!s.kick.startsWith(EM[n])) s.kick = EM[n] + ' ' + s.kick; } });
   Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !ORDER.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
 })();
 
