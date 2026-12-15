@@ -6254,6 +6254,7 @@ const G8 = (() => {
       const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px' });
       C.forEach((c, i) => g.appendChild(rv(card(c[0], c[1], c[2], [go(ctx, c[3], 'לתחנה')]), i + 1)));
       root.appendChild(g);
+      root.appendChild(h('div.sln', { style: 'margin-top:10px' }, h('span', { html: '<b>לפני התחנות:</b> שאלה אחת מההתחלה עד הסוף, חוות ״אלומות״: הקצאה, תפוקה, שכר ורווח. ' }), go(ctx, 'k80', 'לשאלה')));
       root.appendChild(h('div.sln', { style: 'margin-top:10px', html: '<b>בסוף המצגת:</b> ריכוז נוסחאות לפי סוג השאלה, שתי שאלות שמזהות את סוג התרגיל, ותרגיל מסכם בהקלדה.' }));
     }
   });
@@ -6989,6 +6990,409 @@ const G8 = (() => {
   });
 })();
 
+/* ===== lesson 8, the class question ״אלומות״ (15.12.2026), slides k80 to k87.
+   Shay solved this question in class in Excel and asked for it in the deck, step by step, very slowly, exactly as on his board:
+   a table "עובד | MPL(א) | MPL(ב)" with "5 חלקות" above each column, the workers of each group written beside the cell (1-5, 6-10 ...),
+   the occupied cells circled, the last worker's cell in pink, the total product as 5·24 + 5·18 + 5·12 + 5·20 + 5·16 = 450,
+   W = MPL × P = 12 × 3 = 36, and a box per plot owner: הכנסות 54·3 = 162, הוצאה 3·36 = 108, רווח (ההפרש) 54.
+   He also asked for an extension that shows every plot separately, in squares as in the first part of the deck (k82x),
+   and for the total profit in several ways (k86). Data: one plot א TP 24, 42, 54, 60, 63; one plot ב TP 20, 36, 46, 51, 53;
+   5 plots of each type, 25 workers, crate 3 NIS. Answers: 3 workers per plot א, 2 per plot ב, 450 crates, last MPL 12, W 36,
+   profit 54 (א) and 36 (ב), total profit 450 (5 × 54 + 5 × 36 = 1,350 − 900 = Σ above the wage). ===== */
+(function () {
+  const { S7, go, card } = G7;
+  const { Q, A, N, two, live, fv } = SLW;
+  const { tab, stairs, rib, mo, MORE, fxb, nowBox } = G8;
+  const TA = [24, 42, 54, 60, 63], TB = [20, 36, 46, 51, 53];
+  const MA = TA.map((v, i) => v - (i ? TA[i - 1] : 0)), MB = TB.map((v, i) => v - (i ? TB[i - 1] : 0));
+  /* the groups in the order of allocation: [type, place (0 based), first worker, last worker, colour] */
+  const GR = [['A', 0, 1, 5, '#0ea5e9'], ['B', 0, 6, 10, '#f59e0b'], ['A', 1, 11, 15, '#6366f1'], ['B', 1, 16, 20, '#ec4899'], ['A', 2, 21, 25, '#10b981']];
+  const KICK = 'שאלה מהכיתה · חוות ״אלומות״';
+  const RK = [['א. MPL', 'k-mpl'], ['ב. הקצאה', 'k-alloc'], ['ג. תפוקה', 'k-tp'], ['ד. האחרון', 'k-last'], ['ה. שכר', 'last'], ['ו. רווח לחלקה', 'k-prof'], ['ז. רווח כולל', 'k-tot']];
+  const krib = () => { const R = rib(RK); R.el.classList.add('k7'); return R; };
+  const st = document.createElement('style');
+  st.textContent = `
+  .g8rib.k7 .st{font-size:16.5px;padding:5px 8px;gap:5px;white-space:nowrap}.g8rib.k7 .st i{flex-basis:22px;height:22px;font-size:13px}.g8rib.k7 .ar{flex-basis:12px}
+  .k8bars svg{max-height:236px}
+  .k8f > span{align-self:center}
+  table.k8b.xs td{height:31px;font-size:17px}table.k8b.xs td.c{width:168px}table.k8b.xs th{font-size:14.5px;padding:2px 8px}table.k8b.xs td .rg{font-size:16px}table.k8b.xs th.n5{font-size:13px}
+  table.k8b{border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.08);direction:rtl;margin:0 auto}
+  table.k8b th{background:var(--ink);color:#fff;padding:6px 14px;font-size:19px;font-weight:800}
+  table.k8b th.n5{background:transparent;color:#16213a;font-size:16.5px;padding:2px 4px}
+  table.k8b th.ta{background:#0e7490}table.k8b th.tb{background:#b45309}
+  table.k8b td{height:50px;text-align:center;font-weight:800;font-size:23px;position:relative;border-top:1.5px solid #e3e7f0;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+  table.k8b td.c{width:200px}
+  table.k8b td.w{width:76px;background:#f6f7fb;color:#475569;font-size:20px}
+  table.k8b td .v{display:inline-block;min-width:46px;border-radius:10px;padding:1px 6px;color:#16213a;transition:background .3s}
+  table.k8b td.seat .v{background:var(--gc);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  table.k8b td .rg{position:absolute;left:8px;top:50%;transform:translateY(-50%) rotate(-5deg);color:#ea580c;font-size:21px;font-weight:900;direction:ltr}
+  table.k8b td .tp{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#fde68a;color:#713f12;border-radius:7px;font-size:14.5px;padding:0 6px;direction:ltr}
+  table.k8b td .rg:empty,table.k8b td .tp:empty{display:none}
+  table.k8b td.cap{border-left-color:#111;border-right-color:#111;background:#fafafa}
+  table.k8b td.capT{border-top:3.5px solid #111;border-top-left-radius:24px;border-top-right-radius:24px}
+  table.k8b td.capB{border-bottom:3.5px solid #111;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+  table.k8b td.last .v{background:#f472b6!important;box-shadow:0 0 0 3px #111}
+  table.k8b td.now .v{animation:fgpop .5s ease both}
+  table.k8b td.cand .v{outline:3px dashed #f0b429;outline-offset:2px}
+  table.k8b.sm td{height:40px;font-size:20px}table.k8b.sm td.c{width:196px}table.k8b.sm td .rg{font-size:18px}table.k8b.sm th{font-size:17px;padding:4px 10px}
+  .k8sw{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.07);padding:7px 10px}
+  .k8st{font-size:15px;font-weight:800;color:#475569;margin-bottom:4px}
+  .k8s{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+  .k8s i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#e2e8f0;color:#64748b;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:background .3s}
+  .k8s i.on{color:#fff}
+  .k8sl{text-align:center;font-size:17px;margin-top:5px}
+  table.k8q{border-collapse:separate;border-spacing:4px;direction:rtl;margin:0 auto}
+  table.k8q th{font-size:16px;font-weight:800;color:#fff;border-radius:8px;padding:3px 0}
+  table.k8q th.ta{background:#0e7490}table.k8q th.tb{background:#b45309}table.k8q th.rh{background:transparent}
+  table.k8q td{width:84px;height:44px;border-radius:10px;background:#f1f3f8;color:#94a3b8;text-align:center;line-height:1.05;transition:background .3s}
+  table.k8q td b{display:block;font-size:22px;font-weight:900}
+  table.k8q td small{display:block;font-size:12.5px;font-weight:800}
+  table.k8q td.on{color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  table.k8q td.now{animation:fgpop .5s ease both}
+  table.k8q td.last{outline:3.5px solid #111;outline-offset:-1px}
+  table.k8q td.rh{background:transparent;color:#475569;font-size:14.5px;font-weight:800;width:auto;white-space:nowrap;padding-left:4px}
+  table.k8q tr.tp td{height:38px;background:#fde68a;color:#713f12;font-size:19px;font-weight:900}
+  table.k8q tr.tp td.rh{background:transparent;color:#713f12;font-size:14px}
+  table.k8q tr.tp td.off{background:transparent;color:transparent}
+  table.k8q.div td:nth-child(6){margin-left:12px}
+  .k8key{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:15px;font-weight:700;color:#475569}
+  .k8key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:4px;vertical-align:-2px}
+  .k8f{display:flex;direction:ltr;justify-content:center;align-items:flex-end;gap:10px;flex-wrap:wrap;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.08);padding:8px 10px 10px;font-weight:900;font-size:25px;color:#16213a}
+  .k8f .g{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .k8f .g small{direction:rtl;font-size:15.5px;font-weight:800;color:#ea580c;border-bottom:3px solid #f59e0b;border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 10px 4px;white-space:nowrap}
+  .k8f .g.b small{color:#b45309}
+  .k8f .g em{font-style:normal;font-size:16px;font-weight:800;color:#475569}
+  .k8f .eq{font-size:32px;color:#15803d}
+  .k8p3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .k8p{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(22,33,58,.08);padding:8px 14px 10px;border-top:7px solid var(--pc)}
+  .k8p h4{margin:0 0 6px;font-size:21px;color:var(--pc);background:#eef1f7;border-radius:8px;padding:2px 10px;display:inline-block}
+  .k8p .ln{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;font-size:19px;padding:3px 0}
+  .k8p .ln .lb{font-weight:800}
+  .k8p .ln .ex{direction:ltr;text-align:left;font-weight:900;font-size:22px}
+  .k8p .ln .ex small{display:block;font-size:13px;color:#64748b;font-weight:700}
+  .k8p .hy{background:#fde68a;border-radius:6px;padding:0 5px}.k8p .hp{background:#fbcfe8;border-radius:6px;padding:0 5px}
+  .k8p hr{border:0;border-top:3px solid #16213a;margin:5px 0}
+  .k8p .ln.tot .ex{font-size:28px;color:#15803d}
+  .k8w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .k8w .sla h4{margin:0 0 4px;font-size:18.5px;color:var(--fc)}
+  .k8w .sla .r{font-size:17.5px;line-height:1.5}
+  .k8w .sla .res{font-size:22px;font-weight:900;color:#15803d;margin-top:4px}
+  .k8r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .k8r .sla h4{margin:0 0 3px;font-size:18px;color:var(--fc)}
+  .k8r .sla{font-size:16px;line-height:1.45}
+  .k8r .sla .fx{direction:ltr;text-align:center;background:#16213a;color:#fde047;border-radius:8px;font-weight:900;font-size:17px;padding:2px 6px;margin:4px 0}
+  .k8r .sla .here{font-weight:800;color:#15803d}
+  .k8req{display:flex;flex-direction:column;gap:7px}
+  .k8rq{display:grid;grid-template-columns:32px 1fr;gap:6px;align-items:start;background:#fff;border:1.5px solid #dfe3ec;border-radius:12px;padding:7px 12px;font-size:19px;line-height:1.45}
+  .k8rq b{font-size:20px;color:#a16207}
+  `;
+  document.head.appendChild(st);
+
+  /* ---------- the board of the class: עובד | MPL(א) | MPL(ב), with the groups written beside the cells ---------- */
+  function board(o = {}) {
+    const T = h('table.k8b' + (o.sm ? '.sm' : '') + (o.xs ? '.xs' : ''));
+    T.appendChild(h('thead', h('tr', h('th.n5', ''), h('th.n5', '5 חלקות'), h('th.n5', '5 חלקות')),
+      h('tr', h('th', 'עובד'), h('th.ta', { html: m('MPL(א)') }), h('th.tb', { html: m('MPL(ב)') }))));
+    const tb = h('tbody'); T.appendChild(tb); const C = { A: [], B: [] };
+    const mk = (t, r, v) => { const td = h('td.c', h('span.v', String(v)), h('span.rg', ''), h('span.tp', '')); C[t][r] = td; return td; };
+    for (let r = 0; r < 5; r++) tb.appendChild(h('tr', h('td.w', String(r + 1)), mk('A', r, MA[r]), mk('B', r, MB[r])));
+    function set(s) {
+      ['A', 'B'].forEach(t => C[t].forEach(td => { td.className = 'c'; td.style.removeProperty('--gc'); td.querySelector('.rg').textContent = ''; td.querySelector('.tp').textContent = ''; }));
+      GR.slice(0, s.n || 0).forEach((g, i) => {
+        const td = C[g[0]][g[1]]; td.classList.add('seat'); td.style.setProperty('--gc', g[4]);
+        td.querySelector('.rg').textContent = g[2] + '-' + g[3];
+        if (s.now && i === s.n - 1) td.classList.add('now');
+      });
+      if (s.cand != null && GR[s.cand]) C[GR[s.cand][0]][GR[s.cand][1]].classList.add('cand');
+      if (s.last) C.A[2].classList.add('last');
+      if (s.caps) [['A', 3], ['B', 2]].forEach(([t, n]) => { for (let r = 0; r < n; r++) { const td = C[t][r]; td.classList.add('cap'); if (!r) td.classList.add('capT'); if (r === n - 1) td.classList.add('capB'); } });
+      if (s.tp) { C.A[2].querySelector('.tp').textContent = 'TP = 54'; C.B[1].querySelector('.tp').textContent = 'TP = 36'; }
+    }
+    return { el: T, set };
+  }
+  /* the 25 workers as dots: a dot gets the colour of its group when the group is seated */
+  function strip() {
+    const dots = [], row = h('div.k8s'), lab = h('div.k8sl');
+    for (let i = 1; i <= 25; i++) { const d = h('i', String(i)); dots.push(d); row.appendChild(d); }
+    return { el: h('div.k8sw', h('div.k8st', '25 העובדים של החווה'), row, lab), set(n) {
+      dots.forEach((d, i) => { const g = Math.floor(i / 5), on = g < n; d.className = on ? 'on' : ''; d.style.background = on ? GR[g][4] : ''; });
+      const done = n ? GR[n - 1][3] : 0; lab.innerHTML = 'הוקצו: <b>' + m(String(done)) + '</b> עובדים · נותרו: <b>' + m(String(25 - done)) + '</b>';
+    } };
+  }
+  /* the ten plots, each separately: plots are columns, places are rows (the squares of the first part of the deck) */
+  function plots10() {
+    const T = h('table.k8q'), hr = h('tr', h('th.rh', ''));
+    for (let i = 0; i < 5; i++) hr.appendChild(h('th.ta', 'א' + (i + 1)));
+    for (let i = 0; i < 5; i++) hr.appendChild(h('th.tb', 'ב' + (i + 1)));
+    T.appendChild(h('thead', hr)); const tb = h('tbody'); T.appendChild(tb);
+    const C = { A: [], B: [] };
+    for (let s = 0; s < 5; s++) {
+      const tr = h('tr', h('td.rh', 'מקום ' + (s + 1)));
+      ['A', 'B'].forEach(t => { for (let p = 0; p < 5; p++) { const td = h('td', h('b', String((t === 'A' ? MA : MB)[s])), h('small', '')); (C[t][p] = C[t][p] || [])[s] = td; tr.appendChild(td); } });
+      tb.appendChild(tr);
+    }
+    const ft = h('tr.tp', h('td.rh', 'TP של החלקה')), F = [];
+    for (let i = 0; i < 10; i++) { const td = h('td', i < 5 ? '54' : '36'); F.push(td); ft.appendChild(td); }
+    tb.appendChild(ft);
+    function set(nw, o = {}) {
+      ['A', 'B'].forEach(t => C[t].forEach(col => col.forEach(td => { td.className = ''; td.style.background = ''; td.querySelector('small').textContent = ''; })));
+      for (let w = 1; w <= nw; w++) {
+        const g = GR[Math.floor((w - 1) / 5)], td = C[g[0]][(w - 1) % 5][g[1]];
+        td.classList.add('on'); td.style.background = g[4]; td.querySelector('small').textContent = 'עובד ' + w;
+        if (o.from && w >= o.from) td.classList.add('now');
+        if (o.last && w === 25) td.classList.add('last');
+      }
+      F.forEach(td => td.classList.toggle('off', !o.tp));
+    }
+    return { el: T, set };
+  }
+  const key = () => h('div.k8key', GR.map(g => h('span', h('i', { style: 'background:' + g[4] }), 'עובדים ' + g[2] + ' עד ' + g[3])));
+  const tpTab = () => tab(['עובדים בחלקה', 'TP של חלקה א', 'TP של חלקה ב'], TA.map((v, i) => [[0, '<b>' + (i + 1) + '</b>', 'k'], [0, m(String(v)), ''], [0, m(String(TB[i])), '']]), 'sm');
+  const STORY = 'בחוות ״אלומות״ מגדלים אגסים. בחווה ' + m('5') + ' חלקות מסוג א, ' + m('5') + ' חלקות מסוג ב, ו-' + m('25') + ' עובדים זהים. כל עובד יכול לעבוד בכל חלקה.';
+  const sld = html => h('div.sld', { html: '<b>הנתונים:</b> ' + html });
+
+  Object.assign(MORE, {
+    'k-mpl': ['סעיף א: תפוקה שולית של עובד (MPL)', 'MPL (Marginal Product of Labor): כמה ארגזים <b>מוסיף</b> העובד ה-n בחלקה. מחשבים מה-TP: ' + m('MPL = TP(n) − TP(n−1)') + '.<div class="ex">חלקה א: עם עובד אחד ' + m('24') + ' ארגזים, עם שניים ' + m('42') + '. העובד השני מוסיף ' + m('42 − 24 = 18') + '.</div>'],
+    'k-alloc': ['סעיף ב: איך מקצים ביעילות', '<ol><li>מחפשים בטבלת ה-MPL את המספר הגבוה ביותר שעוד פנוי.</li><li>מושיבים שם עובדים: <b>הנמוך מבין</b> מספר החלקות מהסוג הזה (' + m('5') + ') ומספר העובדים שנותרו.</li><li>כותבים ליד התא אילו עובדים נכנסו, ומורידים אותם מהעובדים שנותרו.</li><li>חוזרים, עד שלא נותרו עובדים. בסוף מקיפים את התאים התפוסים.</li></ol>'],
+    'k-min': ['למה ״הנמוך מבין״?', 'לתא של ' + m('24') + ' יש חמישה מקומות: העובד הראשון בכל אחת מחמש חלקות א. אם נותרו ' + m('25') + ' עובדים, נכנסים רק ' + m('5') + ': אין עוד מקומות של ' + m('24') + '. אם היו נותרים רק ' + m('3') + ' עובדים, היו נכנסים ' + m('3') + ': אין עוד עובדים.<div class="ex">ב״אלומות״ בכל פעם נכנסים ' + m('5') + '. בקבוצה האחרונה נותרו בדיוק ' + m('5') + '.</div>'],
+    'k-tp': ['סעיף ג: למה ' + m('5 × MPL') + '?', 'כל תא מוקף בטבלה הוא <b>חמישה עובדים</b>, אחד בכל חלקה מהסוג. כל אחד מהם מוסיף את ה-MPL של התא. לכן התא תורם ' + m('5 × MPL') + ' ארגזים, ומחברים את כל התאים המוקפים.<div class="ex">בדיקה: חלקה א עם 3 עובדים מייצרת ' + m('24 + 18 + 12 = 54') + ', וזה בדיוק ' + m('TP(3)') + ' בטבלת הנתונים.</div>'],
+    'k-last': ['סעיף ד: מיהו העובד האחרון?', 'העובד האחרון הוא זה שנכנס בתא האחרון שמילאנו, כשנגמרו העובדים. ב״אלומות״: עובדים 21 עד 25 נכנסו לתא של ' + m('12') + ' (מקום 3 בחלקות א). לכן העובד האחרון מוסיף ' + m('12') + ' ארגזים.'],
+    'k-prof': ['סעיף ו: רווח של בעל חלקה', 'הכנסות פחות הוצאה, <b>של חלקה אחת בלבד</b>.<ol><li>כמה עובדים בחלקה (' + m('L') + '): סופרים את התאים המוקפים בעמודה שלה.</li><li>כמה החלקה מייצרת (' + m('TP') + '): בטבלת הנתונים, בשורה של ' + m('L') + '.</li><li>הכנסות: ' + m('TP × P') + '.</li><li>הוצאה, כלומר שכר: ' + m('L × W') + '.</li><li>רווח: ההפרש.</li></ol>'],
+    'k-tot': ['סעיף ז: רווח כולל, שלוש דרכים', '<ol><li><b>רווח של חלקה כפול מספר החלקות:</b> ' + m('5 × 54 + 5 × 36') + '.</li><li><b>הכנסות החווה פחות כל השכר:</b> ' + m('450 × 3 − 25 × 36') + '.</li><li><b>לכל עובד, מה שהוא מכניס מעל השכר:</b> מחברים את כל העובדים.</li></ol>שלוש הדרכים נותנות ' + m('450') + '.'],
+    'k-rev': ['למה הכנסות לפי TP ולא לפי MPL?', 'החלקה מוכרת את <b>כל</b> מה שהיא מייצרת, לא רק את מה שהוסיף העובד האחרון. לכן ההכנסות הן ' + m('TP × P') + '.<div class="ex">חלקה א עם 3 עובדים: ' + m('54 × 3 = 162') + '. טעות נפוצה: ' + m('12 × 3 = 36') + '.</div>'],
+    'k-exp': ['למה ההוצאה היא ' + m('L × W') + '?', 'כל עובד בחלקה מקבל את אותו שכר, ' + m('36') + '. בחלקה א יש 3 עובדים, ולכן ' + m('3 × 36 = 108') + '. טעות נפוצה: להוריד שכר של עובד אחד בלבד.']
+  });
+
+  /* ---------- k80: the question ---------- */
+  const REQ = [
+    ['א', 'חשבו את התפוקה השולית של עובד (' + m('MPL') + ') בכל סוג חלקה.'],
+    ['ב', 'הקצו ביעילות את ' + m('25') + ' העובדים. כמה עובדים יעבדו בכל חלקה א, וכמה בכל חלקה ב?'],
+    ['ג', 'מה התפוקה הכוללת של החווה?'],
+    ['ד', 'כמה ארגזים מוסיף העובד האחרון שהוקצה?'],
+    ['ה', 'ארגז אגסים נמכר ב-' + m('3') + ' ש״ח, ושוק העבודה חופשי: כל העובדים מקבלים אותו שכר. מהו השכר היומי של עובד?'],
+    ['ו', 'מה הרווח היומי של בעל חלקה א? ושל בעל חלקה ב?'],
+    ['ז', 'מה הרווח הכולל של כל בעלי החלקות בחווה? חשבו בכמה דרכים.']];
+  S7({
+    id: 'k80', kick: KICK, kc: 'y', title: 'שאלה אחת מההתחלה עד הסוף: מהקצאה יעילה לשכר ולרווח', steps: 7,
+    build(root, ctx) {
+      const RB = krib(); root.appendChild(RB.el);
+      const T = tpTab();
+      root.appendChild(two([Q(STORY), T.el, h('div.slcap', 'התפוקה הכוללת (TP) של חלקה אחת, בארגזים ביום, לפי מספר העובדים בה. כל החלקות מאותו סוג זהות.')],
+        [h('div.k8req', REQ.map((r, i) => rv(h('div.k8rq', h('b', r[0] + '.'), h('span', { html: r[1] })), i + 1)))]));
+      live(ctx, 7, k => RB.set(k ? k - 1 : null));
+    }
+  });
+
+  /* ---------- k81: א, the marginal product ---------- */
+  S7({
+    id: 'k81', kick: KICK + ' · סעיף א', kc: 'y', title: 'סעיף א: כמה מוסיף כל עובד? התפוקה השולית (MPL)', steps: 6,
+    build(root, ctx) {
+      const RB = krib(); RB.set(0); root.appendChild(RB.el);
+      const T = tab(['עובדים בחלקה', 'TP חלקה א', 'MPL חלקה א', 'TP חלקה ב', 'MPL חלקה ב'], TA.map((v, i) => [[0, '<b>' + (i + 1) + '</b>', 'k'], [0, m(String(v)), ''],
+        [i === 0 ? 2 : i === 1 ? 3 : 4, m(i ? v + ' − ' + TA[i - 1] + ' = ' + MA[i] : '24 − 0 = 24'), 'ta big'], [0, m(String(TB[i])), ''],
+        [5, m(i ? TB[i] + ' − ' + TB[i - 1] + ' = ' + MB[i] : '20 − 0 = 20'), 'tb big']]), 'sm');
+      const bars = h('div.g8ch.k8bars'), B = board({ xs: true }); B.set({ n: 0 });
+      const visual = h('div', bars);
+      root.appendChild(two([sld(STORY + ' בטבלה: ה-TP של חלקה אחת, לפי מספר העובדים בה.'),
+        A(1, '<b>MPL, תפוקה שולית של עובד</b> (Marginal Product of Labor): כמה ארגזים <b>מוסיף</b> העובד ה-n בחלקה. ' + m('MPL = TP(n) − TP(n−1)') + '.', 'I'),
+        A(2, '<b>עובד 1 בחלקה א:</b> לפניו החלקה ריקה, ' + m('TP(0) = 0') + '. הוא מוסיף ' + m('24 − 0 = 24') + '.', 'N'),
+        A(3, '<b>עובד 2 בחלקה א:</b> עם שני עובדים ' + m('42') + ', עם אחד ' + m('24') + '. הוא מוסיף ' + m('42 − 24 = 18') + '. תמיד: השורה פחות השורה שמעליה.', 'N'),
+        A(4, '<b>עובדים 3 עד 5 בחלקה א:</b> ' + m('12, 6, 3') + '. כל עובד נוסף מוסיף פחות מהקודם.', 'P'),
+        A(5, '<b>חלקה ב, באותה דרך:</b> ' + m('20, 16, 10, 5, 2') + '.', 'C'),
+        A(6, '<b>הטבלה שממשיכים איתה:</b> עובד, ' + m('MPL(א)') + ', ' + m('MPL(ב)') + '. מעל כל עמודה כותבים ״5 חלקות״: כל תא בטבלה הוא מקום אחד בכל חמש החלקות מאותו סוג.' + mo('k-mpl'), 'G')],
+        [T.el, visual]));
+      live(ctx, 6, (k, anim) => {
+        T.set(k, anim);
+        if (k >= 6) { if (visual.firstChild !== B.el) visual.replaceChildren(B.el); }
+        else { if (visual.firstChild !== bars) visual.replaceChildren(bars); G7.tpBars(bars, TA, k < 2 ? 0 : k < 3 ? 1 : k < 4 ? 2 : 5, { inc: true, cap: 'חלקה א אחת: סך התפוקה, וכמה הוסיף כל עובד (בצבע)' }); }
+      });
+    }
+  });
+
+  /* ---------- k82: ב, the allocation, the short way of the board ---------- */
+  S7({
+    id: 'k82', kick: KICK + ' · סעיף ב', kc: 'y', title: 'סעיף ב: הקצאה יעילה בטבלה אחת, קבוצה אחר קבוצה', steps: 7,
+    build(root, ctx) {
+      const RB = krib(); RB.set(1); root.appendChild(RB.el);
+      const B = board(), S = strip();
+      const NB = nowBox([
+        'בכל צעד: מחפשים בטבלה את ה-' + m('MPL') + ' <b>הגבוה ביותר שעוד פנוי</b>, ומושיבים שם עובדים. המסגרת הצהובה: הראשון בתור.',
+        '<b>עובדים 1 עד 5.</b> הגבוה ביותר: ' + m('24') + ', העובד הראשון בחלקה א. יש 5 חלקות א, ונותרו 25 עובדים. הנמוך מבין 5 ל-25: <b>נכנסים 5.</b> נותרו ' + m('25 − 5 = 20') + '.',
+        '<b>עובדים 6 עד 10.</b> התא של ' + m('24') + ' מלא. הגבוה הבא: ' + m('20') + ', העובד הראשון בחלקה ב. נכנסים 5. נותרו ' + m('20 − 5 = 15') + '.',
+        '<b>עובדים 11 עד 15.</b> הבא: ' + m('18') + ', העובד השני בחלקה א. לא ' + m('16') + ': ' + m('18') + ' גבוה יותר. נותרו ' + m('15 − 5 = 10') + '.',
+        '<b>עובדים 16 עד 20.</b> הבא: ' + m('16') + ', העובד השני בחלקה ב. נותרו ' + m('10 − 5 = 5') + '.',
+        '<b>עובדים 21 עד 25.</b> הבא: ' + m('12') + ', העובד השלישי בחלקה א. נותרו 5, ויש 5 חלקות: נכנסים 5. נותרו ' + m('0') + '. <b>העובד ה-25 הוא העובד האחרון</b> (בוורוד).',
+        '<b>מקיפים את התאים התפוסים.</b> בעמודה של חלקה א מוקפות 3 שורות: <b>3 עובדים בכל חלקה א.</b> בעמודה של חלקה ב 2 שורות: <b>2 עובדים בכל חלקה ב.</b>',
+        '<b>בדיקה:</b> ' + m('5 × 3 + 5 × 2 = 15 + 10 = 25') + ' עובדים ✓. כל העובדים הוקצו.']);
+      const rule = h('div.sla.f', { style: fv('C'), html: '<b>כלל ההקצאה:</b> כל קבוצה הולכת לתא הפנוי עם ה-' + m('MPL') + ' הגבוה ביותר. <b>כמה נכנסים?</b> הנמוך מבין מספר החלקות מהסוג (' + m('5') + ') ומספר העובדים שנותרו.' + mo('k-min', 'למה?') });
+      root.appendChild(two([sld('5 חלקות א, 5 חלקות ב, 25 עובדים. בטבלה: ה-' + m('MPL') + ' מסעיף א.'), rule, NB.el,
+        A(6, '<b>תשובה לסעיף ב:</b> 3 עובדים בכל חלקה א, 2 עובדים בכל חלקה ב.', 'C'),
+        rv(h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, go(ctx, 'k82x', '🔎 הרחבה: כל עשר החלקות בנפרד'), go(ctx, 'k83', 'לסעיף ג ←')), 7)],
+        [B.el, S.el], true));
+      live(ctx, 7, (k, anim) => {
+        NB.set(k); const n = Math.min(k, 5);
+        B.set({ n, now: anim && k <= 5, cand: k < 5 ? k : null, last: k >= 5, caps: k >= 6 }); S.set(n);
+      });
+    }
+  });
+
+  /* ---------- k82x: the extension, every plot separately ---------- */
+  S7({
+    id: 'k82x', kick: 'הרחבה · למי שמתקשה · סעיף ב', kc: 'y', title: 'הרחבה: כל עשר החלקות בנפרד, עובד אחר עובד', steps: 8,
+    build(root, ctx) {
+      const RB = krib(); RB.set(1); root.appendChild(RB.el);
+      const G = plots10(), Bm = board({ xs: true });
+      const NB = nowBox([
+        'כל עמודה היא חלקה אחת: חמש חלקות א וחמש חלקות ב. כל ריבוע הוא מקום עבודה, והמספר בו: כמה מוסיף העובד שיושב שם (' + m('MPL') + ').',
+        '<b>עובד 1.</b> המספר הגבוה ביותר בכל הריבועים: ' + m('24') + ', מקום 1 בחלקה א1. לשם הולך עובד 1.',
+        '<b>עובדים 2 עד 5.</b> גם בחלקות א2 עד א5, מקום 1 מוסיף ' + m('24') + '. החלקות זהות, ולכן עובדים 2 עד 5 הולכים לשם: עובד אחד בכל חלקה א.',
+        '<b>עובדים 6 עד 10.</b> כל הריבועים של ' + m('24') + ' תפוסים. הגבוה הבא: ' + m('20') + ', מקום 1 בחלקות ב. עובד אחד בכל חלקה ב.',
+        '<b>עובדים 11 עד 15.</b> הבא: ' + m('18') + ', מקום 2 בחלקות א. עכשיו בכל חלקה א שני עובדים.',
+        '<b>עובדים 16 עד 20.</b> הבא: ' + m('16') + ', מקום 2 בחלקות ב.',
+        '<b>עובדים 21 עד 25.</b> הבא: ' + m('12') + ', מקום 3 בחלקות א. העובד ה-25, בחלקה א5, הוא העובד האחרון (במסגרת).',
+        '<b>סופרים בכל חלקה.</b> בכל חלקה א 3 עובדים: ' + m('TP = 24 + 18 + 12 = 54') + '. בכל חלקה ב 2 עובדים: ' + m('TP = 20 + 16 = 36') + '. השורה הצהובה: ה-TP של כל חלקה.',
+        '<b>מהתמונה לדרך המקוצרת.</b> חמש העמודות של א זהות, וגם חמש העמודות של ב. לכן מספיק עמודה אחת לכל סוג, ומעליה ״5 חלקות״. כל צבע בתמונה הוא תא אחד בטבלה המקוצרת, עם 5 עובדים.']);
+      root.appendChild(sld('5 חלקות א, 5 חלקות ב, 25 עובדים. ה-' + m('MPL') + ' של כל מקום מסעיף א.'));
+      root.appendChild(h('div', { style: 'margin-top:8px' }, G.el));
+      root.appendChild(h('div', { style: 'margin-top:4px' }, key()));
+      root.appendChild(h('div.slg', { style: 'margin-top:8px' }, h('div.slc', NB.el, h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, go(ctx, 'k82', '↩ חזרה לדרך המקוצרת'), go(ctx, 'k83', 'לסעיף ג ←'))), h('div.slc', rv(Bm.el, 8))));
+      live(ctx, 8, (k, anim) => {
+        NB.set(k); const nw = [0, 1, 5, 10, 15, 20, 25, 25, 25][k], prev = [0, 0, 1, 5, 10, 15, 20, 25, 25][k];
+        G.set(nw, { from: anim && nw > prev ? prev + 1 : 0, last: k >= 6, tp: k >= 7 });
+        Bm.set({ n: 5, last: true, caps: true });
+      });
+    }
+  });
+
+  /* ---------- k83: ג, the total product, as on the board ---------- */
+  S7({
+    id: 'k83', kick: KICK + ' · סעיף ג', kc: 'y', title: 'סעיף ג: התפוקה הכוללת של החווה', steps: 5,
+    build(root, ctx) {
+      const RB = krib(); RB.set(2); root.appendChild(RB.el);
+      const B = board();
+      const tA = rv(h('div.g', h('small', 'תפוקה כוללת חלקות א'), h('span', '5 × 24 + 5 × 18 + 5 × 12'), h('em', '120 + 90 + 60 = 270')), 2);
+      const tB = rv(h('div.g.b', h('small', 'תפוקה כוללת חלקות ב'), h('span', '5 × 20 + 5 × 16'), h('em', '100 + 80 = 180')), 3);
+      const F = h('div.k8f', tA, rv(h('span', '+'), 3), tB, rv(h('span.eq', '= 450'), 4));
+      const NB = nowBox([
+        'כל תא מוקף בטבלה הוא <b>5 עובדים</b>, אחד בכל חלקה מהסוג. כל אחד מהם מוסיף את ה-' + m('MPL') + ' של התא.',
+        '<b>לכן כל תא תורם ' + m('5 × MPL') + ' ארגזים.</b> מחברים את כל התאים המוקפים.' + mo('k-tp', 'למה?'),
+        '<b>חלקות א:</b> שלושה תאים מוקפים. ' + m('5 × 24 + 5 × 18 + 5 × 12 = 120 + 90 + 60 = 270') + '.',
+        '<b>חלקות ב:</b> שני תאים מוקפים. ' + m('5 × 20 + 5 × 16 = 100 + 80 = 180') + '.',
+        '<b>התפוקה הכוללת:</b> ' + m('270 + 180 = 450') + ' ארגזים ביום.',
+        '<b>בדיקה מטבלת הנתונים:</b> חלקה א עם 3 עובדים: ' + m('TP(3) = 54') + '. חלקה ב עם 2 עובדים: ' + m('TP(2) = 36') + '. ' + m('5 × 54 + 5 × 36 = 270 + 180 = 450') + ' ✓']);
+      root.appendChild(two([sld('5 חלקות א, 5 חלקות ב, 25 עובדים. מסעיף ב: 3 עובדים בכל חלקה א, 2 בכל חלקה ב.'), NB.el,
+        A(4, '<b>תשובה לסעיף ג:</b> ' + m('450') + ' ארגזים ביום.', 'C'),
+        rv(fxb('TP = Σ (5 × MPL)', 'סכום על כל התאים המוקפים: מספר החלקות כפול ה-MPL'), 1)],
+        [B.el, F], true));
+      live(ctx, 5, (k, anim) => { NB.set(k); B.set({ n: 5, caps: true, last: true, tp: k >= 5 }); });
+    }
+  });
+
+  /* ---------- k84: ד and ה, the last worker and the wage ---------- */
+  S7({
+    id: 'k84', kick: KICK + ' · סעיפים ד, ה', kc: 'y', title: 'סעיפים ד, ה: העובד האחרון, והשכר', steps: 5,
+    build(root, ctx) {
+      const RB = krib(); root.appendChild(RB.el);
+      const B = board({ sm: true }), CH = stairs(80, 262);
+      root.appendChild(two([sld('25 עובדים, מוקצים כמו בסעיף ב. <b>ארגז אגסים נמכר ב-' + m('3') + ' ש״ח.</b> שוק העבודה חופשי.'),
+        A(1, '<b>סעיף ד, העובד האחרון:</b> עובד 25, בקבוצה 21 עד 25, יושב בתא של מקום 3 בחלקה א (בוורוד). הוא מוסיף ' + m('MPL = 12') + ' ארגזים.' + mo('k-last'), 'N'),
+        A(2, '<b>מחיר יחידת מוצר:</b> ' + m('P = 3') + ' ש״ח לארגז.', 'I'),
+        A(3, '<b>סעיף ה, השכר:</b> ' + m('W = MPL × P = 12 × 3 = 36') + ' ש״ח ליום. ה-' + m('MPL') + ' הוא של העובד האחרון.', 'C'),
+        rv(fxb('W = MPL × P → 12 × 3 = 36', 'ה-MPL של העובד האחרון, כפול מחיר יחידת מוצר'), 3),
+        A(4, '<b>למה לפי העובד האחרון?</b> כל העובדים זהים, ולכן לכולם שכר אחד. המעסיק לא ישלם יותר ממה שמכניס העובד האחרון, ' + m('12 × 3 = 36') + '.' + mo('last', 'הסבר נוסף'), 'P'),
+        A(5, '<b>בתמונה:</b> כל עמודה היא 5 עובדים, וגובהה: כמה שקלים מכניס כל אחד, ' + m('MPL × 3') + '. כל 25 העובדים מקבלים ' + m('36') + ' (ירוק). מה שמעל (צהוב) נשאר אצל בעלי החלקות.', 'G')],
+        [B.el, rv(CH.el, 5)], true));
+      live(ctx, 5, (k, anim) => {
+        RB.set(k < 2 ? 3 : 4); B.set({ n: 5, caps: true, last: k >= 1 });
+        CH.draw({ groups: GR.map(g => { const v = (g[0] === 'A' ? MA : MB)[g[1]] * 3; return { n: 5, v, col: g[4], top: g[2] + '-' + g[3], lab: (g[0] === 'A' ? 'א' : 'ב') + ' · מקום ' + (g[1] + 1) }; }),
+          lines: [[36, 'שכר 36', '#15803d']], split: 36, plus: true, ticks: [0, 20, 40, 60, 80], cap: 'כמה שקלים מכניס כל עובד, לפי סדר ההקצאה (' + 'MPL × 3' + ')' });
+      });
+    }
+  });
+
+  /* ---------- k85: ו, the profit of each plot owner, in the boxes of the board ---------- */
+  function pbox(title, col, L, TP, s0) {
+    const ex = (html, sub) => h('span.ex', { html: html + (sub ? '<small>' + sub + '</small>' : '') });
+    return h('div.k8p', { style: '--pc:' + col },
+      h('h4', title),
+      rv(h('div.ln', h('span.lb', 'עובדים בחלקה:'), ex('L = ' + L, 'התאים המוקפים בעמודה')), s0),
+      rv(h('div.ln', h('span.lb', 'תפוקה:'), ex('TP(' + L + ') = ' + TP, 'מטבלת הנתונים')), s0),
+      rv(h('div.ln', h('span.lb', 'הכנסות:'), ex('<span class="hy">' + TP + '</span> × <span class="hy">3</span> = ' + TP * 3, 'TP × P')), s0 + 1),
+      rv(h('div.ln', h('span.lb', 'הוצאה:'), ex('<span class="hp">' + L + '</span> × <span class="hp">36</span> = ' + L * 36, 'L × W')), s0 + 2),
+      rv(h('hr'), s0 + 3),
+      rv(h('div.ln.tot', h('span.lb', 'רווח (ההפרש):'), ex(TP * 3 + ' − ' + L * 36 + ' = ' + (TP * 3 - L * 36))), s0 + 3));
+  }
+  S7({
+    id: 'k85', kick: KICK + ' · סעיף ו', kc: 'y', title: 'סעיף ו: הרווח של בעל חלקה א ושל בעל חלקה ב', steps: 9,
+    build(root, ctx) {
+      const RB = krib(); RB.set(5); root.appendChild(RB.el);
+      const T = tpTab();
+      const NB = nowBox([
+        'רווח של בעל חלקה = <b>הכנסות פחות הוצאה, של החלקה שלו בלבד.</b> מתחילים בחלקה א.' + mo('k-prof', 'מה עושים בכל שלב?'),
+        '<b>חלקה א, עובדים ותפוקה:</b> בעמודה של א מוקפים 3 תאים, ולכן ' + m('L = 3') + '. בטבלת הנתונים, בשורה 3: ' + m('TP(3) = 54') + '. בדיקה: ' + m('24 + 18 + 12 = 54') + '.',
+        '<b>חלקה א, הכנסות:</b> כל מה שהחלקה מייצרת, כפול המחיר: ' + m('54 × 3 = 162') + ' ש״ח.' + mo('k-rev', 'למה TP?'),
+        '<b>חלקה א, הוצאה:</b> 3 עובדים, כל אחד מקבל ' + m('36') + ': ' + m('3 × 36 = 108') + ' ש״ח.' + mo('k-exp', 'למה 3?'),
+        '<b>חלקה א, רווח:</b> ההפרש, ' + m('162 − 108 = 54') + ' ש״ח ליום.',
+        '<b>חלקה ב, באותה דרך:</b> מוקפים 2 תאים, ' + m('L = 2') + '. בטבלת הנתונים, בשורה 2: ' + m('TP(2) = 36') + '.',
+        '<b>חלקה ב, הכנסות:</b> ' + m('36 × 3 = 108') + ' ש״ח.',
+        '<b>חלקה ב, הוצאה:</b> ' + m('2 × 36 = 72') + ' ש״ח.',
+        '<b>חלקה ב, רווח:</b> ' + m('108 − 72 = 36') + ' ש״ח ליום.',
+        '<b>תשובה לסעיף ו:</b> בעל חלקה א מרוויח ' + m('54') + ' ש״ח ליום, ובעל חלקה ב ' + m('36') + '. בחלקה א יותר עובדים, ויותר רווח.']);
+      root.appendChild(sld('מסעיף ב: 3 עובדים בכל חלקה א, 2 בכל חלקה ב. מסעיף ה: ' + m('W = 36') + '. ' + m('P = 3') + '.'));
+      root.appendChild(h('div.k8p3', { style: 'margin-top:8px' }, h('div.slc', T.el, NB.el), pbox('רווח מחלקה א', '#0e7490', 3, 54, 1), pbox('רווח מחלקה ב', '#b45309', 2, 36, 5)));
+      root.appendChild(h('div', { style: 'margin-top:8px' }, rv(fxb('רווח = הכנסות − הוצאה = TP × P − L × W', 'של חלקה אחת בלבד'), 1)));
+      live(ctx, 9, (k, anim) => {
+        NB.set(k); T.set(k, anim);
+        T.R[2][1].classList.toggle('pick', k >= 1 && k < 5); T.R[1][2].classList.toggle('pick', k >= 5);
+      });
+    }
+  });
+
+  /* ---------- k86: ז, the total profit in three ways ---------- */
+  S7({
+    id: 'k86', kick: KICK + ' · סעיף ז', kc: 'y', title: 'סעיף ז: הרווח הכולל של בעלי החלקות, בשלוש דרכים', steps: 8,
+    build(root, ctx) {
+      const RB = krib(); RB.set(6); root.appendChild(RB.el);
+      const CH = stairs(80, 250);
+      const way = (f, t, rows) => h('div.sla.f', { style: fv(f) }, h('h4', t), ...rows);
+      const r = (k, html, res) => rv(h('div' + (res ? '.res' : '.r'), { html }), k);
+      root.appendChild(sld('רווח בעל חלקה א ' + m('54') + ', רווח בעל חלקה ב ' + m('36') + ' (סעיף ו). 5 חלקות מכל סוג. תפוקה ' + m('450') + ' ארגזים, ' + m('P = 3') + ', ' + m('W = 36') + ', 25 עובדים.'));
+      root.appendChild(h('div.k8w', { style: 'margin-top:8px' },
+        way('I', 'דרך 1: רווח של חלקה כפול מספר החלקות', [r(1, 'חלקות א: ' + m('5 × 54 = 270')), r(2, 'חלקות ב: ' + m('5 × 36 = 180')), r(2, m('270 + 180 = 450'), true)]),
+        way('C', 'דרך 2: הכנסות החווה פחות כל השכר', [r(3, 'הכנסות: ' + m('450 × 3 = 1,350')), r(4, 'שכר: ' + m('25 × 36 = 900')), r(5, m('1,350 − 900 = 450'), true)]),
+        way('P', 'דרך 3: מה שכל עובד מכניס מעל השכר', [r(6, 'עובד מכניס ' + m('MPL × 3') + ' ומקבל ' + m('36') + '. בכל עמודה 5 עובדים.'),
+          r(7, m('5 × 36 + 5 × 24 + 5 × 18 + 5 × 12 + 5 × 0')), r(7, m('180 + 120 + 90 + 60 + 0 = 450'), true)])));
+      const bar = h('div.g8split', h('div.wg', { style: 'flex:900' }, h('span', { html: m('900') }), h('small', 'שכר: 25 עובדים')), h('div.pf', { style: 'flex:450' }, h('span', { html: m('450') }), h('small', 'רווחים: 10 בעלי חלקות')));
+      root.appendChild(h('div.slg', { style: 'margin-top:8px' },
+        h('div.slc', A(8, '<b>שלוש דרכים, אותה תשובה: ' + m('450') + ' ש״ח ליום.</b> כל שקל שהחווה מכניסה הולך לעובדים או לבעלי החלקות: ' + m('1,350 = 900 + 450') + '.' + mo('k-tot'), 'G'), rv(bar, 8)),
+        h('div.slc', rv(CH.el, 6))));
+      live(ctx, 8, () => CH.draw({ groups: GR.map(g => ({ n: 5, v: (g[0] === 'A' ? MA : MB)[g[1]] * 3, col: g[4], top: g[2] + '-' + g[3], lab: (g[0] === 'A' ? 'א' : 'ב') + ' · מקום ' + (g[1] + 1) })),
+        lines: [[36, 'שכר 36', '#15803d']], split: 36, plus: true, ticks: [0, 40, 80], cap: 'הצהוב: מה שכל עובד מכניס מעל השכר' }));
+    }
+  });
+
+  /* ---------- k87: the whole route on one slide ---------- */
+  S7({
+    id: 'k87', kick: KICK + ' · סיכום', kc: 'y', title: 'הדרך כולה: מה עושים בכל שלב', steps: 7,
+    build(root, ctx) {
+      const RB = krib(); root.appendChild(RB.el);
+      const C = [
+        ['I', 'א. תפוקה שולית', 'בכל עמודה: השורה פחות השורה שמעליה.', 'MPL = TP(n) − TP(n−1)', 'א: ' + m('24, 18, 12') + ' · ב: ' + m('20, 16')],
+        ['C', 'ב. הקצאה יעילה', 'בכל פעם התא הגבוה ביותר שפנוי. נכנסים: הנמוך מבין מספר החלקות והעובדים שנותרו. מקיפים.', '5 + 5 + 5 + 5 + 5 = 25', '3 בכל חלקה א, 2 בכל חלקה ב'],
+        ['N', 'ג. תפוקה כוללת', 'כל תא מוקף: מספר החלקות כפול ה-MPL. מחברים.', 'TP = Σ (5 × MPL)', m('270 + 180 = 450') + ' ארגזים'],
+        ['E', 'ד. העובד האחרון', 'התא האחרון שמילאנו, בוורוד.', 'MPL = 12', 'עובד 25, מקום 3 בחלקה א'],
+        ['P', 'ה. שכר', 'ה-MPL של העובד האחרון, כפול המחיר.', 'W = MPL × P', m('12 × 3 = 36') + ' ש״ח'],
+        ['G', 'ו. רווח לבעל חלקה', 'של חלקה אחת: הכנסות פחות הוצאה.', 'TP × P − L × W', 'א: ' + m('162 − 108 = 54') + ' · ב: ' + m('108 − 72 = 36')],
+        ['I', 'ז. רווח כולל', 'רווח של חלקה כפול מספר החלקות. בדיקה: הכנסות פחות כל השכר.', '5 × 54 + 5 × 36', m('270 + 180 = 450') + ' ש״ח']];
+      const g = h('div.k8r', { style: 'margin-top:8px' });
+      C.forEach((c, i) => g.appendChild(rv(h('div.sla.f', { style: fv(c[0]) }, h('h4', c[1]), h('div', { html: c[2] }), h('div.fx', c[3]), h('div.here', { html: 'כאן: ' + c[4] })), i + 1)));
+      g.appendChild(rv(h('div.sla.f', { style: fv('N') + ';display:flex;flex-direction:column;gap:6px;justify-content:center' }, h('h4', 'לתרגול'), go(ctx, 'k80', '↩ לשאלה מההתחלה'), go(ctx, 'k82x', '🔎 ההרחבה: כל חלקה בנפרד')), 7));
+      root.appendChild(g);
+      live(ctx, 7, k => RB.set(k ? k - 1 : null));
+    }
+  });
+})();
+
 /* ===== lesson 8 (DRAFT for 15.12.2026): wages and profit. On 08.12.2026 Shay taught lesson 7 up to slide 26 (efficient allocation),
    so wages moved here. On 15.12.2026 the wage part was rebuilt and extended in l8_g.js (gradual layer, staged solutions, staircase charts,
    formulas by work process); of the old wage slides only v3 (live sheet) and q7b (four questions) remain. This file adds the cover,
@@ -7046,7 +7450,7 @@ slide({
 
 /* ---------- lesson 8 keeps only its own slides, in this order ---------- */
 (function () {
-  const ORDER = ['cover8', 'g8map', 'arul', 'a2', 'g8w0', 'g8w1', 'g8p1', 'g8p2', 'g8p3', 'g8c1', 'g8m1', 'g8m2', 'g8m3',
+  const ORDER = ['cover8', 'g8map', 'arul', 'a2', 'k80', 'k81', 'k82', 'k82x', 'k83', 'k84', 'k85', 'k86', 'k87', 'g8w0', 'g8w1', 'g8p1', 'g8p2', 'g8p3', 'g8c1', 'g8m1', 'g8m2', 'g8m3',
     'g8v1', 'g8v2', 'g8v3', 'v3', 'g8v4', 'g8v5', 'g8v6', 'g8f1', 'g8f2', 'g8x1', 'q7b', 'sum8', 'end8',
     'h80', 'h81', 'h81b', 'h82', 'h82b', 'h83', 'h83b', 'h84', 'h85', 'h85b', 'h86', 'h86b'];
   const S = Deck.slides;
