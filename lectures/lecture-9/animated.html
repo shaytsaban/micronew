@@ -7516,7 +7516,7 @@ const G9 = (() => {
     if (q) { sol['E' + r] = '=B' + r + '/A' + r; sol['F' + r] = '=D' + r + '/A' + r; sol['G' + r] = '=B' + r + '-B' + (r - 1); C2.push('E' + r, 'F' + r); C3.push('G' + r); }
   });
   sheet7({ id: 'n9v1', kick: 'תרגול · בגיליון', extra: () => h('div.n9mark', { style: 'display:none' }), title: 'בגיליון: ״הנקניק וחבריו״, מטבלת העלויות ועד הרווח', src: 'תרגיל 6 מהמחברת, נסו לבד',
-    story: NSTORY,
+    story: NSTORY + ' <b>בכותרות:</b> ' + m('FC') + ' עלות קבועה, ' + m('VC') + ' עלות משתנה, ' + m('ATC') + ' עלות כוללת ממוצעת, ' + m('AVC') + ' עלות משתנה ממוצעת, ' + m('MC') + ' עלות שולית.',
     need: 'א. השלימו את הטבלה ואת המינימום של ATC ושל AVC. ב עד ד. כמה נקניקיות תייצר הפירמה במחיר 20, 24 ו-42 ש״ח, בטווח הקצר ובטווח הארוך? במחירים 24 ו-42: הכנסות, VC, רווח בטווח הקצר (הכנסות פחות VC) ורווח בטווח הארוך (פחות גם FC).',
     answer: () => [L2.tbl(['', 'טווח קצר', 'טווח ארוך', 'רווח קצר', 'רווח ארוך'], [['P = 20', '0', '0', 'הפסד 36 (FC)', '0'], ['P = 24', '4', '0', m('96 − 96 = 0'), m('0 − 36 = −36')], ['P = 42', '8', '8', m('336 − 232 = 104'), m('104 − 36 = 68')]]),
       L2.tbl(['', 'ATC', 'AVC'], [['מינימום', '32', '24']])],
@@ -7630,7 +7630,7 @@ const G9 = (() => {
   /* a slide of one or two questions; every question has its stages [html, family] in the order of the clicks */
   function xs(id, kick, title, qs, extra) {
     if (qs.length === 2) { xs(id, kick, qs[0].t, [qs[0]], extra); xs(id + 'b', kick, qs[1].t, [qs[1]], extra); return; }
-    const total = qs.reduce((t, q) => t + q.steps.length, 0);
+    const total = qs.reduce((t, q) => t + q.steps.length, 0) + (qs[0].more ? 1 : 0);
     S7({
       id, kick, kc: 'y', title, steps: total,
       build(root, ctx) {
@@ -7644,7 +7644,7 @@ const G9 = (() => {
         const ex = extra ? extra(ctx) : null;
         let body;
         body = two([parts[0].X.el, ex ? ex.left : null].filter(Boolean), [h('div.x9h', 'פתרון בשלבים'), ...parts[0].cards, ex && ex.right ? ex.right : null].filter(Boolean));
-        root.appendChild(h('div.x9w', body));
+        root.appendChild(h('div.x9w', body, qs[0].more ? rv(qs[0].more(), total) : null));
         live(ctx, total, k => { parts.forEach(p => { p.X.show(k >= p.last); p.X.mark(p.mk.filter((_, i) => p.first + i <= k)); }); if (ex && ex.set) ex.set(k); });
       }
     });
@@ -7661,12 +7661,17 @@ const G9 = (() => {
       steps: [['<b>שלב 1, מה בודקים:</b> האם ההוצאה משתנה כשהכמות משתנה.', 'N'],
         ['<b>שלב 2, הצבה:</b> ' + m('5,000') + ' ש״ח ״ללא קשר לכמות״: גם בחודש בלי מכירות. זו עלות קבועה, ' + m('FC') + ', כמו ה-' + m('28') + ' ש״ח של עגלת הקפה.', 'I', { x: [2] }],
         ['<b>תשובה ב.</b> ומה עם א? ק״ג נוסף לא מוסיף לשכר הדירה דבר: כלומר העלות השולית (התוספת לעלות מיחידה נוספת) של השכירות היא ' + m('0') + '.', 'C', { x: [0, 3] }]] },
-    { t: 'עלות משתנה: מה ההגדרה?', src: RU, stem: 'עלות משתנה מוגדרת כ:',
+    { t: 'עלות משתנה: מה ההגדרה?', src: RU,
+      /* Shay's note from the class, 22.12.2026: VC is a total, and how to read VC(4) = 200 */
+      more: () => h('div.vcr',
+        h('div.vct', { html: '<b>איך קוראים את זה?</b> ' + m('VC') + ' היא <b>סך</b> העלות המשתנה: סך כל העלויות המשתנות שנדרשות כדי להגיע לתפוקה בהיקף מסוים. לדוגמה:' }),
+        h('div.vcf', h('div.v', h('b', 'VC'), h('span', 'סך העלות המשתנה')), h('div.q', h('b', '(4)'), h('span', 'כדי לייצר 4 יחידות')), h('div.e', h('b', '=')), h('div.n', h('b', '200'), h('span', 'ש״ח: משכורות, חומרי גלם וכו׳'))),
+        h('div.vct', { html: '<b>המשמעות:</b> כדי לייצר 4 יחידות, סך כל העלויות המשתנות הוא ' + m('200') + ' ש״ח. זה הסכום לכל 4 היחידות יחד, לא ליחידה אחת.' })), stem: 'עלות משתנה מוגדרת כ:',
       opts: ['עלות שגודלה הכולל משתנה ככל שכמות התפוקה המיוצרת משתנה.', 'התוספת לעלות הנובעת מייצור של יחידה אחת נוספת.', 'עלות שגודלה הכולל נשאר תמיד קבוע, ללא שום קשר לכמות המיוצרת.', ALL], ans: 0,
       why: ['VC גדלה עם הכמות.', 'זו ההגדרה של העלות השולית, MC.', 'זו ההגדרה של העלות הקבועה, FC.', 'תשובה א נכונה.'],
       steps: [['<b>שלב 1, מזהים כל הגדרה:</b> ב היא העלות השולית, כלומר התוספת לעלות מיחידה נוספת. ג היא העלות הקבועה (' + m('FC') + ').', 'N', { x: [1, 2] }],
         ['<b>שלב 2:</b> העלות המשתנה, ' + m('VC = TC − FC') + ', גדלה עם הכמות. בעגלה: ' + m('VC(1) = 16') + ', ' + m('VC(2) = 24') + ', ' + m('VC(3) = 36') + '. <b>תשובה א.</b>', 'C', { x: [3] }],
-        ['<b>המלכודת בתשובה ב:</b> ״התוספת מיחידה נוספת״ היא ההפרש בין שתי שורות של VC, לא ה-VC עצמה: ' + m('VC(2) − VC(1) = 24 − 16 = 8') + '.', 'E']] }]);
+        ['<b>המלכודת בתשובה ב:</b> ״התוספת מיחידה נוספת״ היא ההפרש בין שתי שורות של VC, לא ה-VC עצמה: <span style="white-space:nowrap">' + m('VC(2) − VC(1) = 24 − 16 = 8') + '.</span>', 'E']] }]);
 
   /* ===== after station 3: averages and marginal cost ===== */
   xs('x9b', 'שאלות אמריקאיות · ממוצעים ועלות שולית', 'מהממוצע לעלות השולית, ואיפה המינימום', [
@@ -7907,6 +7912,57 @@ slide({
   const ST = { n9c: 1, n9f1: 2, n9f2: 3, n9f3: 3, n9f4: 3, n9d0: 4, n9d1: 4, n9d2: 5, n9d2x: 5, n9d3: 5, n9d4: 5, n9s1: 6, n9lab: 6 }, EM = ['', '🏷️', '🧾', '➗', '🚦', '☕', '📈'];
   S.forEach(s => { const n = ST[s.id]; if (n) { s.kc = 's' + n; if (!s.kick.startsWith(EM[n])) s.kick = EM[n] + ' ' + s.kick; } });
   Object.keys(GLOSS).forEach(k => { if (GLOSS[k].slide && !ORDER.includes(GLOSS[k].slide)) delete GLOSS[k].slide; });
+})();
+
+/* ===== lesson 9, Shay's notes from the class (22.12.2026): the Hebrew name of every quantity stands above its letters,
+   in the ribbon at the top, above every table header, and beside the charts. Loaded before l9_proj.js, so the type size
+   is measured with the names in place. ===== */
+(function () {
+  const N = { Q: 'כמות', TC: 'עלות כוללת', FC: 'עלות קבועה', VC: 'עלות משתנה', ATC: 'עלות כוללת ממוצעת', AVC: 'עלות משתנה ממוצעת', MC: 'עלות שולית', P: 'מחיר' };
+  const st = document.createElement('style');
+  st.textContent = `
+  .g9nm{display:block;font:800 12.5px/1.15 Rubik,Heebo,sans-serif;color:#fde68a;direction:rtl;white-space:normal;margin-bottom:2px}
+  table.g8t.xs .g9nm{font-size:12.5px}table.g8t.sm .g9nm{font-size:14px}
+  table.g8t th{vertical-align:bottom}
+  table.g8t td.k .g9nm{color:#92400e;font-size:12px}
+  .g8rib .st .g9nm{color:inherit;font-size:14.5px;font-weight:800;margin:0 0 1px}
+  .g8rib .st.cur .g9nm{color:#92400e}
+  .g9key{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;font:700 14.5px/1.3 Rubik,Heebo,sans-serif;color:#334155;background:#fff;border-radius:10px;padding:4px 10px}
+  .g9key b{font-weight:900}
+  .vcr{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:0 22px;align-items:center;background:#eef4ff;border:2px solid #1d4ed8;border-radius:14px;padding:8px 16px;font-size:17px;line-height:1.4;margin-top:10px}
+  .vcf{display:grid;grid-template-columns:auto auto auto auto;direction:ltr;justify-content:center;gap:0 14px;text-align:center;margin:6px 0;align-items:start}
+  .vcf>div>b{display:block;font:900 34px/1.1 Rubik,Heebo,sans-serif}
+  .vcf>div>span{display:block;direction:rtl;font-weight:800;font-size:15px;line-height:1.25;border-top:3px solid currentColor;padding-top:3px;max-width:11em}
+  .vcf .v{color:#1d4ed8}.vcf .q{color:#b45309}.vcf .n{color:#15803d}.vcf .e>b{color:#16213a}
+  `;
+  document.head.appendChild(st);
+  const nm = t => h('small.g9nm', t);
+  const RIB = { 'FC': N.FC, 'VC': N.VC, 'ATC': N.ATC, 'AVC': N.AVC, 'MC': N.MC };
+  const RD = { 'd-min': 'העלות הממוצעת הנמוכה ביותר', 'd-sr': 'המחיר מול עלות משתנה ממוצעת', 'd-lr': 'המחיר מול עלות כוללת ממוצעת', 'd-q': 'עלות שולית מול מחיר', 'd-pr': 'הכנסות פחות עלויות' };
+  const C = { MC: '#16213a', ATC: '#b45309', AVC: '#0e7490' };
+  const KEY = { n9d0: 1, n9d1: 1, n9d2: 1, n9d3: 1, n9d4: 1, n9h2: 1, n9lab: 1, n9s1: 2, n9s2: 2, x9g: 2 };
+  function names(root, id) {
+    root.querySelectorAll('.g8rib .st').forEach(e => {
+      const sp = e.children[1], t = sp.textContent.trim(), k = (t.match(/^(FC|VC|ATC|AVC|MC) =/) || [])[1];
+      const name = k ? RIB[k] : RD[e.dataset.more]; if (name) sp.insertBefore(nm(name), sp.firstChild);
+    });
+    root.querySelectorAll('table.g8t th, table.g8t td.k').forEach(c => {
+      if (c.querySelector('.g9nm')) return;
+      const t = c.textContent.trim(), k = t.replace(/\s*\(.*$/, '');
+      const name = N[k] || (/^MC ≤ \d+\?$/.test(t) ? 'לייצר את היחידה?' : null);
+      if (name) c.insertBefore(nm(name), c.firstChild);
+    });
+    if (KEY[id]) root.querySelectorAll('.g9ch').forEach(ch => {
+      const it = KEY[id] === 1 ? ['MC', 'ATC', 'AVC'].map(k => '<b style="color:' + C[k] + '">' + m(k) + '</b> ' + N[k])
+        : ['<b>' + m('MC') + '</b> ' + N.MC, '<b>' + m('AVC') + '</b> ' + N.AVC, '<b>' + m('ATC') + '</b> ' + N.ATC];
+      const key = h('div.g9key', it.map(t => h('span', { html: t }))), cols = root.querySelectorAll('.slg > .slc');
+      if (id === 'x9g' && cols.length > 1) cols[1].appendChild(key); else ch.after(key);      /* the free side of the slide */
+    });
+  }
+  Deck.slides.forEach(d => {
+    const b = d.build; if (!b || d.__nm || !/^(n9|x9|r9)/.test(d.id)) return; d.__nm = true;
+    d.build = function (root, ctx) { b.call(this, root, ctx); names(root, d.id); };
+  });
 })();
 
 /* ===== lesson 9, projector mode: the current step and the one before it are shown in full, older steps fold into one line
