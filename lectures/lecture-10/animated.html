@@ -6806,7 +6806,7 @@ const T10 = (() => {
       [bub(178, 10, 134, 40, 174, 84), ['M118 86L104 76M112 104L96 96M116 70L106 58', '', '#a78bfa', 3]]),
     t: [[245, 36, 'אני רק יורדת!', 19, PURPLE], [160, 178, 'AFC', 20, PURPLE], [406, 86, 'MC', 14, NAVY], [388, 136, 'AVC', 14, '#0e7490'], [352, 188, 'ATC', 14, '#9a4a06']] };
 
-  O.n9d1 = { w: 420, h: 220, tip: 'הפסד על כל כוס לא מתקזז בכמות. מוכרים יותר, ומפסידים יותר.',
+  O.n9d1 = { w: 420, h: 220, tip: 'הפסד של 2 על כל כוס לא מתקזז בכמות: ב-2 כוסות ההפסד גדל ב-4, וב-3 כוסות ב-6.',
     p: [].concat([ground(10, 410, 208)], owner(96, 118, 1.04, { m: 'grin', b: 'up', look: [3, 0], armsB: ['M-22 42C-42 52 -40 68 -24 74'], arms2: ['M22 42C44 42 52 30 50 14'], hands: [[50, 11], [-22, 74]] }),
       [['M144 123L141 111Q141 106 146 107L151 122', SKIN, K, 2.4], ['M196 196L184 150L240 150L228 196ZM184 150C184 140 240 140 240 150', '#ffffff'], ['M206 150L200 112L256 112L246 150', '#ffffff'], ['M196 112L188 76L246 76L238 112', '#ffffff', K, 3, 'wig'], ['M188 163L236 163M204 124L250 124M192 88L242 88', '', ORANGE, 6]],
       mug(330, 148, .98, { m: 'wave', b: 'worry', shut: 1, steam: false, arms: 'M-31 12C-54 10 -50 -14 -22 -12M31 6C44 14 44 26 34 32', hands: [[34, 32]] }),
@@ -6820,7 +6820,7 @@ const T10 = (() => {
       zip(lordDoor(92, 126, 1), lordDoor(316, 126, 1)), zip([bill(154, 158, 44, 56, 6)], [bill(378, 158, 44, 56, 6)]),
       [['M100 4L320 4Q334 4 334 18L334 32Q334 46 320 46L276 46L268 66L256 46L170 46L160 66L150 46L100 46Q86 46 86 32L86 18Q86 4 100 4Z', '#ffffff', K, 2.8]],
       mug(208, 170, .56, { m: 'oh', b: 'worry', look: [0, -4], steam: false, arms: 'M-32 4C-46 0 -50 -14 -48 -24M32 4C48 2 52 -12 50 -22', hands: [[-48, -26], [50, -24]] })),
-    t: [[98, 75, 'פתוח', 19, GREEN], [322, 75, 'סגור', 19, RED], [155, 152, 'FC', 17, PURPLE], [153, 172, '28', 18, NAVY], [379, 152, 'FC', 17, PURPLE], [377, 172, '28', 18, NAVY], [210, 32, 'פתוח? סגור? שכירות!', 20, NAVY]] };
+    t: [[98, 75, 'פתוח', 19, GREEN], [322, 75, 'סגור', 19, RED], [154, 165, 'FC', 21, PURPLE], [378, 165, 'FC', 21, PURPLE], [210, 32, 'פתוח? סגור? שכירות!', 20, NAVY]] };
 
   O.x9cb = { w: 420, h: 220, tip: 'שואלים: מה כבר אי אפשר לבטל? כל עוד נשאר דבר אחד קבוע, זה הטווח הקצר.',
     p: [].concat([ground(10, 410, 208)], [[C(222, 180, 30), '#334155'], ['M204 164Q210 156 220 155', '', '#94a3b8', 4]],
@@ -6836,19 +6836,19 @@ const T10 = (() => {
     t: [[323, 146, 'פתוח היום', 18, GREEN], [222, 25, 'היום עובדים.', 18, NAVY], [222, 45, 'את החוזה לא מחדשים', 18, NAVY], [77, 161, 'לטווח', 15, NAVY], [77, 177, 'הארוך', 15, NAVY]] };
 
   const pig = (x, y, k, o = {}) => put([['M-20 26L-20 42L-8 42L-8 30M12 30L12 42L24 42L24 24', '#f9b4c4'], ['M-40 0C-40 -34 36 -36 40 0C42 32 -40 34 -40 0Z', '#f9b4c4'], ['M-26 -22L-30 -38L-14 -29Z', '#f28aa3'], ['M-39 -6L-52 -8L-52 10L-38 12Z', '#f28aa3'], [C(-47, -2, 1.6) + C(-47, 5, 1.6), K, K, 1.5], ['M40 -2C50 -6 54 4 47 6C41 7 43 -4 52 -4', '', K, 3], [C(-23, -8, 3), K, K, 1.5, 'blink'], ['M-32 12Q-26 6 -20 12', '', K, 3], ['M-4 -26L14 -26', '', K, 4.5]], x, y, k, o);
-  O.n9d2 = { w: 420, h: 220, tip: 'משווים את ההפסד מפתיחה להפסד מסגירה, לא לאפס. בוחרים בקטן מביניהם.',
+  O.n9d2 = { w: 420, h: 220, tip: 'בטווח הקצר משווים את ההפסד מפתיחה להפסד מסגירה, לא לאפס. בוחרים בקטן מביניהם.',
     p: [].concat([ground(10, 410, 208)], owner(212, 120, 1, { m: 'smug', b: 'odd', look: [3, 1], arms2: ['M22 42C42 46 52 44 60 40', 'M-22 42C-42 44 -52 38 -58 28'], hands: [[62, 39], [-59, 25]] }),
       pig(78, 146, 1.06), [['M92 154L100 146L110 152L108 164L96 166Z', '#263456', K, 2.6], [coin(104, 182, 7) + coin(118, 194, 7) + coin(94, 198, 7) + coin(136, 200, 7) + coin(80, 200, 7) + coin(110, 206, 6), '#fbbf24', K, 2.2, 'bob']],
       pig(338, 154, .92, { f: -1 }), [[C(330, 166, 4), '#263456', K, 2.4], [coin(328, 184, 7) + coin(316, 200, 7), '#fbbf24', K, 2.2, 'bob'], [R(36, 64, 84, 28, 8), '#fee2e2', RED, 3], [R(300, 80, 84, 28, 8), '#dcfce7', GREEN, 3], bub(104, 4, 216, 42, 216, 82)]),
     t: [[78, 84, 'סגור: 28', 18, RED], [342, 100, 'פתוח: 16', 18, GREEN], [212, 32, 'מפסידים 16 ולא 28', 19, NAVY]] };
 
-  O.n9d3 = { w: 420, h: 220, tip: 'קודם מכסים את VC ואחר כך את FC. מה שנשאר הוא הרווח: ' + M('38 − 28 = 10') + '.',
+  O.n9d3 = { w: 420, h: 220, tip: 'קודם מכסים את VC ואחר כך את FC. אחרי שניהם נשאר הרווח בטווח הארוך: ' + M('38 − 28 = 10') + '.',
     p: [].concat([ground(10, 410, 208)], lord(74, 116, 1.02, { m: 'smile', b: 'up', look: [3, 1], arms2: ['M20 42C38 50 48 46 54 40'], hands: [[56, 38]] }), [['M116 156C108 176 116 196 140 196C164 196 172 176 164 156Z', '#d6b27a'], ['M116 156Q140 164 164 156M124 150L116 156M156 150L164 156M124 150Q140 156 156 150', '', K, 3]],
       mug(238, 142, 1.02, { steam: false, m: 'grin', b: 'up', look: [2, -1], c: 'bob', arms: 'M-31 -4C-46 -14 -50 -30 -48 -44M32 -4C48 -14 52 -30 50 -44', hands: [[-48, -46], [50, -46]] }),
       [[coin(322, 198) + coin(346, 198) + coin(370, 198) + coin(394, 198), '#fbbf24', K, 2.4], [coin(334, 180) + coin(358, 180) + coin(382, 180), '#fbbf24', K, 2.4], [coin(346, 162) + coin(370, 162), '#fbbf24', K, 2.4], [coin(358, 144), '#fbbf24', K, 2.4, 'bob'], ['M192 66L184 56M286 64L296 54M170 84L158 82M304 84L316 80', '', ORANGE, 4, 'wig'], bub(222, 6, 180, 42, 256, 88)]),
-    t: [[140, 184, '28', 20, NAVY], [358, 130, 'נשארו 10', 18, GREEN], [312, 34, 'גם אחרי השכירות!', 18, NAVY]] };
+    t: [[140, 184, '28', 20, NAVY], [358, 118, 'נשארו 10', 18, GREEN], [312, 34, 'גם אחרי השכירות!', 18, NAVY]] };
 
-  O.x9d = { w: 420, h: 220, tip: 'היחידה הבאה עולה יותר מהמחיר? עוצרים לפניה, גם אם מתחשק לייצר עוד.',
+  O.x9d = { w: 420, h: 220, tip: 'בחלק העולה של ה-MC: היחידה הבאה עולה יותר מהמחיר? עוצרים לפניה, גם אם מתחשק לייצר עוד.',
     p: [].concat([ground(10, 410, 208)], owner(96, 118, 1.04, { m: 'flat', b: 'angry', look: [4, 1], armsB: ['M-22 42C-40 54 -38 70 -22 76'], arms2: ['M22 42C40 40 50 34 58 28'], hands: [[-20, 76]] }),
       [['M150 160L150 132Q150 126 155 127L156 120Q161 115 165 121L166 118Q171 114 174 120L175 123Q180 119 183 125L184 148Q184 162 172 166Q156 168 150 160Z', SKIN]],
       mug(250, 142, 1.02, { steam: false, m: 'oh', b: 'worry', look: [-4, 0], arms: 'M-31 4C-40 10 -46 8 -50 4M32 2C46 6 50 14 46 22', hands: [[-52, 3], [45, 24]] }),
@@ -6868,7 +6868,7 @@ const T10 = (() => {
       saus(124, 104, .56, { m: 'grin', b: 'up', legs: false, r: -4, look: [3, 1], arms: 'M-19 0C-38 -8 -44 -24 -42 -38M19 0C38 -8 42 -22 40 -34', hands: [[-42, -40], [40, -36]] }), [['M156 126L156 56', '', K, 4], ['M156 56L210 64L156 82Z', GREEN, K, 2.6, 'wig']],
       person(310, 118, 1.04, { shirt: '#0e7490', m: 'oh', b: 'worry', look: [-3, 4], hair: [['M-18 -2C-16 -12 16 -12 18 -2C22 -14 18 -18 16 -20L-16 -20C-18 -18 -22 -14 -18 -2Z', '#4b3621'], ['M-20 -17C-30 -36 -8 -42 0 -36C8 -42 30 -36 20 -17Z', '#ffffff']], over: [['M-42 56L-11 64L20 56L20 82L-11 90L-42 82Z', COF], ['M-37 62L-11 69L15 62M-11 64L-11 90', '', '#e8c08a', 2.4]], arms2: ['M22 42C38 52 36 68 24 72', 'M-22 42C-46 48 -54 62 -47 71'], hands: [[22, 73], [-45, 73]] }),
       [['M252 132C236 116 234 142 251 138C268 142 268 116 252 132Z', '#e9d5ff', K, 2.4, 'bob'], ['M256 144Q262 152 272 154Q282 158 288 168', '', '#94a3b8', 2.4], bub(220, 4, 192, 50, 308, 84)]),
-    t: [[316, 25, 'מכרנו הכול!', 18, NAVY], [316, 45, 'איפה הרווח?', 18, RED], [176, 74, 'שיא', 14, '#ffffff']] };
+    t: [[316, 25, 'מכרנו הכול!', 18, NAVY], [316, 45, 'איפה הרווח?', 18, RED], [170, 71, 'שיא', 12, '#ffffff']] };
 
   O.n9s1 = { w: 420, h: 220, tip: 'בטווח הקצר ההיצע מתחיל ב-' + M('min AVC = 12') + '. במחיר נמוך יותר הכמות היא 0.',
     p: [].concat([ground(10, 410, 208), ['M32 74L32 204M308 128L308 204', '', '#8a5a2b', 10], ['M46 152C36 112 40 82 62 80C92 74 134 76 142 90C150 112 146 138 140 152Z', '#e0e7ff'], [R(36, 150, 274, 32, 8), '#ffffff']],
@@ -6933,6 +6933,7 @@ const BD = (() => {
   .bdr.ask .bdm{display:inline-block;background:#fcd28b;border-radius:10px;padding:2px 18px;font-size:23px;color:#5b3700}
   .bdr.fin{background:#e6f7ec;border-radius:12px;border-top:0;padding:7px 8px;margin:3px -6px}
   .bdr.fin .bdm{color:#0f5132}
+  .bdr.fin .bdt{background:#fff;box-shadow:inset 0 0 0 1.5px var(--bc,#475569)}
   .vd{border-radius:99px;padding:2px 13px;font-size:17px;font-weight:800;white-space:nowrap}
   .vd.ok{background:#dcfce7;color:#14532d;border:1.5px solid #15803d}
   .vd.no{background:#fee2e2;color:#7f1d1d;border:1.5px solid #dc2626}
@@ -6943,7 +6944,7 @@ const BD = (() => {
   .bdor .f.pk .m{background:#e0f2fe;border-radius:7px;padding:0 7px}
   .bdor .f small{font-size:15px;font-weight:700;color:#0369a1}
   .led{display:grid;grid-template-columns:auto auto auto;gap:0;width:max-content;max-width:100%;align-items:stretch;font-size:19.5px;font-weight:700;line-height:1.3}
-  .led>span{display:flex;align-items:center;padding:0 0 0 14px}.led>span:nth-child(3n){justify-content:flex-end;padding:0}
+  .led>span{display:flex;align-items:center;padding:0 0 0 14px}.led>span:nth-child(3n){justify-content:flex-start;padding:0}
   .led span:nth-child(3n){text-align:left;font-weight:900;min-width:2.6em}
   .led .t{border-top:2.5px solid #16213a;font-weight:900;color:var(--bc,#16213a)}
   .led .n{font-size:17px;color:#475569}
@@ -6983,7 +6984,7 @@ const BD = (() => {
   table.g8t.bh td.k{white-space:nowrap;text-align:right;padding:2px 9px;font-size:15px}
   table.g8t.bh td.k b{font-size:17px;font-weight:900}
   table.g8t.bh th .g9nm{display:inline;font-size:15.5px;margin:0 0 0 5px}
-  table.g8t.bh.tall td{height:42px;font-size:19px}table.g8t.bh.tall td.k{font-size:16.5px}
+  table.g8t.bh.tall td{height:42px;font-size:17.5px}table.g8t.bh.tall td.k{font-size:16.5px}
   table.g8t.bh td.hit{background:#fff4d1;box-shadow:inset 0 0 0 2.5px #f0b429}
   table.g8t.bh td.y{background:#e6f7ec;color:#15803d}table.g8t.bh td.x{background:#ffeaea;color:#dc2626}
   .bcmp{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:18.5px;line-height:1.35}
@@ -7100,7 +7101,7 @@ const G9 = (() => {
   .g9ch svg text{unicode-bidi:plaintext;font-weight:700}
   table.g8t td.na{color:#94a3b8;font-size:14px;font-weight:600}
   table.g8t td.fall{color:#94a3b8}
-  table.g8t td.rise{color:#1d4ed8}
+  table.g8t td.rise{color:#16213a}
   table.g8t td.min{background:#fff4d1;box-shadow:inset 0 0 0 2.5px #f0b429}
   table.g8t td.giv{color:#475569}
   table.g8t td.ck{cursor:pointer}table.g8t td.ck>span{border-bottom:1.5px dotted #94a3b8}table.g8t td.ck:hover{background:#eef4ff}
@@ -7138,6 +7139,7 @@ const G9 = (() => {
   .g9gs{border:2px dashed #8b5cf6;background:#faf5ff;border-radius:12px;padding:5px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15.5px;line-height:1.35}
   .g9gs .gq{font-weight:600}.g9gs .gq b{color:#6d28d9}
   .g9gs .gbs{display:flex;gap:6px;flex-wrap:wrap}
+  .g9gs .gm{flex:1 0 100%;min-height:1.35em}
   .g9gs .gb{font:700 15px Rubik,Heebo,sans-serif;border:1.5px solid #c4b5fd;background:#fff;color:#4c1d95;border-radius:99px;padding:2px 12px;cursor:pointer}
   .g9gs .gb:hover:not(:disabled){background:#ede9fe}
   .g9gs .gb.pick{background:#7c3aed;color:#fff;border-color:#7c3aed}
@@ -7149,7 +7151,7 @@ const G9 = (() => {
   .g9gs.shown .gm{animation:g9fade .5s both}
   /* the cart's mood in the header */
   .sh{position:relative}.sh:has(>.g9mood){padding-left:316px}
-  .g9mood{position:absolute;left:0;top:-6px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:2px 12px 2px 6px;max-width:300px;box-shadow:0 2px 8px rgba(22,33,58,.08)}
+  .g9mood{position:absolute;left:0;top:-6px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:2px 12px 2px 14px;max-width:300px;box-shadow:0 2px 8px rgba(22,33,58,.08)}
   .g9mood svg{width:46px;height:46px;flex:none}
   .g9mood div{font-size:14.5px;font-weight:700;line-height:1.3;color:#16213a}
   .g9mood.ok{border-color:#86d0a3;background:#f0fdf4}.g9mood.meh{border-color:#f0b429;background:#fffbeb}.g9mood.sad{border-color:#fca5a5;background:#fef2f2}
@@ -7209,8 +7211,8 @@ const G9 = (() => {
       for (let v = 0; v <= YM; v += (o.gs || 5)) g += '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (W - R) + '" y2="' + sy(v) + '" stroke="#eef1f6" stroke-width="1.2"/>' + tx(L - 8, sy(v) + 5, v, 'end', '#64748b', 13);
       for (let q = 0; q <= Math.floor(XM); q++) g += '<line x1="' + sx(q) + '" y1="' + (H - B) + '" x2="' + sx(q) + '" y2="' + (H - B + 5) + '" stroke="#16213a" stroke-width="1.6"/>' + tx(sx(q), H - B + 20, q, 'middle', '#16213a', 14);
       g += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R + 6) + '" y2="' + (H - B) + '" stroke="#16213a" stroke-width="2.2"/><line x1="' + L + '" y1="' + (H - B) + '" x2="' + L + '" y2="' + (T - 4) + '" stroke="#16213a" stroke-width="2.2"/>';
-      g += tx(W - R + 4, H - 8, o.xl || ('Q, ' + QL), 'end', '#44506b', 13.5) + tx(L + 6, T + 4, o.yl || 'ש״ח', 'start', '#44506b', 13.5);
       (s.bands || []).forEach(([a, b, c]) => { g += '<rect' + C(fresh('b' + a + b), 'g9f') + ' x="' + L + '" y="' + sy(b) + '" width="' + (W - R - L) + '" height="' + (sy(a) - sy(b)) + '" fill="' + c + '" opacity=".55"/>'; });
+      g += tx(W - R + 4, H - 8, o.xl || ('Q, ' + QL), 'end', '#44506b', 13.5) + tx(L + 6, T + 4, o.yl || 'ש״ח', 'start', '#44506b', 13.5);
       let top = '';
       /* areas: [q, from, to, fill, stroke, label]: a rectangle from Q = 0 to q, between two heights (revenue, cost, profit); it grows from its lower edge */
       (s.rects || []).forEach(([q, a, b, f, c, lab, lx, ly]) => {
@@ -7263,7 +7265,7 @@ const G9 = (() => {
       el.classList.toggle('shown', shown);
       bs.forEach((b, i) => { b.classList.toggle('pick', !shown && i === pick); b.classList.toggle('ok', shown && i === right); b.classList.toggle('no', shown && i === pick && i !== right); b.disabled = shown; });
       msg.innerHTML = !shown ? (pick == null ? 'בחרו תשובה. השלבים הבאים יבדקו אותה.' : 'בחרתם. השלבים הבאים יבדקו את הניחוש.')
-        : (pick == null ? '' : pick === right ? '<b>ניחשתם נכון.</b> ' : '<b>התשובה אחרת.</b> ') + why;
+        : ((pick == null ? '' : pick === right ? '<b>ניחשתם נכון.</b> ' : '<b>התשובה אחרת.</b> ') + why) || '&nbsp;';
     }
     paint();
     return { el, set: on => { shown = !!on || !!ctx.static; paint(); } };
@@ -7306,6 +7308,7 @@ const G9 = (() => {
     rise9: ['למה רק בחלק העולה של ה-MC?', 'בחלק היורד, כל יחידה נוספת זולה מהקודמת. מי שעוצר שם מוותר על היחידות הזולות שבאות מיד אחריה.<div class="ex">מחיר ' + m('16') + ': ' + m('MC(1) = 16') + ', אבל הכוס השנייה עולה רק ' + m('8') + ' והשלישית ' + m('12') + '. ממשיכים, עד ' + m('MC(4) = 16') + ' בחלק העולה.</div>'],
     eq9: ['ומה אם MC = P בדיוק?', 'היחידה הזאת מכניסה בדיוק את מה שהיא עולה: לא מרוויחים עליה וגם לא מפסידים. הכלל בקורס: מייצרים אותה, כי ' + m('MC ≤ P') + ' כולל שוויון.<div class="ex">מחיר ' + m('16') + ': הרווח בשלוש כוסות ובארבע זהה, ' + m('−16') + '. התשובה לפי הכלל: 4.</div>'],
     cross9: ['למה ה-MC חוצה את הממוצעים בנקודת המינימום שלהם?', 'זה הכלל משיעור 2: כשהיחידה הנוספת זולה מהממוצע, הממוצע יורד. כשהיא יקרה ממנו, הממוצע עולה. לכן הממוצע מפסיק לרדת בדיוק במקום שבו ה-MC פוגש אותו.<div class="ex">' + m('MC(3) = 12 = AVC(3)') + ': המינימום של AVC. וגם ' + m('MC(5) = 20 = ATC(5)') + ': המינימום של ATC.</div>'],
+    two9: ['למה 2 כוסות, ולא 1 או 3?', 'בודקים מה הייצור מוסיף, הכנסות פחות העלות המשתנה, בכל אחת מהכמויות.<ul><li>כוס אחת: ' + m('10 − 16 = −6') + '.</li><li>2 כוסות: ' + m('20 − 24 = −4') + '.</li><li>3 כוסות: ' + m('30 − 36 = −6') + '.</li></ul>ב-2 כוסות התוספת להפסד היא הקטנה ביותר. גם היא שלילית, ולכן סוגרים.'],
     loss9: ['למה לייצר כשהרווח בטווח הארוך שלילי?', 'בטווח הקצר ה-FC כבר משולם, ' + m('28') + ' ש״ח, גם אם העגלה סגורה. השאלה היא רק אם הייצור מקטין את ההפסד.<ol><li>סוגרים: אין הכנסות, ומשלמים את ה-FC. הפסד ' + m('28') + '.</li><li>מכינים 4 כוסות במחיר ' + m('16') + ': הכנסות ' + m('64') + ', עלות משתנה ' + m('52') + '. רווח בטווח הקצר ' + m('12') + ': הוא מכסה חלק מה-FC. אחרי ה-FC: ' + m('12 − 28 = −16') + '.</li></ol>הפסד של ' + m('16') + ' עדיף על הפסד של ' + m('28') + ', ולכן בטווח הקצר מייצרים. כל עוד ' + m('P ≥ min AVC') + ', הרווח בטווח הקצר לא שלילי. בטווח הארוך אפשר לסגור ולקבל ' + m('0') + ', וזה עדיף על ' + m('−16') + '.']
   });
 
@@ -7423,28 +7426,31 @@ const G9 = (() => {
 
   /* ---------- the cart's decision at one price, on the board: the same five lines at every price ----------
      o = {id, title, P, col, stem, gs, steps: [[lines], ck], mood: k => [], chart: k => {}} ; ck = how many units of the rising part were already checked */
+  const later = (go, fn) => go && window.__pen && window.__pen.after ? window.__pen.after(fn) : fn();
   function decide(o) {
     const n = o.steps.length, U = [2, 3, 4, 5, 6, 7];
     S7({
       id: o.id, kick: o.kick, kc: 'p', title: o.title, steps: n,
       build(root, ctx) {
-        const CH = cchart({ H: 330 }), MD = mood(root), GS = o.gs && guess(ctx, ...o.gs);
+        const CH = cchart({ H: 250 }), MD = mood(root), GS = o.gs && guess(ctx, ...o.gs);
         const at = q => { const i = o.steps.findIndex(s => (s[1] || 0) >= q); return i < 0 ? 99 : i + 1; };
-        const rows = [['TC', 'עלות כוללת', TC.slice(1), 0, () => 'giv'], ['VC', 'עלות משתנה', VC.slice(1)], ['AVC', 'משתנה ממוצעת', AVC.slice(1).map(f2), 0, q => q === 3 ? 'hit' : ''], ['ATC', 'כוללת ממוצעת', ATC.slice(1).map(f2), 0, q => q === 5 ? 'hit' : ''], ['MC', 'עלות שולית', MC.slice(1), 0, q => q < 2 ? 'fall' : 'rise']];
+        const rows = [['TC', 'עלות כוללת', TC.slice(1), 0, () => 'giv'], ['VC', 'עלות משתנה', VC.slice(1)], ['AVC', 'משתנה ממוצעת', AVC.slice(1).map(f2), 0, q => q === 2 || q === 3 ? 'hit' : ''], ['ATC', 'כוללת ממוצעת', ATC.slice(1).map(f2), 0, q => q === 4 || q === 5 ? 'hit' : ''], ['MC', 'עלות שולית', MC.slice(1), 0, q => q < 2 ? 'fall' : 'rise']];
         if (o.steps.some(s => s[1])) rows.push(['MC ≤ ' + o.P, 'מייצרים?', [''].concat(U.map(q => at(q) === 99 ? '' : MC[q] <= o.P ? '✓' : '✗')), q => q < 2 ? 0 : at(q) === 99 ? 0 : at(q), (q, v) => v === '✓' ? 'y' : v === '✗' ? 'x' : 'na']);
         const T = BD.ht(QN.slice(1), rows);
         const B = h('div.bd', o.steps.map(([l], i) => [].concat(l || []).map(e => rv(e, i + 1))));
         root.appendChild(h('div.bdw', { style: '--ch:235px' }, h('div.bdg', { style: 'grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)' }, h('div', Q(o.stem), B), h('div', GS ? GS.el : null, CH.el, T.el))));
+        let turn = 0;
         live(ctx, n, (k, anim) => {
-          T.set(k, anim); if (GS) GS.set(k >= o.gsAt); if (!ctx.static) B.style.visibility = k ? '' : 'hidden'; MD.set(...o.mood(k));
+          T.set(k, anim); if (!ctx.static) B.style.visibility = k ? '' : 'hidden';
+          const me = ++turn; later(anim && k, () => { if (me !== turn) return; if (GS) GS.set(k >= o.gsAt); MD.set(...o.mood(k)); });
           const seen = Math.max(0, ...o.steps.slice(0, k).map(s => s[1] || 0));
           CH.draw(Object.assign({ series: [SAVC(7), SATC(7), SMC(7)], prices: [[o.P, 'P = ' + o.P, o.col]], checks: U.filter(q => q <= seen).map(q => [q, MC[q], MC[q] <= o.P ? 1 : 0]),
-            marks: k >= 1 && !seen ? [[3, 12, 'min AVC = 12', '#0e7490', o.chart ? 38 : 30, 'start'], [5, 20, 'min ATC = 20', '#b45309', -28, 'end']] : [] }, o.chart ? o.chart(k) : {}));
+            marks: k >= 1 && !seen ? [[3, 12, 'min AVC = 12', '#0e7490', o.chart ? 28 : 30, 'start'], [5, 20, 'min ATC = 20', '#b45309', -28, 'end']] : [] }, o.chart ? o.chart(k) : {}));
         });
       }
     });
   }
-  const SF = P => ln('נתונים', m(c('P', 'P = ' + P) + ' · ' + c('AVC', 'min AVC = 12') + ' · ' + c('ATC', 'min ATC = 20')), P === 10 ? 'המחיר, ושני הספים מהטבלה.' : null, { c: 'P' });
+  const SF = P => ln('נתונים', m(c('P', 'P = ' + P) + ' · ' + c('AVC', 'min AVC = 12') + ' · ' + c('ATC', 'min ATC = 20')), P === 10 ? 'כל מינימום מופיע בטבלה פעמיים. בגרף מסמנים את הכמות שבה גם ה-MC שווה לו: 3 ו-5 כוסות.' : null, { c: 'P' });
   const SR = (P, yes, say) => ln('טווח קצר', m(c('P', P) + (yes ? ' ≥ ' : ' < ') + c('AVC', '12')), say, { c: 'AVC', src: 'stem:' + P + ' AVC:3', res: yes ? ok('מייצרים') : no('סוגרים') });
   const LR = (P, yes, say) => ln('טווח ארוך', m(c('P', P) + (yes ? ' ≥ ' : ' < ') + c('ATC', '20')), say, { c: 'ATC', src: 'ATC:5', res: yes ? ok('מייצרים') : no('סוגרים') });
 
@@ -7456,10 +7462,11 @@ const G9 = (() => {
       [SF(10)],
       [SR(10, 0, 'המחיר לא מכסה אפילו את העלות המשתנה של כוס.')],
       [LR(10, 0, 'מי שלא מכסה את העלות המשתנה ודאי לא מכסה את כל העלות.')],
-      [ln('בודקים', BD.led([['פתוחה, 2 כוסות: הכנסות', m('10 × 2'), '20'], ['פחות עלות משתנה', m('VC(2)'), '24'], ['הייצור מוסיף', '', '−4']]), '2 כוסות הן הכמות הטובה ביותר במחיר 10: בכוס אחת ' + m('10 − 16 = −6') + ', ובשלוש ' + m('30 − 36 = −6') + '. גם בה ההפסד גדל, מ-28 ל-32.', { c: 'E', src: 'VC:2' })],
+      [ln('כמה כוסות?', yn('MC(2) = 8 < ' + c('P', '10'), '✓') + '&nbsp; ' + yn('MC(3) = 12 > ' + c('P', '10'), '✗'), 'נניח שבכל זאת פותחים. הכוס השנייה עולה פחות ממה שהיא מכניסה, והשלישית כבר עולה יותר. לכן בודקים 2 כוסות.', { c: 'MC', src: 'MC:2 MC:3' })],
+      [ln('בודקים', BD.led([['פתוחה, 2 כוסות: הכנסות', m('10 × 2'), '20'], ['פחות עלות משתנה', m('VC(2)'), '24'], ['הייצור מוסיף', '', '−4']]), 'גם בכמות הטובה ביותר ההפסד גדל, מ-28 ל-32.' + mo('two9', 'למה לא 1 או 3?'), { c: 'E', src: 'VC:2' })],
       [ln('רווח', 'טווח קצר: ' + m('−' + c('FC', 'FC') + ' = −28') + '<br>טווח ארוך: ' + m('0'), 'היום השכירות משולמת גם כשסגור. בחודש הבא לא מחדשים את החוזה.', { k: 'fin', c: 'Q' })]],
-    mood: k => k < 2 ? ['q', 'מחיר ' + m('10') + ': לפתוח היום?'] : k < 5 ? ['sad', 'מחיר ' + m('10') + ': העגלה סגורה, גם היום'] : ['sad', 'סגורה: היום ' + m('−28') + ', בטווח הארוך ' + m('0')],
-    chart: k => k >= 2 ? { notes: [[5.2, 3.2, 'המחיר מתחת לכל ה-AVC', '#dc2626']] } : {}
+    mood: k => k < 2 ? ['q', 'מחיר ' + m('10') + ': לפתוח היום?'] : k < 6 ? ['sad', 'מחיר ' + m('10') + ': העגלה סגורה, גם היום'] : ['sad', 'סגורה: היום ' + m('−28') + ', בטווח הארוך ' + m('0')],
+    chart: k => k >= 2 ? { notes: [[5.2, 1.8, 'המחיר מתחת לכל ה-AVC', '#dc2626']] } : {}
   });
 
   decide({
@@ -7472,8 +7479,8 @@ const G9 = (() => {
       [LR(16, 0)],
       [ln('כמה', yn('MC(2) = 8 ≤ ' + c('P', '16'), '✓') + '&nbsp; ' + yn('MC(3) = 12 ≤ ' + c('P', '16'), '✓') + '', 'כל כוס מכניסה 16, ועולה את ה-MC שלה. מתחילים מה-MC הנמוך ביותר: הכוס הראשונה לא מכריעה, כי אחריה באות זולות יותר.' + mo('rise9', 'למה?'), { c: 'MC', src: 'MC:2 MC:3' }), 3],
       [ln('', yn('MC(4) = 16 = ' + c('P', 'P'), '✓') + '&nbsp; ' + yn('MC(5) = 20 > ' + c('P', '16'), '✗') + '', 'בשוויון עוד מייצרים.' + mo('eq9', 'למה?') + ' הכוס החמישית כבר יקרה מהמחיר.', { c: 'MC', src: 'MC:4 MC:5', res: ok(m('Q = 4')) }), 5],
-      [ln('רווח, טווח קצר', BD.led([['הכנסות', m(c('P', 'P') + ' × Q = ' + c('P', '16') + ' × 4'), '64'], ['פחות עלות משתנה', m('VC(4)'), '52'], ['רווח בטווח הקצר', '', '12']]), null, { c: 'Q', src: 'VC:4' })],
-      [ln('רווח, טווח ארוך', m('12 − ' + c('FC', 'FC') + ' = 12 − ' + c('FC', '28') + ' = −16'), '<b>היום:</b> פתוחים מפסידים 16, סגורים מפסידים 28. לכן פותחים.' + mo('loss9', 'בפירוט') + '<br><b>בטווח הארוך:</b> מי שממשיך מפסיד 16, ולכן סוגרים והרווח ' + m('0') + '.', { k: 'fin', c: 'Q' })]],
+      [ln('רווח, טווח קצר', BD.led([['הכנסות', m(c('P', 'P') + ' × Q = ' + c('P', '16') + ' × 4'), '64'], ['פחות עלות משתנה', m('VC(4)'), '52'], ['רווח בטווח הקצר', '', '12']]), 'זה הרווח לפני שמורידים את ה-' + m('FC') + '.', { c: 'Q', src: 'VC:4' })],
+      [ln('אחרי FC', m('12 − ' + c('FC', 'FC') + ' = 12 − ' + c('FC', '28') + ' = −16'), '<b>היום,</b> אחרי ה-FC בשני המצבים: פתוחים ' + m('−16') + ', סגורים ' + m('−28') + '. לכן פותחים, וזו התשובה לשאלה מהשער.' + mo('loss9', 'בפירוט') + '<br><b>בטווח הארוך:</b> מי שממשיך מפסיד 16, ולכן סוגרים.', { k: 'fin', c: 'Q', res: ok('רווח בטווח<br>הארוך: ' + m('0')) })]],
     mood: k => k < 2 ? ['q', 'מחיר ' + m('16') + ': לפתוח היום?'] : k < 5 ? ['meh', 'פתוחה היום. כמה כוסות?'] : k < 7 ? ['meh', 'פתוחה היום: 4 כוסות בשעה'] : ['meh', 'היום פתוחה, בחודש הבא סוגרת'],
     chart: k => k >= 5 ? { drops: [[4, 16, '#15803d', 'Q = 4']] } : {}
   });
@@ -7499,19 +7506,20 @@ const G9 = (() => {
   });
 
   decide({
-    id: 'n9d3', kick: 'תחנה 3: כמה לייצר · מחיר 22', title: 'מחיר כוס 22 ש״ח: האם לייצר, וכמה?', P: 22, col: '#15803d', gsAt: 4,
+    id: 'n9d3', kick: 'תחנה 3: כמה לייצר · מחיר 22', title: 'מחיר כוס 22 ש״ח: האם לייצר, וכמה?', P: 22, col: '#15803d', gsAt: 5,
     stem: 'מחיר כוס: ' + m('22') + ' ש״ח. <b>האם לייצר בטווח הקצר ובטווח הארוך? כמה כוסות בשעה? ומה הרווח?</b>',
     gs: ['כמה כוסות בשעה?', ['4', '5', '6'], 1, ''],
     steps: [
       [SF(22)],
-      [[SR(22, 1), LR(22, 1)]],
-      [ln('כמה', yn('8, 12, 16, 20 ≤ ' + c('P', '22'), '✓') + '', 'מתחילים מהנקודה הנמוכה, ' + m('MC(2) = 8') + ', ומתקדמים.', { c: 'MC', src: 'MC:2' }), 5],
+      [SR(22, 1)],
+      [LR(22, 1)],
+      [ln('כמה', yn('8, 12, 16 ≤ ' + c('P', '22'), '✓') + '', 'מתחילים מהנקודה הנמוכה, ' + m('MC(2) = 8') + ', ומתקדמים כוס אחר כוס.', { c: 'MC', src: 'MC:2 MC:3 MC:4' }), 4],
       [ln('', yn('MC(5) = 20', '✓') + '&nbsp; ' + yn('MC(6) = 25 > ' + c('P', '22'), '✗') + '', 'אין כאן שוויון. עוצרים בכוס האחרונה שלא יקרה מהמחיר.', { c: 'MC', src: 'MC:5 MC:6', res: ok(m('Q = 5')) }), 6],
-      [ln('רווח, טווח קצר', BD.led([['הכנסות', m(c('P', 'P') + ' × Q = ' + c('P', '22') + ' × 5'), '110'], ['פחות עלות משתנה', m('VC(5)'), '72'], ['רווח בטווח הקצר', '', '38']]), null, { c: 'Q', src: 'VC:5' })],
+      [ln('רווח, טווח קצר', BD.led([['הכנסות', m(c('P', 'P') + ' × Q = ' + c('P', '22') + ' × 5'), '110'], ['פחות עלות משתנה', m('VC(5)'), '72'], ['רווח בטווח הקצר', '', '38']]), 'זה הרווח לפני שמורידים את ה-' + m('FC') + '.', { c: 'Q', src: 'VC:5' })],
       [ln('רווח, טווח ארוך', m('38 − ' + c('FC', 'FC') + ' = 38 − ' + c('FC', '28') + ' = 10'), 'חיובי, ולכן מחדשים את החוזה.', { k: 'fin', c: 'Q' })],
       [ln('בודקים', m('22 − 25 = −3'), 'כוס שישית מכניסה 22 ועולה 25. היא הייתה מורידה את הרווח ב-3.', { c: 'E', src: 'MC:6' })]],
-    mood: k => k < 2 ? ['q', 'מחיר ' + m('22') + ': לפתוח?'] : k < 4 ? ['ok', 'פתוחה בשני הטווחים. כמה כוסות?'] : k < 6 ? ['ok', 'פתוחה: 5 כוסות בשעה'] : ['ok', 'רווח ' + m('38') + ' בטווח הקצר, ' + m('10') + ' בטווח הארוך'],
-    chart: k => k >= 4 ? { drops: [[5, 20, '#15803d', 'Q = 5']] } : {}
+    mood: k => k < 2 ? ['q', 'מחיר ' + m('22') + ': לפתוח?'] : k < 3 ? ['ok', 'פתוחה היום. ובטווח הארוך?'] : k < 5 ? ['ok', 'פתוחה בשני הטווחים. כמה כוסות?'] : k < 7 ? ['ok', 'פתוחה: 5 כוסות בשעה'] : ['ok', 'רווח ' + m('38') + ' בטווח הקצר, ' + m('10') + ' בטווח הארוך'],
+    chart: k => k >= 5 ? { drops: [[5, 20, '#15803d', 'Q = 5']] } : {}
   });
 
   /* ================= the profit in the picture: rectangles between the price and the averages ================= */
@@ -7539,7 +7547,7 @@ const G9 = (() => {
             : neg ? (k === 4 ? [vc, r(a, P, GRN, 'רווח קצר: ' + S, LX), r(a, t, NO, '')] : [vc, r(a, P, GRN, 'רווח קצר: ' + S, LX), r(P, t, RED, 'רווח ארוך: \u2066' + sg(L) + '\u2069', 1.7)])
             : (k === 4 ? [vc, r(a, t, FCC, 'FC = ' + F), r(t, P, GRN, '')] : [vc, r(a, t, FCC, 'FC = ' + F), r(t, P, GRN, 'רווח ארוך: ' + L, 1.05)]);
           CH.draw({ rects, series: [SAVC(7), SATC(7), SMC(7)], prices: [[P, 'P = ' + P, o.col]], marks: (k >= 2 ? [[q, a, '', '#0e7490']] : []).concat(k >= 4 ? [[q, t, '', '#b45309']] : []), drops: [[q, P, o.col, 'Q = ' + q]],
-            gaps: neg && k === 4 ? [[q + .45, a, t, PX.F, '']] : [], notes: neg && k === 4 ? [[2, 17.5, 'FC = 28', PX.F]] : [] });
+            gaps: neg && k === 4 ? [[q + .45, a, t, PX.F, '']] : [], notes: (neg && k === 4 ? [[2, 17.5, 'FC = 28', PX.F]] : []).concat(k >= 2 ? [[q + .25, 9, 'הכנסות: ' + R, PX.B, 'start']] : [], !neg && k >= 4 ? [[q + .25, 5.4, 'רווח קצר: ' + S, PX.G, 'start']] : []) });
         });
       }
     });
@@ -7570,23 +7578,24 @@ const G9 = (() => {
       const CH = cchart({ H: 350, xl: 'Q, כמות מוצעת', yl: 'P, מחיר (ש״ח)' });
       const PS = ['P < 12', '12', '16', '20', '25', '30'], S1 = [1, 2, 3, 4, 4, 4], row = (n, v, cls) => [[0, n, 'k']].concat(v.map((x, i) => [S1[i], m(String(x)), x ? cls : 'na']));
       const T = tab(['מחיר ' + m('P')].concat(PS.map(p => m(p))), [row('כמות, טווח קצר', [0, 3, 4, 5, 6, 7], 'qs'), row('כמות, טווח ארוך', [0, 0, 0, 5, 6, 7], 'ql')], 'bh');
-      const GS = guess(ctx, 'מאיזה מחיר העגלה מתחילה להציע קפה בטווח הקצר?', ['8', '12', '16', '20'], 1, '');
+      const GS = guess(ctx, 'כמה כוסות תציע העגלה בטווח הקצר במחיר 14?', ['0', '3', '4', '5'], 1, 'הכוס השלישית עולה 12, והרביעית כבר עולה 16.');
       const B = h('div.bd', [
         ln('מתחת ל-12', m('P < ' + c('AVC', 'min AVC')), 'לא מייצרים.', { c: 'E', res: no(m('Q = 0')) }),
         ln('מחיר 12', m(c('P', '12') + ' = ' + c('AVC', 'min AVC')) + ' &nbsp; ' + m('MC(3) = 12'), 'כאן מתחילים, בטווח הקצר בלבד.', { c: 'P', res: ok(m('Q = 3')) }),
         ln('מחיר 16', m('MC(4) = 16'), null, { c: 'P', res: ok(m('Q = 4')) }),
-        ln('20, 25, 30', m('MC(5) = 20') + ', ' + m('MC(6) = 25') + ', ' + m('MC(7) = 30'), 'מ-' + m('20 = min ATC') + ' מייצרים גם בטווח הארוך.', { c: 'P', res: ok(m('Q = 5, 6, 7')) }),
+        ln('20, 25, 30', m('P = 20 = MC(5) → Q = 5') + '<br>' + m('P = 25 = MC(6) → Q = 6') + '<br>' + m('P = 30 = MC(7) → Q = 7'), 'מ-' + m('20 = min ATC') + ' מייצרים גם בטווח הארוך.', { c: 'P' }),
         ln('טווח קצר', 'ה-MC, החל מ-' + m(c('AVC', 'min AVC = 12')), 'הקו הכחול. מתחת לסף הכמות 0, ולכן שם ההיצע יושב על ציר המחיר.', { c: '#1d4ed8' }),
         ln('טווח ארוך', 'ה-MC, החל מ-' + m(c('ATC', 'min ATC = 20')), 'הקו האדום. גם הוא מתחיל על ציר המחיר, עד 20.', { c: '#dc2626' }),
         ln('ההגדרה', null, '<b>עקומת ההיצע של היצרן היא החלק העולה של ה-MC</b>, החל מהסף. מייצרים יחידות שלמות: במחיר 22 הכמות 5, כמו במחיר 20, עד שהמחיר מגיע ל-25.', { k: 'fin', c: 'Q' })].map((e, i) => rv(e, i + 1)));
       root.appendChild(h('div.bdw', { style: '--ch:300px' }, h('div.bdg', { style: 'grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)' }, h('div', Q('בכל מחיר שואלים את אותן שאלות: האם לייצר, וכמה. <b>הקשר בין המחיר לכמות הוא <t k="sup9">עקומת ההיצע</t> של היצרן.</b>'), B), h('div', GS.el, CH.el, T.el))));
+      let turn = 0;
       live(ctx, 7, (k, anim) => {
-        if (!ctx.static) B.style.visibility = k ? '' : 'hidden'; T.set(k, anim); GS.set(k >= 2);
+        if (!ctx.static) B.style.visibility = k ? '' : 'hidden'; T.set(k, anim); { const me = ++turn; later(anim && k, () => { if (me === turn) GS.set(k >= 3); }); }
         const sr = [[3, 12], [4, 16], [5, 20], [6, 25], [7, 30]], lr = sr.slice(2);
-        CH.draw({ series: [{ pts: pts(MC), c: '#cbd5e1', lab: 'MC', dots: true, r: 4, w: 2.4 },
+        CH.draw({ series: [{ pts: pts(MC), c: '#94a3b8', lab: 'MC', dots: true, r: 4, w: 2.4 },
           k >= 2 ? { k: 'S', pts: sr, n: k === 2 ? 1 : k === 3 ? 2 : 5, c: '#1d4ed8', w: 6, r: 6, line: k >= 5 } : null, k >= 6 ? { k: 'L', pts: lr, c: '#dc2626', w: 4, r: 5, dash: '10 6' } : null,
           k >= 5 ? { k: 'S0', pts: [[0, 0], [0, 12]], c: '#1d4ed8', w: 6, dots: false } : null, k >= 6 ? { k: 'L0', pts: [[0, 0], [0, 20]], c: '#dc2626', w: 4, dots: false, dash: '10 6' } : null].filter(Boolean),
-          marks: [k >= 2 ? [3, 12, 'min AVC', '#1d4ed8', 30, 'start'] : null, k >= 4 ? [5, 20, 'min ATC', '#dc2626', -16, 'end'] : null].filter(Boolean),
+          marks: [k >= 2 ? [3, 12, 'min AVC', '#0e7490', 30, 'start'] : null, k >= 4 ? [5, 20, 'min ATC', '#b45309', -16, 'end'] : null].filter(Boolean),
           notes: [k >= 5 ? [4.6, 6, 'כחול: היצע בטווח הקצר', '#1d4ed8', 'start'] : null, k >= 6 ? [4.6, 3, 'אדום: היצע בטווח הארוך', '#dc2626', 'start'] : null].filter(Boolean) });
       });
     }
@@ -7617,7 +7626,7 @@ const G9 = (() => {
       const tasks = h('div.g9task', tk);
       root.appendChild(two([Q('<b>גררו את קו המחיר בגרף למעלה ולמטה</b>, או לחצו על מחיר. העגלה מחליטה מיד: האם לפתוח, כמה כוסות, ומה הרווח. כל מחיר שבדקתם נשאר בגרף כנקודה כחולה, וכך נבנית עקומת ההיצע.'),
         ctl, dash, h('div', { style: 'font-weight:800;font-size:15.5px;color:#6d28d9' }, 'שלוש משימות: עצרו על המחיר הנכון'), tasks],
-        [CH.el, rctl, h('div.g9leg', { html: 'קו מקווקו: המחיר. אדום: העגלה סגורה, חום: פתוחה רק בטווח הקצר, ירוק: פתוחה בשני הטווחים. נקודות כחולות: הכמות בטווח הקצר בכל מחיר שבדקתם. מלבן ירוק: רווח, אדום: הפסד. רוחבו ' + m('Q') + ', וגובהו המרחק בין המחיר לעלות הממוצעת.' })]));
+        [CH.el, rctl, h('div.g9leg', { html: 'קו המחיר: אדום סגורה, חום פתוחה רק בטווח הקצר, ירוק פתוחה בשני הטווחים. נקודה כחולה: הכמות בכל מחיר שבדקתם. מלבן: רווח (ירוק) או הפסד (אדום).' })]));
       root.classList.add('g9lab');
       function paint(settled) {
         const q = qOf(P), lr = P >= 20, zc = P < 12 ? 'z0' : P < 20 ? 'z1' : 'z2', md = P < 12 ? 'sad' : P < 20 ? 'meh' : 'ok';
@@ -7962,12 +7971,13 @@ const G9 = (() => {
       why: ['', 'ה-FC משולם גם כשסוגרים, ולכן לא משנה את ההחלטה בטווח הקצר.', 'במחיר כזה בטווח הקצר מייצרים.', 'תשובה א נכונה.'] },
     w: 'minmax(0,1fr) minmax(0,1.08fr)',
     steps: [
-      [ln('אם סוגרים', cp([['0', 'הכנסות'], '−', ['0', 'עלות משתנה'], '−', [c('FC', 'FC'), 'עלות קבועה'], '=', [c('FC', '−FC'), 'התוצאה']]), 'לא מוכרים ולא קונים חומרי גלם, אבל את השכירות משלמים.', { c: 'FC' })],
-      [ln('אם מייצרים', cp([['P × Q', 'הכנסות'], '−', ['VC', 'עלות משתנה'], '−', [c('FC', 'FC'), 'עלות קבועה']]), 'אותה שכירות בדיוק, כי בטווח הקצר אי אפשר לבטל אותה.', { c: 'B' })],
-      [ln('משווים', cp([['P × Q − VC <span class="pcut" data-cut="4">− ' + c('FC', 'FC') + '</span>', 'אם מייצרים'], '<', ['<span class="pcut" data-cut="4">' + c('FC', '−FC') + '</span>', 'אם סוגרים']]), 'סוגרים כשהתוצאה מייצור נמוכה מהתוצאה מסגירה.', { c: 'N' })],
-      [ln('מצמצמים', cp([['P × Q', 'הכנסות'], '<', ['VC', 'עלות משתנה']]), 'ה-' + m('FC') + ' זהה בשני הצדדים, ולכן הוא לא משפיע על ההחלטה.', { c: 'N' })],
-      [ln('מחלקים ב-' + m('Q'), cp([['P', 'מחיר'], '<', ['VC / Q', 'ליחידה אחת'], '=', [c('AVC', 'AVC'), 'עלות משתנה ממוצעת']]), null, { c: 'AVC' })],
-      [ln('מסקנה', cp([['P', 'מחיר'], '<', [c('AVC', 'min AVC'), 'הממוצע הנמוך ביותר']]), 'סוגרים אם המחיר נמוך מה-' + m('AVC') + ' בכל כמות, גם בזולה ביותר. זו תשובה א.', { k: 'fin', c: 'Q', res: no('סוגרים') })],
+      [ln('אם סוגרים', cp([['0', 'הכנסות'], '−', ['0', 'עלות משתנה'], '−', [c('FC', 'FC'), 'עלות קבועה']]), 'לא מוכרים ולא קונים חומרי גלם, אבל את השכירות משלמים.', { c: 'FC', res: no(m('−FC')) })],
+      [ln('אם מייצרים', cp([[c('P', 'P') + ' × Q', 'מחיר × כמות'], '−', ['VC', 'עלות משתנה'], '−', [c('FC', 'FC'), 'עלות קבועה']]), 'זו התוצאה אם מייצרים. השכירות זהה, כי בטווח הקצר אי אפשר לבטל אותה.', { c: 'B' })],
+      [ln('משווים', cp([[c('P', 'P') + ' × Q − VC <span class="pcut" data-cut="4">− ' + c('FC', 'FC') + '</span>', 'אם מייצרים'], '<', ['<span class="pcut" data-cut="4">' + c('FC', '−FC') + '</span>', 'אם סוגרים']]), 'בכמות מסוימת, הייצור גרוע מסגירה כשהתוצאה שלו נמוכה יותר.', { c: 'N' })],
+      [ln('מוחקים', cp([[c('P', 'P') + ' × Q − VC', 'רווח בטווח הקצר'], '<', ['0', 'לא נשאר דבר']]), 'אותו ' + m('FC') + ' בשני הצדדים, ולכן הוא לא משפיע על ההחלטה.', { c: 'FC' })],
+      [ln('מעבירים צד', cp([[c('P', 'P') + ' × Q', 'הכנסות'], '<', ['VC', 'עלות משתנה']]), null, { c: 'N' })],
+      [ln('מחלקים ב-' + m('Q'), cp([[c('P', 'P'), 'מחיר'], '<', ['VC / Q', 'ליחידה אחת'], '=', [c('AVC', 'AVC'), 'עלות משתנה ממוצעת']]), 'משמאל נשאר המחיר, ומימין העלות המשתנה ליחידה.', { c: 'AVC' })],
+      [ln('מסקנה', cp([[c('P', 'P'), 'מחיר'], '<', [c('AVC', 'min AVC'), 'הממוצע הנמוך ביותר']]), 'סוגרים רק אם זה קורה בכל כמות, כלומר כשהמחיר נמוך גם <span class="bnw">מה-' + m('AVC') + '</span> הנמוך ביותר. לכך הכוונה בתשובה א.', { k: 'fin', c: 'Q', res: no('סוגרים') })],
       [ln('פוסלים', null, '<b>ב:</b> ה-' + m('FC') + ' הצטמצם, ולכן הגובה שלו לא משנה. <b>ג:</b> שם ' + m('P > AVC') + ', ולכן בטווח הקצר מייצרים.', { c: 'E' }), { x: [1, 2, 3] }]]
   });
 
@@ -8032,7 +8042,7 @@ const G9 = (() => {
       [[], { c: { 0: false, 2: true } }],
       [ln('יחידה יותר', m('MC(5,001) > MC(5,000) = ' + c('P', 'P')), 'בחלק העולה היחידה הבאה יקרה יותר, ועולה יותר ממה שהיא מכניסה.', { c: 'E', res: no('הרווח קטן') })],
       [[], { c: { 1: true } }],
-      [ln('בדיקה', m('3: &nbsp;16 × 3 − 64 = −16') + '<br>' + m('4: &nbsp;16 × 4 − 80 = −16') + '<br>' + m('5: &nbsp;16 × 5 − 100 = −20'), 'עגלת הקפה, מחיר 16, ' + m('P × Q − TC') + ' ב-3, ב-4 וב-5 כוסות: אותו דבר, ואז פחות.', { c: 'N' }), { x: [1, 2, 3, 4] }]]
+      [ln('בדיקה', '5 כוסות: ' + m('25 × 5 − 100 = 25') + '<br>6 כוסות: ' + m('25 × 6 − 125 = 25') + '<br>7 כוסות: ' + m('25 × 7 − 155 = 20'), 'בעגלת הקפה, מחיר 25, ' + m('MC(6) = 25') + '. ' + m('P × Q − TC') + ': ב-5 וב-6 כוסות אותו רווח, וב-7 פחות.', { c: 'N' }), { x: [1, 2, 3, 4] }]]
   });
 
   BD.slide({
@@ -8069,7 +8079,7 @@ const G9 = (() => {
     stem: 'מפעל מייצר בתנאי תחרות משוכללת. מחיר המכירה הוא ' + m('55') + ' ש״ח ליחידה. בטבלה נתונה רק העלות הכוללת (' + m('TC') + '). <b>הצעד הראשון: להשלים את שאר השורות.</b> בשקף הבא מחליטים.',
     side: () => { const T = BD.ht(TQ, full([2, 3, 4, 5]), 'tall'), CH = cchart({ H: 250, xmax: 9, ymax: 100, gs: 20, xl: 'Q, כמות' });
       const at = (v, from) => TQ.slice(from).map(q => [q, +v[q]]);
-      return { top: h('div', { style: 'display:flex;flex-direction:column;gap:10px' }, T.el, CH.el), set: (k, a) => { T.set(k, a); CH.draw({ series: [k >= 3 ? { pts: at(TAV, 1), c: AVCC, lab: 'AVC', r: 4 } : null, k >= 4 ? { pts: at(TAT, 1), c: ATCC, lab: 'ATC', r: 4 } : null, k >= 5 ? { pts: at(TMC, 1), c: MCC, lab: 'MC', r: 4 } : null].filter(Boolean), marks: [k >= 3 ? [4, 17.5, '', AVCC] : null, k >= 4 ? [6, 30.83, '', ATCC] : null].filter(Boolean) }); } }; },
+      return { top: h('div', { style: 'display:flex;flex-direction:column;gap:10px' }, T.el, CH.el), set: (k, a) => { T.set(k, a); CH.draw({ series: [k >= 3 ? { pts: at(TAV, 1), c: AVCC, lab: 'AVC', r: 4, dy: 16 } : null, k >= 4 ? { pts: at(TAT, 1), c: ATCC, lab: 'ATC', r: 4, dy: -2 } : null, k >= 5 ? { pts: at(TMC, 1), c: MCC, lab: 'MC', r: 4 } : null].filter(Boolean), marks: [k >= 3 ? [4, 17.5, '', AVCC] : null, k >= 4 ? [6, 30.83, '', ATCC] : null].filter(Boolean) }); } }; },
     steps: [
       [ln('עלות קבועה', m(c('FC', 'FC') + ' = TC(0) = ' + c('FC', '60')), 'העלות כשלא מייצרים דבר.', { c: 'FC', src: 'TC:0' })],
       [ln('עלות משתנה', m('VC(Q) = TC(Q) − ' + c('FC', 'FC')) + ' &nbsp; ' + m('VC(4) = 130 − ' + c('FC', '60') + ' = 70'), 'מחסרים 60 מכל עמודה.', { c: 'VC', src: 'TC:4' })],
@@ -8109,7 +8119,7 @@ const G9 = (() => {
     side: () => {
       const CH = cchart({ H: 300, xl: 'Q, כמות מוצעת', yl: 'P, מחיר (ש״ח)', aria: 'עקומת ההיצע של עגלת הקפה' });
       const mc = CMC.map((v, q) => [q, v]).filter(p => p[0] >= 1), S = [[3, 12], [4, 16], [5, 20], [6, 25], [7, 30]];
-      return { bottom: CH.el, set: k => CH.draw({ series: [{ pts: mc, c: '#cbd5e1', lab: 'MC', r: 4, w: 2.4 }, k >= 2 ? { k: 'S', pts: S, c: '#1d4ed8', w: 6, r: 6, line: k >= 4 } : null, k >= 5 ? { k: 'L', pts: S.slice(2), c: '#dc2626', w: 4, r: 5, dash: '10 6' } : null,
+      return { bottom: CH.el, set: k => CH.draw({ series: [{ pts: mc, c: '#94a3b8', lab: 'MC', r: 4, w: 2.4 }, k >= 2 ? { k: 'S', pts: S, c: '#1d4ed8', w: 6, r: 6, line: k >= 4 } : null, k >= 5 ? { k: 'L', pts: S.slice(2), c: '#dc2626', w: 4, r: 5, dash: '10 6' } : null,
           k >= 4 ? { k: 'S0', pts: [[0, 0], [0, 12]], c: '#1d4ed8', w: 6, dots: false } : null, k >= 5 ? { k: 'L0', pts: [[0, 0], [0, 20]], c: '#dc2626', w: 4, dots: false, dash: '10 6' } : null].filter(Boolean),
         marks: k >= 3 ? [[3, 12, 'min AVC = 12', AVCC, 28, 'start']] : [], notes: [k >= 4 ? [4.9, 5.5, 'כחול: היצע בטווח הקצר', '#1d4ed8', 'start'] : null, k >= 5 ? [4.9, 2.5, 'אדום: היצע בטווח הארוך', '#dc2626', 'start'] : null].filter(Boolean) }) };
     },
@@ -8173,7 +8183,7 @@ const G9 = (() => {
     ['מתחילים מה-' + m('MC') + ' הנמוך ביותר.', 'מכאן והלאה ה-' + m('MC') + ' עולה.', m('MC(2) = 8') + ', הנמוך ביותר.'],
     ['מוסיפים כוס כל עוד ' + m('MC ≤ P') + '.', 'גם כשהם שווים מוסיפים.', 'מחיר ' + m('16') + ': ' + m('8, 12, 16 ≤ 16') + ', ואז ' + m('20 > 16') + '.'],
     ['עוצרים. הכמות היא הכוס האחרונה שעברה.', '', m('Q = 4') + ' כוסות בשעה.'],
-    ['רווח בטווח הקצר: ' + m('P × Q − VC') + '.', 'הכנסות פחות העלות המשתנה.', m('16 × 4 − 52 = 12')],
+    ['רווח בטווח הקצר: ' + m('P × Q − VC') + '.', 'הכנסות פחות העלות המשתנה, לפני ה-FC.', m('16 × 4 − 52 = 12')],
     ['רווח בטווח הארוך: ' + m('P × Q − TC') + '.', 'מורידים גם את ה-' + m('FC') + '. שלילי: סוגרים ומקבלים 0.', m('16 × 4 − 80 = −16') + ', לכן ' + m('0') + '.']],
     'לעצור בכוס הראשונה ש-' + m('MC = P') + ' גם כשהיא בחלק היורד. בודקים רק מהנקודה הנמוכה.');
 
@@ -8198,7 +8208,7 @@ slide({
     root.appendChild(h('div.cvw', h('div.orb.o1'), h('div.orb.o2'), h('div.orb.o3'),
       h('div.kl', { html: 'מבוא למיקרו כלכלה · שיעור 10 · 29.12.2026 · טיוטה' }),
       h('h1', 'לפתוח היום את העגלה?', h('span.ac', 'האם לייצר, וכמה')),
-      h('div.st', 'כוס בעגלת הקפה עולה בממוצע 20 ש״ח, והמחיר בשוק הוא 16 ש״ח. לפתוח ולהפסיד, או לסגור ולהפסיד? עד סוף השיעור תדעו לענות, ובדרך תיבנה עקומת ההיצע.'),
+      h('div.st', 'כשמכינים בעגלה 4 כוסות בשעה, כוס עולה בממוצע 20 ש״ח, והמחיר בשוק הוא 16 ש״ח. לפתוח ולהפסיד, או לסגור ולהפסיד? עד סוף השיעור תדעו לענות, ובדרך תיבנה עקומת ההיצע.'),
       h('div.chips', { style: 'max-width:52%' }, chips.map(c => h('span', c))),
       h('div.cvt', { html: FUN.svg(T10.cover10) }),
       h('div.ft', { html: '<b>ד״ר שי צבאן</b> · המרכז האקדמי רופין · סמסטר א׳ תשפ״ז' })));
@@ -8214,7 +8224,7 @@ slide({
         ['I', 'איפה המינימום', 'הסדר קבוע: קודם ' + m('MC') + ', אחר כך ' + m('AVC') + ', ובסוף ' + m('ATC') + '. ה-' + m('AFC') + ' יורד תמיד.', 'עגלת הקפה: 2, 3 ו-5 כוסות.', 'x9r', 'לטבלת הכללים'],
         ['E', 'האם לייצר', 'טווח קצר: ' + m('P ≥ min AVC') + '. טווח ארוך: ' + m('P ≥ min ATC') + '.', 'מחיר ' + m('16') + ': ' + m('16 ≥ 12') + ', אבל ' + m('16 < 20') + '. בטווח הקצר בלבד.', 'n9d0', 'להחלטה'],
         ['C', 'כמה לייצר', 'מהנקודה הנמוכה של ה-MC: היחידה האחרונה עם ' + m('MC ≤ P') + '. גם בשוויון מייצרים.', 'מחיר ' + m('22') + ': ' + m('5') + ' כוסות.', 'n9d3', 'לכמות'],
-        ['G', 'שני רווחים', 'טווח קצר: ' + m('P × Q − VC') + '. טווח ארוך: ' + m('P × Q − TC') + '. בלי ייצור: ' + m('−FC') + ' בטווח הקצר, ' + m('0') + ' בטווח הארוך.', 'מחיר ' + m('22') + ': ' + m('110 − 72 = 38') + ', ' + m('110 − 100 = 10') + '.', 'n9d3', 'לרווח'],
+        ['G', 'שני רווחים', 'טווח קצר: ' + m('P × Q − VC') + '. טווח ארוך: ' + m('P × Q − TC') + '. בלי ייצור: ' + m('−FC') + ' בטווח הקצר, ' + m('0') + ' בטווח הארוך. כשמשווים פתוח לסגור, שניהם אחרי ה-FC: ' + m('−16') + ' מול ' + m('−28') + '.', 'מחיר ' + m('22') + ': ' + m('110 − 72 = 38') + ', ' + m('110 − 100 = 10') + '.', 'n9d3', 'לרווח'],
         ['N', 'הרווח בגרף', 'מלבן: הכמות כפול הפער בין המחיר לעלות הממוצעת.', 'מחיר ' + m('22') + ', 5 כוסות: ' + m('(22 − 20) × 5 = 10'), 'n9d4', 'לגרף'],
         ['P', 'עקומת ההיצע', 'החלק העולה של ה-MC: בטווח הקצר החל ממינימום AVC, בטווח הארוך החל ממינימום ATC.', 'עגלת הקפה: מ-' + m('12') + ' ומ-' + m('20') + '.', 'n9s1', 'לעקומה']];
       const g = h('div.g7sum', { style: 'grid-template-columns:repeat(3,minmax(0,1fr))' });
@@ -8381,6 +8391,7 @@ slide({
   .cvt{position:absolute;left:34px;bottom:74px;width:39%;max-width:560px;background:#fffdf5;border-radius:22px;padding:10px 14px;box-shadow:0 18px 44px rgba(0,0,0,.45);z-index:3}
   .cvt svg{display:block;width:100%;height:auto;overflow:visible}
   .cv .cvw .st{max-width:50%}
+  .slide:has(.n9mark) .l3-q,.slide:has(.n9mark) .l3-q>div:not(.l3-src){font-size:18.5px;line-height:1.5}
   .endt{display:flex;gap:14px;align-items:center;justify-content:space-between}.endt svg{flex:0 0 330px;width:330px;height:auto;overflow:visible}
   `;
   document.head.appendChild(st);
@@ -8410,10 +8421,11 @@ slide({
         ctx.onStep(k => {
           el.classList.toggle('on', k === n + 1); if (k !== n + 1) return;
           /* over the solution, never over the question and its data */
-          const b = box.querySelector('.bd') || box, sec = box.closest('section.slide').getBoundingClientRect(), B = box.getBoundingClientRect(), r = b.getBoundingClientRect(), z = B.width / (box.offsetWidth || 1) || 1;
-          const top = Math.max(0, (r.top - B.top) / z), room = (sec.bottom - 84 - r.top) / z; let W = Math.min(600, Math.max(430, r.width / z)), H = 0;
-          for (; W > 330; W -= 15) { el.style.width = W + 'px'; H = el.offsetHeight; if (H <= room) break; }
-          el.style.left = Math.max(-6, (r.left - B.left) / z + (r.width / z - W) / 2) + 'px'; el.style.top = (top + Math.max(0, Math.min(room - H, (r.height / z - H) / 2))) + 'px';
+          const b0 = box.querySelector('.bd'), b = b0 && /^x9(bb|db)$/.test(def.id) ? b0.parentElement : b0 || box, sec = box.closest('section.slide').getBoundingClientRect(), B = box.getBoundingClientRect(), r = b.getBoundingClientRect(), z = B.width / (box.offsetWidth || 1) || 1;
+          const top = Math.max(0, (r.top - B.top) / z), room = (sec.bottom - 84 - r.top) / z; const W0 = Math.min(600, Math.max(430, r.width / z)), fn = [...b.querySelectorAll('.bdr.fin')].pop(), free = fn ? (fn.getBoundingClientRect().top - r.top) / z - 6 : 0; let W = W0, H = 0, lim = free > 200 ? free : room;
+          /* the conclusion stays in sight when the card can stand above it */
+          for (; W > 330; W -= 15) { el.style.width = W + 'px'; H = el.offsetHeight; if (H <= lim) break; if (lim < room && W <= 400) { lim = room; W = W0 + 15; } }
+          el.style.left = Math.max(-6, (r.left - B.left) / z + (r.width / z - W) / 2) + 'px'; el.style.top = (top + Math.max(0, Math.min(lim - H, (r.height / z - H) / 2))) + 'px';
         });
       } else {
         const g = root.querySelector('.bdg'); if (!g) return; const el = card(t, 'div.tn'); rv(el, n + 1); g.children[pl === 'R' ? 0 : 1].appendChild(el);
@@ -8440,11 +8452,12 @@ slide({
   .pl,.pl *{animation:none!important;transition:none!important}
   #bPen.off{opacity:.55}
   /* a formula with a caption under every term */
-  .cpm{display:flex;direction:ltr;justify-content:flex-end;flex-wrap:wrap;gap:3px 7px;align-items:flex-start;font-size:25px;font-weight:900;line-height:1.15}
+  .cpm{display:flex;direction:ltr;justify-content:flex-end;flex-wrap:wrap;gap:3px 12px;align-items:flex-start;font-size:25px;font-weight:900;line-height:1.15}
   .cpm>span{display:inline-flex;flex-direction:column;align-items:center}
   .cpm>span>small{font:700 14px/1.15 Rubik,Heebo,sans-serif;color:#475569;direction:rtl;white-space:nowrap;margin-top:2px}
   .cpm>span.o{color:#64748b}
-  .cpm+.bds{margin-top:3px}
+  .pslide .bdb:has(>.cpm){display:block!important}
+  .bdb:has(>.cpm){display:flex;align-items:center;gap:4px 24px}.bdb>.cpm{flex:0 0 auto;flex-wrap:nowrap}.bdb>.cpm+.bds{flex:1 1 0;min-width:0;font-size:17px;line-height:1.3}
   .pcut.cut{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:3.5px}
   /* cartoons and tips inside the slide */
   .tn{display:flex;gap:14px;align-items:center;background:#fffdf5;border:2px solid #e8dcb8;border-radius:16px;padding:8px 14px}
@@ -8623,7 +8636,7 @@ slide({
       sketch(e, F, out);
     }
     out.back.push(() => svg.classList.add('tnl'));
-    const me = out.slice(n0), ms = me.reduce((a, x) => a + (x.ms || 0) + 34, 0), cap = (svg.viewBox.baseVal.width > 500 ? 9000 : 7000); if (ms > cap) me.forEach(x => { x.ms *= cap / ms; });
+    const me = out.slice(n0), ms = me.reduce((a, x) => a + (x.ms || 0) + 34, 0), cap = (svg.viewBox.baseVal.width > 500 ? 8000 : 4000); if (ms > cap) me.forEach(x => { x.ms *= cap / ms; });
   }
   /* ---------- a box: its frame first, then what is written in it ---------- */
   function wrapText(e) {
@@ -8683,9 +8696,10 @@ slide({
   /* ---------- the hand ---------- */
   function put(x, y, up) { px = x; py = y; P.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - (up ? 9 * up : 0)).toFixed(1) + 'px) scale(.8)'; }
   function write(W) {
-    finish(); lastW = W; if (!SP[mode] || document.hidden) return; const out = []; out.back = []; wipe();
+    finish(); wipe(); lastW = W; if (!SP[mode] || document.hidden) return; const out = []; out.back = [];
     roots = [...W.rows, ...W.cells]; roots.forEach(e => { e.classList.add('pl'); });
-    (W.cuts || []).forEach(e => { e.style.textDecorationColor = 'transparent'; out.back.push(() => { e.style.textDecorationColor = ''; }); struck(e, out, '#dc2626'); out.push({ wait: 260 }); });
+    (W.cuts || []).forEach(e => { e.style.textDecorationColor = 'transparent'; out.back.push(() => { e.style.textDecorationColor = ''; }); const i0 = out.length; struck(e, out, '#dc2626'); out.push({ wait: 420 }); out.slice(i0).forEach(x => { x.keep = 1; if (x.ms) x.ms = Math.max(950, x.ms); }); });
+    if ((W.cuts || []).length) out.push({ wait: 700, keep: 1 });
     W.rows.forEach(e => { rings(e, out); box(e, out); });
     W.cells.forEach(td => { const s = td.querySelector('span'); if (s) piece(s, out); });
     W.svgs.forEach(s => chart(s, out));
@@ -8693,7 +8707,7 @@ slide({
     (W.toons || []).forEach(t => toon(t, out));
     if (!out.length) { roots.forEach(e => e.classList.remove('pl')); roots = []; return; }
     /* a long text is read, not copied: it is written faster */
-    const me = out.filter(x => !x.toon), sum = me.reduce((a, x) => a + (x.ms || x.wait || 0) + (x.from ? 60 : 0), 0), cap = W.svgs.length ? 5200 : 4300, f = sum > cap ? cap / sum : 1; me.forEach(x => { if (x.ms) x.ms *= f; if (x.wait) x.wait *= f; }); hop = Math.max(.35, f);
+    const me = out.filter(x => !x.toon && !x.keep), sum = me.reduce((a, x) => a + (x.ms || x.wait || 0) + (x.from ? 60 : 0), 0), cap = W.svgs.length ? 5200 : 4300, f = sum > cap ? cap / sum : 1; me.forEach(x => { if (x.ms) x.ms *= f; if (x.wait) x.wait *= f; }); hop = Math.max(.35, f);
     Q = out; Q.back = out.back; qi = 0; at = 0; last = 0; clearTimeout(hide); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   function tick(t) {
@@ -8703,7 +8717,7 @@ slide({
       if (x.wait) { at += dt; if (at < x.wait) { dt = -1; break; } dt = at - x.wait; at = 0; qi++; continue; }
       if (x.from && !x.on) {
         x.on = 1; P.style.setProperty('--ink', x.col || '#1b2d55'); if (px === null || !P.classList.contains('on')) { px = x.from[0] + 60; py = x.from[1] + 50; }
-        const d = Math.hypot(x.from[0] - px, x.from[1] - py); P.classList.add('on'); mv = d > 16 ? { a: [px, py], b: x.from, ms: Math.min(380, (x.toon ? 40 : 70) + d * .5) * (x.toon ? .22 : hop), t: 0 } : null;
+        const d = Math.hypot(x.from[0] - px, x.from[1] - py); P.classList.add('on'); mv = d > 16 ? { a: [px, py], b: x.from, ms: Math.min(380, (x.toon ? 40 : 70) + d * .5) * (x.toon ? .14 : hop), t: 0 } : null;
       }
       if (mv) { mv.t += dt; const p = Math.min(1, mv.t / mv.ms), q = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); put(mv.a[0] + (mv.b[0] - mv.a[0]) * q, mv.a[1] + (mv.b[1] - mv.a[1]) * q, Math.sin(p * Math.PI)); if (p < 1) { dt = -1; break; } dt = mv.t - mv.ms; mv = null; }
       at += dt; const p = x.ms ? Math.min(1, at / x.ms) : 1, w = x.go(p); if (w) put(w[0], w[1]);
@@ -8711,10 +8725,13 @@ slide({
     }
     if (qi >= Q.length) { finish(); return; } raf = requestAnimationFrame(tick);
   }
+  /* what must wait until the pencil has finished: the answer to a guess, the mug's mood */
+  let aft = []; const flush = () => { const A = aft; aft = []; A.forEach(f => f()); };
+  function after(fn) { if (!SP[mode] || document.hidden) { fn(); return; } aft.push(fn); setTimeout(() => { if (!busy()) flush(); }, 90); }
   function finish() {
-    cancelAnimationFrame(raf); raf = 0; mv = null; const b = Q.back, was = Q.length > 0 && qi < Q.length; if (b) b.forEach(f => f()); if (roots.length) void document.body.offsetWidth; Q = []; qi = 0; at = 0;
+    const had = Q.length > 0; cancelAnimationFrame(raf); raf = 0; mv = null; const b = Q.back, was = Q.length > 0 && qi < Q.length; if (b) b.forEach(f => f()); if (roots.length) void document.body.offsetWidth; Q = []; qi = 0; at = 0;
     if (roots.length) { const R = roots; roots = []; R.forEach(e => { e.style.animation = 'none'; e.classList.remove('pl'); }); }
-    clearTimeout(hide); hide = setTimeout(() => P.classList.remove('on'), 600); return was;
+    clearTimeout(hide); hide = setTimeout(() => P.classList.remove('on'), 600); if (had) flush(); return was;
   }
   const busy = () => Q.length > 0 && qi < Q.length;
 
@@ -8729,6 +8746,7 @@ slide({
       return;
     }
     if (!up) { if (L.some(r => r.type === 'attributes' && r.target.matches && r.target.matches('.rv') && / on /.test(' ' + (r.oldValue || '') + ' ') && !r.target.classList.contains('on'))) { finish(); wipe(); lastW = null; } return; }
+    wipe();
     const W = { rows: [], cells: [], svgs: [], outs: [], cuts: [] }, old = new Map();
     L.forEach(r => {
       const e = r.target;
@@ -8764,7 +8782,7 @@ slide({
   function set(m) { finish(); mode = m; lab(); try { localStorage.setItem('mc-pen', m); } catch (e) { } }
   bs.onclick = ev => { ev.stopPropagation(); set(ORD[(ORD.indexOf(mode) + 1) % 4]); bs.blur(); }; br.onclick = ev => { ev.stopPropagation(); again(); br.blur(); };
   addEventListener('resize', () => { finish(); wipe(); }); addEventListener('beforeprint', finish); document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
-  window.__pen = { write, finish, busy, set, again, mode: () => mode, left: () => Q.length - qi, wipe, step: ms => { cancelAnimationFrame(raf); const n = Math.ceil(ms / 50); for (let i = 0; i < n && busy(); i++) { last = 1000; cancelAnimationFrame(raf); tick(1050); } cancelAnimationFrame(raf); } };
+  window.__pen = { write, after, finish, busy, set, again, mode: () => mode, left: () => Q.length - qi, wipe, step: ms => { cancelAnimationFrame(raf); const n = Math.ceil(ms / 50); for (let i = 0; i < n && busy(); i++) { last = 1000; cancelAnimationFrame(raf); tick(1050); } cancelAnimationFrame(raf); } };
 })();
 
 
