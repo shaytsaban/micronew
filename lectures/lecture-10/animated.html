@@ -7364,7 +7364,7 @@ const G9 = (() => {
       const g = h('div.g7sum', { style: 'grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px' });
       C.forEach((c, i) => g.appendChild(rv(card(c[0], c[1], c[2], [go(ctx, c[3], 'לתחנה')]), i + 1)));
       root.appendChild(g);
-      root.appendChild(rv(h('div.sln', { style: 'margin-top:10px' }, h('span', { html: '<b>בכל תחנה:</b> שאלות אמריקאיות עם פתרון מלא בשלבים. בתחנות 2 עד 4 גם סיכום בצעדים. <b>אחרי התחנות, תרגול:</b> ״הייטק הקטנה״ בשש רמות מחיר, מאפיית ״שיבולת״ (שתי שאלות אמריקאיות ותרגיל בהקלדה), וגיליון ״הנקניק וחבריו״. ' }), go(ctx, 'n9h1', 'לתרגול')), 5));
+      root.appendChild(rv(h('div.sln', { style: 'margin-top:10px' }, h('span', { html: '<b>בכל תחנה:</b> שאלות אמריקאיות עם פתרון מלא בשלבים. בתחנות 2 עד 4 גם סיכום בצעדים. <b>אחרי התחנות, תרגול:</b> ״הייטק הקטנה״ בשש רמות מחיר, ומאפיית ״שיבולת״. ' }), go(ctx, 'n9h1', 'לתרגול')), 5));
     }
   });
 
@@ -8197,7 +8197,7 @@ const G9 = (() => {
     'בטווח הקצר העקומה מתחילה ב-' + m('min AVC = 12') + '. בטווח הארוך, ב-' + m('min ATC = 20') + '.');
 })();
 
-/* ===== lesson 10 (DRAFT for 29.12.2026): from costs to the decision. It continues lesson 9 from the slide after x9b: where each cost is
+/* ===== lesson 10 (taught 29.12.2026, FROZEN): from costs to the decision. It continues lesson 9 from the slide after x9b: where each cost is
    lowest and what happens to AFC, whether to produce (short run, long run), how much, profit, the supply curve.
    Opened by one bridge slide (rc10, a row of the cart's table). The slides are in l10_g.js, l10_x.js, l10_r.js, l10_p.js. ===== */
 slide({
@@ -8244,17 +8244,17 @@ slide({
     root.appendChild(h('div.t6map.end10', { style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
       h('div.card.l2-subm', h('h3', '✍️ תרגילי הבית של שיעור 10'), h('div', { html: 'האם לייצר, כמה, רווח ועקומת ההיצע: תרגילים ושאלות אמריקאיות, עם פתרון מפורט בשלבים. <b>מטלה 10 להגשה עד 5.1.2027, במודל בלבד, ורק בחלק העליון שלו, תחת הכותרת ״שי צבאן״.</b>' }),
         h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, lk('../../materials/homework-lesson-10.pdf?v=20261229d', 'תרגילי בית 10 (PDF)'), lk('../../materials/lesson10-mcq.pdf?v=20261229d', 'מטלה 10 (PDF)'))),
-      h('div.card.ok', h('h3', '🔁 לחזור על התחנות'), h('div', { html: 'שאלות אמריקאיות עם פתרון מלא בשלבים, מעבדת המחיר, גיליון חי, ושלושה סיכומים בצעדים.' }),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('x9r', 'טבלת הכללים'), go('r9b', 'בצעדים: האם לייצר'), go('r9c', 'בצעדים: כמה ורווח'), go('r9d', 'בצעדים: עקומת היצע'), go('n9lab', 'מעבדה: גוררים את המחיר'), go('n9h1', '״הייטק הקטנה״'), go('m10', 'חמישה צעדים לשאלה מורכבת'), go('n9q1', 'מאפיית ״שיבולת״'), go('n9x1', 'תרגיל בהקלדה'), go('n9v1', 'גיליון: ״הנקניק וחבריו״'))),
+      h('div.card.ok', h('h3', '🔁 לחזור על התחנות'), h('div', { html: 'שאלות אמריקאיות עם פתרון מלא בשלבים, מעבדת המחיר, ושלושה סיכומים בצעדים.' }),
+        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' }, go('x9r', 'טבלת הכללים'), go('r9b', 'בצעדים: האם לייצר'), go('r9c', 'בצעדים: כמה ורווח'), go('r9d', 'בצעדים: עקומת היצע'), go('n9lab', 'מעבדה: גוררים את המחיר'), go('n9h1', '״הייטק הקטנה״'), go('m10', 'חמישה צעדים לשאלה מורכבת'), go('n9q1', 'מאפיית ״שיבולת״'))),
       h('div.card.y', h('h3', '🧩 הכלל של היום, במשפט אחד'), h('div', { html: 'מייצרים אם המחיר מכסה את העלות שאפשר לחסוך בסגירה (בטווח הקצר: המשתנה, בטווח הארוך: הכול), ואז, מהנקודה הנמוכה של ה-MC, ממשיכים כל עוד היחידה הבאה עולה לא יותר מהמחיר.' })),
-      h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div.endt', { html: '<div>הנושא הבא במחברת: ביקוש.</div>' + (ctx.static ? '' : FUN.svg(T10.end10)) }))));
+      h('div.card.ac', h('h3', '🧭 בשיעור הבא'), h('div.endt', { html: '<div>ממשיכים עם מאפיית ״שיבולת״: המחיר יורד ל-10 ש״ח. אחר כך ״הנקניק וחבריו״, מטבלת העלויות ועד עקומת ההיצע.</div>' + (ctx.static ? '' : FUN.svg(T10.end10)) }))));
   }
 });
 
 /* ---------- lesson 10 keeps only its own slides, in this order ---------- */
 (function () {
   const ORDER = ['cover10', 'map10', 'rc10', 'm10', 'x9bb', 'x9r', 'n9d0', 'n9d1', 'r9b', 'x9c', 'x9cb', 'x9db', 'n9d2', 'n9d3', 'n9d2x', 'n9d4', 'n9d5', 'r9c', 'x9d', 'x9e', 'x9eb', 'n9q', 'x9f', 'x9fb', 'n9s1', 'n9lab', 'r9d', 'x9g',
-    'n9h1', 'n9h2', 'n9q1', 'n9q2', 'n9x1', 'n9v1', 'n9s2', 'sum10', 'end10'];
+    'n9h1', 'n9h2', 'n9q1', 'sum10', 'end10'];   /* the class of 29.12.2026 ended at n9q1; n9q2, n9x1, n9v1, n9s2 open lesson 11 (l11*.js) */
   const S = Deck.slides;
   for (let i = S.length - 1; i >= 0; i--) if (!ORDER.includes(S[i].id)) S.splice(i, 1);
   S.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
